@@ -1,7 +1,7 @@
 stages:
-  - hello
+  - test
 
 hello:
-  stage: hello
+  stage: test
   script:
     - echo "hello there!"
