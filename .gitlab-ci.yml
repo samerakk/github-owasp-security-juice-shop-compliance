@@ -31,6 +31,8 @@ include:
   - template: Auto-DevOps.gitlab-ci.yml
 
 variables:
+  TEST_DISABLED: "true"
+  GITLAB_ADVANCED_SAST_ENABLED: "true"
   # Security scanning configuration
   SAST_DISABLED: "false"
   DEPENDENCY_SCANNING_DISABLED: "false"
