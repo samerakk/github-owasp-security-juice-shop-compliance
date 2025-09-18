@@ -3,9 +3,168 @@
 # Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure
 # Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
 # Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
+# DAST customization: https://docs.gitlab.com/ee/user/application_security/dast/#customizing-the-dast-settings
 # Note that environment variables can be set in several places
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
+stages:
+  - build
+  - test
+  - review
+  - dast
+  - staging
+  - canary
+  - production
+  - incremental rollout 10%
+  - incremental rollout 25%
+  - incremental rollout 50%
+  - incremental rollout 100%
+  - performance
+  - cleanup
+
 include:
-- template: Security/Dependency-Scanning.gitlab-ci.yml
-- template: Auto-DevOps.gitlab-ci.yml
+  - template: Security/Dependency-Scanning.gitlab-ci.yml
+  - template: Security/SAST.gitlab-ci.yml
+  - template: Security/Secret-Detection.gitlab-ci.yml
+  - template: Security/Container-Scanning.gitlab-ci.yml
+  - template: Security/DAST.gitlab-ci.yml
+  - template: Auto-DevOps.gitlab-ci.yml
+
+variables:
+  # Security scanning configuration
+  SAST_DISABLED: "false"
+  DEPENDENCY_SCANNING_DISABLED: "false"
+  SECRET_DETECTION_DISABLED: "false"
+  CONTAINER_SCANNING_DISABLED: "false"
+  DAST_DISABLED: "false"
+  
+  # DAST configuration
+  DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
+  DAST_FULL_SCAN_ENABLED: "true"  # Enable comprehensive DAST scanning
+  DAST_BROWSER_SCAN: "true"       # Enable browser-based scanning for SPAs
+  DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
+  
+  # Review app configuration
+  REVIEW_DISABLED: "false"
+  POSTGRES_ENABLED: "false"       # Set to true if your app needs PostgreSQL
+  
+  # Auto DevOps configuration
+  AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
+  POSTGRES_VERSION: "13.6"
+  
+# Override DAST job to run after review app deployment
+dast:
+  stage: dast
+  dependencies:
+    - review
+  variables:
+    DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
+  rules:
+    - if: $DAST_DISABLED
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_MERGE_REQUEST_IID
+      when: manual
+      allow_failure: true
+  needs:
+    - job: review
+      optional: true
+
+# Enhanced review app with proper environment setup
+review:
+  stage: review
+  script:
+    - echo "Deploying review app for $CI_COMMIT_REF_SLUG"
+    - auto-deploy check_kube_domain
+    - auto-deploy download_chart
+    - auto-deploy ensure_namespace
+    - auto-deploy initialize_tiller
+    - auto-deploy create_secret
+    - auto-deploy deploy
+    - auto-deploy persist_environment_url
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    url: https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN
+    on_stop: stop_review
+  artifacts:
+    reports:
+      dotenv: environment_url.txt
+    expire_in: 7 days
+  rules:
+    - if: $REVIEW_DISABLED
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_MERGE_REQUEST_IID
+  needs:
+    - build
+
+# Stop review app job
+stop_review:
+  stage: cleanup
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - echo "Stopping review app for $CI_COMMIT_REF_SLUG"
+    - auto-deploy initialize_tiller
+    - auto-deploy delete
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    action: stop
+  dependencies: []
+  allow_failure: true
+  rules:
+    - if: $REVIEW_DISABLED
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_MERGE_REQUEST_IID
+      when: manual
+
+# DAST API scanning (if you have API endpoints)
+dast_api:
+  stage: dast
+  image: registry.gitlab.com/security-products/dast:latest
+  variables:
+    DAST_API_TARGET_URL: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/api"
+    DAST_API_SPECIFICATION: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/swagger.json"
+  script:
+    - /analyzer run
+  artifacts:
+    reports:
+      dast: gl-dast-api-report.json
+    expire_in: 1 week
+  rules:
+    - if: $DAST_DISABLED
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_MERGE_REQUEST_IID
+      when: manual
+      allow_failure: true
+  needs:
+    - job: review
+      optional: true
+
+# Performance testing (optional)
+performance:
+  stage: performance
+  image: sitespeedio/sitespeed.io:latest
+  script:
+    - sitespeed.io --plugins.add /usr/src/app/lib/plugins/gitlab --outputFolder sitespeed-results $DAST_WEBSITE
+  artifacts:
+    reports:
+      performance: sitespeed-results/data/performance.json
+    expire_in: 31 days
+  rules:
+    - if: $PERFORMANCE_DISABLED
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: never
+    - if: $CI_MERGE_REQUEST_IID
+      when: manual
+      allow_failure: true
+  needs:
+    - job: review
+      optional: true
