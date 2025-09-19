@@ -76,7 +76,7 @@ variables:
       optional: true
 
 # Enhanced review app with proper environment setup
-.review:
+review:
   stage: review
   script:
     - echo "Deploying review app for $CI_COMMIT_REF_SLUG"
