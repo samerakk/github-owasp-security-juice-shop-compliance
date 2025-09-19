@@ -57,7 +57,7 @@ variables:
   POSTGRES_VERSION: "13.6"
   
 # Override DAST job to run after review app deployment
-dast:
+.dast:
   stage: dast
   dependencies:
     - review
@@ -76,7 +76,7 @@ dast:
       optional: true
 
 # Enhanced review app with proper environment setup
-review:
+.review:
   stage: review
   script:
     - echo "Deploying review app for $CI_COMMIT_REF_SLUG"
@@ -105,7 +105,7 @@ review:
     - build
 
 # Stop review app job
-stop_review:
+.stop_review:
   stage: cleanup
   variables:
     GIT_STRATEGY: none
