@@ -4,6 +4,8 @@ WORKDIR /juice-shop
 RUN npm i -g typescript ts-node
 # Install missing type declarations to fix TypeScript errors
 RUN npm install --save-dev @types/config @types/express @types/js-yaml @types/express-jwt @types/jsonwebtoken @types/jws @types/sanitize-html @types/fs-extra @types/semver @types/portscanner @types/download @types/clarinet @types/request @types/morgan @types/on-finished @types/lodash
+# Update deprecated glob package
+RUN npm install glob@^11.0.0
 RUN npm install --omit=dev --unsafe-perm
 RUN npm dedupe --omit=dev
 RUN rm -rf frontend/node_modules
