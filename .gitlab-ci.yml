@@ -61,7 +61,7 @@ variables:
   # Auto DevOps configuration
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
- 
+  
 
 # DAST API scanning (if you have API endpoints)
 dast_api:
