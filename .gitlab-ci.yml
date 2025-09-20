@@ -31,6 +31,8 @@ stages:
   - cleanup
   
 include:
+  # Core AutoDevOps (build, review, deploy)
+  - template: Auto-DevOps.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
@@ -63,7 +65,17 @@ variables:
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
   
+container_scanning:
+  rules:
+    #- if: '$CI_MERGE_REQUEST_IID'
+    - if: '$CI_COMMIT_BRANCH'
+    
+gemnasium-dependency_scanning:
+  rules:
+    #- if: '$CI_MERGE_REQUEST_IID'
+    - if: '$CI_COMMIT_BRANCH'
 
+ 
 # DAST API scanning (if you have API endpoints)
 dast_api:
   stage: dast
