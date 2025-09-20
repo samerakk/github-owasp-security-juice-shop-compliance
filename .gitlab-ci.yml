@@ -67,14 +67,15 @@ variables:
   
 container_scanning:
   rules:
-    #- if: '$CI_MERGE_REQUEST_IID'
-    - if: '$CI_COMMIT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
     
 gemnasium-dependency_scanning:
   rules:
-    #- if: '$CI_MERGE_REQUEST_IID'
-    - if: '$CI_COMMIT_BRANCH'
-
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
  
 # DAST API scanning (if you have API endpoints)
 dast_api:
