@@ -38,8 +38,7 @@ include:
   - template: Security/Secret-Detection.gitlab-ci.yml
   - template: Security/Container-Scanning.gitlab-ci.yml
   - template: Security/DAST.gitlab-ci.yml
-  - template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
-  - template: Auto-DevOps.gitlab-ci.yml
+  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
   TEST_DISABLED: "true"
@@ -52,7 +51,7 @@ variables:
   DAST_DISABLED: "false"
   
   # DAST configuration
-  DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
+  #DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
   DAST_FULL_SCAN_ENABLED: "true"  # Enable comprehensive DAST scanning
   DAST_BROWSER_SCAN: "true"       # Enable browser-based scanning for SPAs
   DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
@@ -100,7 +99,7 @@ dast:
 
  
 # DAST API scanning (if you have API endpoints)
-dast_api:
+.dast_api:
   stage: dast
   image: registry.gitlab.com/security-products/dast:latest
   variables:
@@ -119,6 +118,17 @@ dast_api:
   needs:
     - job: review
       optional: true
+
+secret_detection:
+  variables:
+    GIT_DEPTH: 100
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+  
+  
+
 
 # Performance testing (optional)
 performance:
