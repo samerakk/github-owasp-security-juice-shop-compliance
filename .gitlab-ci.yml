@@ -85,6 +85,19 @@ gemnasium-dependency_scanning:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always
     - when: never
+
+dast:
+  stage: dast
+  variables:
+     DAST_BROWSER_SCAN: "true"
+     DAST_BAS_DISABLED: "true"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+  dependencies:
+    - review
+
  
 # DAST API scanning (if you have API endpoints)
 dast_api:
