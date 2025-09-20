@@ -17,7 +17,7 @@ stages:
   - build
   - test
   - review
-  - dast
+  - dast 
   - staging
   - deploy
   - canary
