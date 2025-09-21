@@ -1,18 +1,4 @@
-avatarGitLab Learn Labs
-AI Sandbox
-Samer Akkoub Demo Group
-Fern Juice Shop Compliance
-fern-juice-shop-compliance
-.gitlab-ci.yml
-.gitlab-ci.yml
-Samer Akkoub's avatar
-Update file .gitlab-ci.yml
-Samer Akkoub authored 8 hours ago
-bf3487cc
- Code owners
-Assign users and groups as approvers for specific file changes. Learn more.
-.gitlab-ci.yml
-4.62 KiB
+
 # You can override the included template(s) by including variable overrides
 # SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
 # Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure
