@@ -85,6 +85,12 @@ gemnasium-dependency_scanning:
       when: always
     - when: never
 
+gitlab-advanced-sast:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+
 dast:
   stage: dast
   variables:
