@@ -8,7 +8,12 @@
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
 
-  
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+
 stages:
   - build
   - test
@@ -26,13 +31,14 @@ stages:
   - cleanup
   
 include:
+  # Core AutoDevOps (build, review, deploy)
+  - template: Auto-DevOps.gitlab-ci.yml
   - template: Security/Dependency-Scanning.gitlab-ci.yml
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
   - template: Security/Container-Scanning.gitlab-ci.yml
   - template: Security/DAST.gitlab-ci.yml
-  - template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
-  - template: Auto-DevOps.gitlab-ci.yml
+  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
   TEST_DISABLED: "true"
@@ -45,7 +51,7 @@ variables:
   DAST_DISABLED: "false"
   
   # DAST configuration
-  DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
+  #DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
   DAST_FULL_SCAN_ENABLED: "true"  # Enable comprehensive DAST scanning
   DAST_BROWSER_SCAN: "true"       # Enable browser-based scanning for SPAs
   DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
@@ -57,10 +63,49 @@ variables:
   # Auto DevOps configuration
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
-  
 
+# Force Auto-DevOps build job to run in MR pipeline
+build:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+review:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+container_scanning:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+    
+gemnasium-dependency_scanning:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+
+gitlab-advanced-sast:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+
+dast:
+  stage: dast
+  variables:
+     DAST_BROWSER_SCAN: "true"
+     DAST_BAS_DISABLED: "true"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+  dependencies:
+    - review
+
+ 
 # DAST API scanning (if you have API endpoints)
-dast_api:
+.dast_api:
   stage: dast
   image: registry.gitlab.com/security-products/dast:latest
   variables:
@@ -73,21 +118,28 @@ dast_api:
       dast: gl-dast-api-report.json
     expire_in: 1 week
   rules:
-    - if: $DAST_DISABLED
-      when: never
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      when: never
-    - if: $CI_MERGE_REQUEST_IID
-      when: manual
-      allow_failure: true
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
   needs:
     - job: review
       optional: true
 
+secret_detection:
+  variables:
+    GIT_DEPTH: 100
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+  
+  
+
+
 # Performance testing (optional)
-performance:
+.performance:
   stage: performance
-  image: sitespeedio/sitespeed.io:latest
+  image: sitespeedio/sitespeed.io:34.0.0 #latest
   script:
     - sitespeed.io --plugins.add /usr/src/app/lib/plugins/gitlab --outputFolder sitespeed-results $DAST_WEBSITE
   artifacts:
@@ -95,13 +147,9 @@ performance:
       performance: sitespeed-results/data/performance.json
     expire_in: 31 days
   rules:
-    - if: $PERFORMANCE_DISABLED
-      when: never
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      when: never
-    - if: $CI_MERGE_REQUEST_IID
-      when: manual
-      allow_failure: true
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
   needs:
     - job: review
       optional: true
