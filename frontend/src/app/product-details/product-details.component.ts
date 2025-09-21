@@ -80,4 +80,18 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   isLoggedIn () {
     return localStorage.getItem('token')
   }
+
+  isPromotional () {
+    return this.data.productData.name === 'Banana Shake Juice' && 
+           this.data.productData.deluxePrice && 
+           this.data.productData.deluxePrice < this.data.productData.price
+  }
+
+  getDiscountPercentage () {
+    if (this.isPromotional()) {
+      const discount = ((this.data.productData.price - this.data.productData.deluxePrice) / this.data.productData.price) * 100
+      return Math.round(discount)
+    }
+    return 0
+  }
 }

@@ -113,3 +113,54 @@ mat-card {
   top: 30px;
   transform: rotate(-45deg);
 }
+
+.ribbon-promo {
+  background: linear-gradient(45deg, #ff6b35, #f7931e);
+  z-index: 10;
+}
+
+.ribbon-promo span {
+  background: linear-gradient(45deg, #ff6b35, #f7931e);
+  font-size: 14px;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: rotate(-45deg) scale(1); }
+  50% { transform: rotate(-45deg) scale(1.05); }
+  100% { transform: rotate(-45deg) scale(1); }
+}
+
+.promotional-pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.original-price {
+  color: #999;
+  font-size: 0.9em;
+}
+
+.special-price {
+  color: #ff6b35;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.discount-badge {
+  background: #ff6b35;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  font-weight: bold;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.7; }
+}

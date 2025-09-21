@@ -1,27 +1,39 @@
-<!--
-  ~ Copyright (c) 2014-2024 Bjoern Kimminich & the OWASP Juice Shop contributors.
-  ~ SPDX-License-Identifier: MIT
-  -->
-
 <mat-dialog-content>
 
-  <div class="container mat-typography" fxLayout="column">
-    <div fxLayout="row" fxLayout.lt-sm="column" fxLayoutGap="20px">
-      <div fxFlex="noshrink">
-        <img class="img-thumbnail" [src]="'assets/public/images/products/'+data.productData.image" alt={{data.productData.name}}>
+  <div class="container mat-typography">
+    <div>
+      <div>
+        <img class="img-thumbnail" alt="{{data.productData.name}}" [src]="'assets/public/images/products/' + data.productData.image">
       </div>
 
       <div>
         <h1>{{data.productData.name}}</h1>
+        <div *ngIf="isPromotional()" class="promotional-header">
+          <div class="promo-badge">🍌 NEW! SPECIAL LAUNCH OFFER!</div>
+          <div class="promo-message">40% OFF for 2 days only!</div>
+          <div class="urgency-message">⏰ Limited Time - Don't miss out!</div>
+        </div>
         <div [innerHTML]="data.productData.description"></div>
-        <br/>
+        <br>
         <div>
-          <p class="item-price">{{data.productData.price}}&curren;</p>
-          <div *ngIf="data.productData.points > 0" matTooltip="{{'LABEL_BONUS' | translate}}"
-               aria-label="Bonus points when buying the product">
+          <div *ngIf="!isPromotional()" class="regular-price">
+            <p class="item-price">{{data.productData.price}}&curren;</p>
+          </div>
+          <div *ngIf="isPromotional()" class="promotional-price-detail">
+            <div class="price-comparison">
+              <span class="original-price-large"><s>{{data.productData.price}}&curren;</s></span>
+              <span class="special-price-large">{{data.productData.deluxePrice}}&curren;</span>
+            </div>
+            <div class="savings-info">
+              <span class="discount-percentage">{{getDiscountPercentage()}}% OFF!</span>
+              <span class="savings-amount">You save {{data.productData.price - data.productData.deluxePrice}}&curren;</span>
+            </div>
+            <div class="cta-message">Order now before this amazing deal expires!</div>
+          </div>
+          <div>
             <span class="fa-2x fa-layers fa-fw">
             <i class="fas fa-crown"></i>
-            <span class="fa-layers-counter fa-layers-bottom-left fa-2x warn-notification" style="font-size: 47px;">{{ data.productData.points }}</span>
+            <span class="fa-layers-counter fa-layers-bottom-left fa-2x warn-notification">{{ data.productData.points }}</span>
           </span>
           </div>
         </div>
@@ -30,24 +42,21 @@
 
     <mat-divider class="detail-divider"></mat-divider>
     <button mat-button style="height: 0; position: absolute;">
-      <!-- 'absorbs' the auto-focus behavior -->
+      
     </button>
     <mat-expansion-panel class="mat-elevation-z0" aria-label="Expand for Reviews">
       <mat-expansion-panel-header>
         <mat-panel-title>
-          <span style="margin-right: 5px;" translate>LABEL_REVIEWS</span> <span>({{(reviews$| async)?.length}})</span>
+          <span translate>LABEL_REVIEWS</span> <span>({{(reviews$| async)?.length}})</span>
         </mat-panel-title>
       </mat-expansion-panel-header>
       <button mat-button style="height: 0; position: absolute;">
-        <!-- 'absorbs' the auto-focus behavior -->
+        
       </button>
-      <div *ngIf="(reviews$| async)?.length >= 1; else emptyResult">
-        <div *ngFor="let review of reviews$|async" class="comment">
-          <div fxLayout="row">
-            <div class="review-text"
-                 (click)="review.author !== 'Anonymous' && review.author === author && editReview(review)"
-                 matTooltipDisabled="{{review.author !== author}}" matTooltip="{{'LABEL_EDIT_REVIEW' | translate}}"
-                 matTooltipPosition="right">
+      <div *ngFor="let review of reviews$ | async; else emptyResult">
+        <div class="comment">
+          <div>
+            <div class="review-text">
               <cite>{{review.author}}</cite>
               <p>{{ review.message }}</p>
             </div>
@@ -56,8 +65,7 @@
                       class="rw-button" aria-label="Rate a helpful review">
                   <span class="fa-2x fa-layers fa-fw">
                     <mat-icon>thumb_up</mat-icon>
-                    <span
-                      class="fa-layers-counter fa-layers-bottom-right accent-notification" style="font-size: 32px;">{{ review.likesCount }}</span>
+                    <span class="fa-layers-counter fa-layers-bottom-right accent-notification">{{ review.likesCount }}</span>
                   </span>
               </button>
             </div>
@@ -77,13 +85,13 @@
 
       <mat-divider class="detail-divider"></mat-divider>
 
-      <h4 [style.display]="isLoggedIn() ? 'block' : 'none' " translate>WRITE_REVIEW</h4>
+      <h4 translate>WRITE_REVIEW</h4>
       <mat-form-field appearance="outline" color="accent"
                       [style.display]="isLoggedIn() ? 'block' : 'none' "  floatLabel="always">
         <mat-label translate>LABEL_REVIEW</mat-label>
         <mat-hint translate>
           <i class="fas fa-exclamation-circle"></i>
-          <em style="margin-left:5px;" translate>{{ 'MAX_TEXTAREA_LENGTH' | translate: {length: '160'} }}</em>
+          <em>{{ 'MAX_TEXTAREA_LENGTH' | translate: {length: '160'} }}</em>
         </mat-hint>
         <textarea [formControl]="reviewControl" #textPut cols="50" matInput
                   placeholder="{{'WRITE_REVIEW_PLACEHOLDER' | translate}}"
@@ -98,7 +106,7 @@
           <i class="material-icons">
             close
           </i>
-          <span>  {{'BTN_CLOSE' | translate}}</span>
+          <span translate>BTN_CLOSE</span>
         </button>
 
         <button type="submit" id="submitButton" [disabled]="!textPut.value.trim()" mat-raised-button color="primary"
@@ -108,8 +116,8 @@
           <i class="material-icons">
             send
           </i>
-          <span>
-            {{'BTN_SUBMIT' | translate}}
+          <span translate>
+            BTN_SUBMIT
           </span>
         </button>
       </mat-dialog-actions>

@@ -129,6 +129,15 @@ products:
     reviews:
       - { text: 'Fry liked it too.', author: bender }
   -
+    name: 'Banana Shake Juice'
+    description: 'Creamy and delicious banana shake made with fresh bananas, milk, and a hint of vanilla. Fresh bananas, whole milk, vanilla extract, honey, ice.'
+    price: 4.99
+    deluxePrice: 2.99
+    image: banana_juice.jpg
+    reviews:
+      - { text: '🍌 NEW! Banana Shake Juice - Special Launch Offer! 40% OFF for 2 days only!', author: admin }
+      - { text: 'Creamy, dreamy, and irresistibly delicious!', author: bender }
+  -
     name: 'OWASP Juice Shop T-Shirt'
     description: 'Real fans wear it 24/7!'
     price: 22.49

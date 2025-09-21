@@ -9,5 +9,6 @@ export interface Product {
   description: string
   image: string
   price: number
+  deluxePrice?: number
   points: number
 }
