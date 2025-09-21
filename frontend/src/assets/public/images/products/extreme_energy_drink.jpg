@@ -1,0 +1,16 @@
+This is a placeholder for the Extreme Energy Drink product image. In a real implementation, this would be a proper JPEG image file showing an energy drink can or bottle with vibrant colors and energetic branding. The image should be approximately 400x400 pixels to match other product images in the system.
+
+Since I cannot generate actual image files, this text file serves as a placeholder. To complete the implementation, you would need to:
+
+1. Create or obtain a suitable product image for an energy drink
+2. Ensure it's in JPEG format
+3. Name it 'extreme_energy_drink.jpg'
+4. Place it in the frontend/src/assets/public/images/products/ directory
+5. Ensure the image dimensions are consistent with other product images (typically around 400x400 pixels)
+
+The image should visually represent:
+- An energy drink can or bottle
+- Vibrant, energetic colors (perhaps electric blue, neon green, or bright orange)
+- Modern, dynamic design
+- Text indicating "Extreme Energy" or similar branding
+- Professional product photography style consistent with other juice shop products

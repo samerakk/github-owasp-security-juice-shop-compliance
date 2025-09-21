@@ -274,6 +274,15 @@ products:
     reviews:
       - { text: '0 st4rs f0r 7h3 h0rr1bl3 s3cur17y', author: uvogin }
   -
+    name: 'Extreme Energy Drink'
+    description: 'A high-caffeine energy drink with natural fruit extracts for maximum energy boost. Contains natural fruit extracts, caffeine, vitamins B6 & B12, taurine.'
+    price: 4.99
+    deluxePrice: 3.99
+    image: extreme_energy_drink.jpg
+    reviews:
+      - { text: 'Perfect for those late-night coding sessions!', author: admin }
+      - { text: 'Finally, a drink that matches my energy level!', author: bender }
+  -
     name: 'OWASP Juice Shop Sweden Tour 2017 Sticker Sheet (Special Edition)'
     description: '10 sheets of Sweden-themed stickers with 15 stickers on each.'
     price: 19.1
