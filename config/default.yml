@@ -274,6 +274,11 @@ products:
     reviews:
       - { text: '0 st4rs f0r 7h3 h0rr1bl3 s3cur17y', author: uvogin }
   -
+    name: 'Choco Delight'
+    description: 'Rich and creamy chocolate drink made with premium cocoa beans and topped with whipped cream'
+    price: 3.00
+    image: choco_delight.svg
+  -
     name: 'OWASP Juice Shop Sweden Tour 2017 Sticker Sheet (Special Edition)'
     description: '10 sheets of Sweden-themed stickers with 15 stickers on each.'
     price: 19.1
