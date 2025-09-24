@@ -51,11 +51,18 @@ export const cutOffPoisonNullByte = (str: string) => {
   return str
 }
 
-export const isAuthorized = () => expressJwt(({ secret: publicKey }) as any)
+// Rewrite these functions with secure JWT practices
+export const isAuthorized = () => expressJwt({ secret: publicKey, algorithms: ['RS256'] })
+export const denyAll = () => expressJwt({ secret: '' + Math.random(), algorithms: ['RS256'] })
+export const authorize = (user = {}) => jwt.sign(user, privateKey, { expiresIn: '6h', algorithm: 'RS256' })
+export const verify = (token: string) => token ? (jwt.verify as ((token: string, secret: string, options: jwt.VerifyOptions) => any))(token, publicKey, { algorithms: ['RS256'] }) : false
+export const decode = (token: string) => { return jwt.decode(token) }
+
+/**export const isAuthorized = () => expressJwt(({ secret: publicKey }) as any)
 export const denyAll = () => expressJwt({ secret: '' + Math.random() } as any)
 export const authorize = (user = {}) => jwt.sign(user, privateKey, { expiresIn: '6h', algorithm: 'RS256' })
 export const verify = (token: string) => token ? (jws.verify as ((token: string, secret: string) => boolean))(token, publicKey) : false
-export const decode = (token: string) => { return jws.decode(token)?.payload }
+export const decode = (token: string) => { return jws.decode(token)?.payload }**/
 
 export const sanitizeHtml = (html: string) => sanitizeHtmlLib(html)
 export const sanitizeLegacy = (input = '') => input.replace(/<(?:\w+)\W+?[\w]/gi, '')
