@@ -35,7 +35,7 @@ application:
   welcomeBanner:
     showOnFirstStart: true
     title: 'Welcome to OWASP Juice Shop!'
-    message: "<p>Being a web application with a vast number of intended security vulnerabilities, the <strong>OWASP Juice Shop</strong> is supposed to be the opposite of a best practice or template application for web developers: It is an awareness, training, demonstration and exercise tool for security risks in modern web applications. The <strong>OWASP Juice Shop</strong> is an open-source project hosted by the non-profit <a href='https://owasp.org' target='_blank'>Open Web Application Security Project (OWASP)</a> and is developed and maintained by volunteers. Check out the link below for more information and documentation on the project.</p><h1><a href='https://owasp-juice.shop' target='_blank'>https://owasp-juice.shop</a></h1>"
+    message: "<p>Being a web application with a vast number of intended security vulnerabilities, the <strong>OWASP Juice Shop</strong> is supposed to be the opposite of a best practice or template application for web developers: It is an awareness, training, demonstration and exercise tool for security risks in modern web applications. The <strong>OWASP Juice Shop</strong> is an open-source project hosted by the non-profit <a href='https://owasp.org' target='_blank'>Open Web Application Security Project (OWASP)</a> and is developed and maintained by volunteers. Check out the link below for more information and documentation on the project.</p><div style='background: linear-gradient(135deg, #4CAF50, #8BC34A); padding: 15px; margin: 20px 0; border-radius: 8px; color: white; text-align: center; box-shadow: 0 4px 8px rgba(0,0,0,0.2);'><h2 style='margin: 0 0 10px 0; color: white;'>🍎 NEW LAUNCH: Apple Pomace (No Sugar) 🍎</h2><p style='margin: 0; font-size: 16px; font-weight: bold;'>Healthy choice with <span style='background: #FF5722; padding: 2px 8px; border-radius: 4px;'>50% OFF</span> limited-time discount!</p><p style='margin: 5px 0 0 0; font-size: 14px;'>Perfect for health-conscious customers - now available in our product catalog!</p></div><h1><a href='https://owasp-juice.shop' target='_blank'>https://owasp-juice.shop</a></h1>"
   cookieConsent:
     message: 'This website uses fruit cookies to ensure you get the juiciest tracking experience.'
     dismissText: 'Me want it!'
@@ -235,6 +235,16 @@ products:
     price: 0.89
     limitPerUser: 5
     image: apple_pressings.jpg
+  -
+    name: 'Apple Pomace (No Sugar)'
+    description: 'Finest pressings of apples with no added sugar. Perfect for health-conscious customers! Allergy disclaimer: Might contain traces of worms. Can be <a href="/#recycle">sent back to us</a> for recycling. <strong>Limited-time 50% discount!</strong>'
+    price: 1.78
+    deluxePrice: 0.89
+    limitPerUser: 5
+    image: apple_pressings.jpg
+    reviews:
+      - { text: 'Finally, a healthy option that tastes great!', author: admin }
+      - { text: 'Perfect for my diet plan. Love the discount!', author: jim }
   -
     name: 'Fruit Press'
     description: 'Fruits go in. Juice comes out. Pomace you can send back to us for recycling purposes.'
