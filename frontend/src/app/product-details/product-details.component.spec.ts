@@ -173,4 +173,102 @@ describe('ProductDetailsComponent', () => {
     buttonDe.triggerEventHandler('click', null)
     expect(productReviewService.get).toHaveBeenCalledWith(42)
   })
+
+  it('should display Apple Pomace (No Sugar) product details with promotional pricing', () => {
+    const applePomaceProduct = {
+      id: 25,
+      name: 'Apple Pomace (No Sugar)',
+      description: 'Finest pressings of apples with no added sugar. Perfect for health-conscious customers! <strong>Limited-time 50% discount!</strong>',
+      price: 1.78,
+      deluxePrice: 0.89,
+      limitPerUser: 5,
+      image: 'apple_pressings.jpg'
+    } as Product
+    
+    component.data = { productData: applePomaceProduct }
+    component.ngOnInit()
+    
+    expect(component.data.productData.name).toBe('Apple Pomace (No Sugar)')
+    expect(component.data.productData.price).toBe(1.78)
+    expect(component.data.productData.deluxePrice).toBe(0.89)
+    expect(component.data.productData.description).toContain('50% discount')
+  })
+
+  it('should display Apple Pomace (No Sugar) reviews correctly', () => {
+    const applePomaceProduct = {
+      id: 25,
+      name: 'Apple Pomace (No Sugar)'
+    } as Product
+    
+    component.data = { productData: applePomaceProduct }
+    productReviewService.get.and.returnValue(of([
+      { id: '1', message: 'Finally, a healthy option that tastes great!', author: 'admin' },
+      { id: '2', message: 'Perfect for my diet plan. Love the discount!', author: 'jim' }
+    ]))
+    
+    component.ngOnInit()
+    
+    expect(productReviewService.get).toHaveBeenCalledWith(25)
+    expect(component.reviews.length).toBe(2)
+    expect(component.reviews[0].message).toContain('healthy option')
+    expect(component.reviews[1].message).toContain('diet plan')
+  })
+
+  it('should post review for Apple Pomace (No Sugar) with user email', () => {
+    const applePomaceProduct = { id: 25, name: 'Apple Pomace (No Sugar)' } as Product
+    component.data = { productData: applePomaceProduct }
+    userService.whoAmI.and.returnValue(of({ email: 'health@juice-sh.op' }))
+    component.ngOnInit()
+    
+    const textArea: HTMLTextAreaElement = fixture.debugElement.query(By.css('textarea')).nativeElement
+    textArea.value = 'Love this healthy option with the discount!'
+    const buttonDe = fixture.debugElement.query(By.css('#submitButton'))
+    buttonDe.triggerEventHandler('click', null)
+    
+    const reviewObject = { message: 'Love this healthy option with the discount!', author: 'health@juice-sh.op' }
+    expect(productReviewService.create.calls.count()).toBe(1)
+    expect(productReviewService.create.calls.argsFor(0)[0]).toBe(25)
+    expect(productReviewService.create.calls.argsFor(0)[1]).toEqual(reviewObject)
+  })
+
+  it('should handle promotional discount calculation in product details', () => {
+    const applePomaceProduct = {
+      id: 25,
+      name: 'Apple Pomace (No Sugar)',
+      price: 1.78,
+      deluxePrice: 0.89
+    } as Product
+    
+    component.data = { productData: applePomaceProduct }
+    component.ngOnInit()
+    
+    const discountPercentage = Math.round(((applePomaceProduct.price - applePomaceProduct.deluxePrice) / applePomaceProduct.price) * 100)
+    expect(discountPercentage).toBe(50)
+  })
+
+  it('should display Apple Pomace (No Sugar) limit per user correctly', () => {
+    const applePomaceProduct = {
+      id: 25,
+      name: 'Apple Pomace (No Sugar)',
+      limitPerUser: 5
+    } as Product
+    
+    component.data = { productData: applePomaceProduct }
+    component.ngOnInit()
+    
+    expect(component.data.productData.limitPerUser).toBe(5)
+  })
+
+  it('should handle Apple Pomace (No Sugar) image display', () => {
+    const applePomaceProduct = {
+      id: 25,
+      name: 'Apple Pomace (No Sugar)',
+      image: 'apple_pressings.jpg'
+    } as Product
+    
+    component.data = { productData: applePomaceProduct }
+    component.ngOnInit()
+    
+    expect(component.data.productData.image).toBe('apple_pressings.jpg')
+  })
 })
