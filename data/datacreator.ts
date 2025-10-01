@@ -344,7 +344,8 @@ async function createProducts () {
           description: product.description,
           price: product.price,
           deluxePrice: product.deluxePrice ?? product.price,
-          image: product.image
+          image: product.image,
+          soldOut: product.soldOut ?? false
         }).catch(
           (err: unknown) => {
             logger.error(`Could not insert Product ${product.name}: ${utils.getErrorMessage(err)}`)

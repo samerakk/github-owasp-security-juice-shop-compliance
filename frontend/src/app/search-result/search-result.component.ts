@@ -33,6 +33,7 @@ interface TableEntry {
   image: string
   description: string
   quantity?: number
+  soldOut?: boolean
 }
 
 @Component({
@@ -74,7 +75,8 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
           deluxePrice: product.deluxePrice,
           id: product.id,
           image: product.image,
-          description: product.description
+          description: product.description,
+          soldOut: product.soldOut
         })
       }
       for (const quantity of quantities) {

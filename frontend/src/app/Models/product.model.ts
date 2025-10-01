@@ -10,4 +10,5 @@ export interface Product {
   image: string
   price: number
   points: number
+  soldOut?: boolean
 }

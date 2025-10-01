@@ -1,0 +1,75 @@
+<div>
+
+  <div class="table-container custom-slate">
+
+    <div class="heading mat-elevation-z6">
+      <div>
+        <span>{{"TITLE_SEARCH_RESULTS" | translate}} - </span>
+        <span id="searchValue"></span>
+      </div>
+      <div>{{"TITLE_ALL_PRODUCTS" | translate}}</div>
+      <div id="search-result-heading"></div>
+    </div>
+    <div>
+      <mat-grid-list #table (window:resize)="onResize($event)" [cols]="breakpoint" gutterSize="30px">
+        <mat-grid-tile *ngFor="let item of gridDataSource | async">
+          <mat-card [style.width]="'100%'" class="mat-elevation-z6 ribbon-card">
+            <div class="ribbon ribbon-top-left" *ngIf="item.quantity && item.quantity <= 5 && !item.soldOut"><span>{{"LABEL_ONLY_QUANTITY_LEFT" | translate: {quantity: item.quantity} }}</span>
+            </div>
+            <div class="ribbon ribbon-top-left ribbon-sold" *ngIf="item.soldOut"><span>{{"LABEL_SOLD_OUT" | translate}}</span></div>
+            <div class="product">
+              <div class="img-container">
+                <img alt="{{item.name}}" class="img-responsive img-thumbnail" src="assets/public/images/products/{{item.image}}">
+              </div>
+              <div>
+                <div class="item-name">
+                  {{item.name}}
+                </div>
+                <div class="item-price">
+                  <span *ngIf="!isDeluxe()">{{item.price}}&curren;</span>
+                  <span *ngIf="isDeluxe()"><s>{{item.price}}</s> {{ item.deluxePrice }}&curren;</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button (click)="addToBasket(item.id)" *ngIf="isLoggedIn() && !item.soldOut" aria-label="Add to Basket" class="btn-basket"
+                      color="primary" mat-button mat-raised-button>
+                <span>{{"ADD_BASKET" | translate}}</span>
+              </button>
+              <button *ngIf="isLoggedIn() && item.soldOut" aria-label="Sold Out" class="btn-basket btn-sold-out"
+                      color="warn" mat-button mat-raised-button disabled>
+                <span>{{"LABEL_SOLD_OUT" | translate}}</span>
+              </button>
+            </div>
+          </mat-card>
+        </mat-grid-tile>
+      </mat-grid-list>
+    </div>
+
+    <ng-template #emptyResult>
+      <mat-card class="mat-elevation-z6 emptyState">
+        <img alt=" No results found" class="img-responsive noResult" src="assets/public/images/products/no-results.png">
+        <mat-card-title>
+          <span class="noResultText">
+            {{"NO_SEARCH_RESULT" | translate}}
+          </span>
+        </mat-card-title>
+        <mat-card-content>
+          <span class="noResultText">
+            {{"EMPTY_SEARCH_RESULT" | translate}}
+          </span>
+        </mat-card-content>
+      </mat-card>
+    </ng-template>
+
+    <mat-divider></mat-divider>
+
+    <mat-paginator #paginator
+                   [pageSize]="12"
+                   [pageSizeOptions]="pageSizeOptions"
+                   [length]="resultsLength"
+                   class="mat-elevation-z6"
+                   color="accent">
+    </mat-paginator>
+  </div>
+</div>
