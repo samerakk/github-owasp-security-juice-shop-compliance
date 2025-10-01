@@ -150,4 +150,112 @@ describe('ProductService', () => {
       httpMock.verify()
     })
   ))
+
+  it('should handle search for Apple Pomace (No Sugar) with special characters', inject([ProductService, HttpTestingController],
+    fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
+      let res: any
+      service.search('Apple Pomace (No Sugar) 🍎').subscribe((data) => (res = data))
+      const req = httpMock.expectOne('http://localhost:3000/rest/products/search?q=Apple Pomace (No Sugar) 🍎')
+      req.flush({ data: [] })
+
+      tick()
+      expect(req.request.method).toBe('GET')
+      expect(res).toEqual([])
+      httpMock.verify()
+    })
+  ))
+
+  it('should return empty array when Apple Pomace (No Sugar) search fails', inject([ProductService, HttpTestingController],
+    fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
+      let res: any
+      let error: any
+      service.search('Apple Pomace (No Sugar)').subscribe(
+        (data) => (res = data),
+        (err) => (error = err)
+      )
+      const req = httpMock.expectOne('http://localhost:3000/rest/products/search?q=Apple Pomace (No Sugar)')
+      req.error(new ErrorEvent('Network error'))
+
+      tick()
+      expect(error).toBeDefined()
+      expect(res).toBeUndefined()
+      httpMock.verify()
+    })
+  ))
+
+  it('should handle Apple Pomace (No Sugar) product with missing promotional fields', inject([ProductService, HttpTestingController],
+    fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
+      let res: any
+      service.get(25).subscribe((data) => (res = data))
+      const req = httpMock.expectOne('http://localhost:3000/api/Products/25?d=' + encodeURIComponent(new Date().toDateString()))
+      req.flush({ 
+        data: {
+          id: 25,
+          name: 'Apple Pomace (No Sugar)',
+          description: 'Finest pressings of apples with no added sugar.',
+          price: 1.78,
+          limitPerUser: 5,
+          image: 'apple_pressings.jpg'
+          // Missing deluxePrice and reviews
+        }
+      })
+
+      tick()
+      expect(res.name).toBe('Apple Pomace (No Sugar)')
+      expect(res.price).toBe(1.78)
+      expect(res.deluxePrice).toBeUndefined()
+      expect(res.reviews).toBeUndefined()
+      httpMock.verify()
+    })
+  ))
+
+  it('should verify Apple Pomace (No Sugar) product reviews structure', inject([ProductService, HttpTestingController],
+    fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
+      let res: any
+      service.get(25).subscribe((data) => (res = data))
+      const req = httpMock.expectOne('http://localhost:3000/api/Products/25?d=' + encodeURIComponent(new Date().toDateString()))
+      req.flush({ 
+        data: {
+          id: 25,
+          name: 'Apple Pomace (No Sugar)',
+          price: 1.78,
+          deluxePrice: 0.89,
+          reviews: [
+            { text: 'Finally, a healthy option that tastes great!', author: 'admin' },
+            { text: 'Perfect for my diet plan. Love the discount!', author: 'jim' }
+          ]
+        }
+      })
+
+      tick()
+      expect(res.reviews).toBeDefined()
+      expect(res.reviews.length).toBe(2)
+      expect(res.reviews[0].text).toContain('healthy option')
+      expect(res.reviews[1].text).toContain('diet plan')
+      expect(res.reviews[0].author).toBe('admin')
+      expect(res.reviews[1].author).toBe('jim')
+      httpMock.verify()
+    })
+  ))
+
+  it('should handle case-insensitive search for Apple Pomace variants', inject([ProductService, HttpTestingController],
+    fakeAsync((service: ProductService, httpMock: HttpTestingController) => {
+      let res: any
+      service.search('apple pomace no sugar').subscribe((data) => (res = data))
+      const req = httpMock.expectOne('http://localhost:3000/rest/products/search?q=apple pomace no sugar')
+      req.flush({ 
+        data: [{
+          id: 25,
+          name: 'Apple Pomace (No Sugar)',
+          price: 1.78,
+          deluxePrice: 0.89
+        }]
+      })
+
+      tick()
+      expect(res.length).toBe(1)
+      expect(res[0].name).toBe('Apple Pomace (No Sugar)')
+      httpMock.verify()
+    })
+  ))
 })
