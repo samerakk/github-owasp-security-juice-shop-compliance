@@ -6,6 +6,7 @@
 import { type Request, type Response, type NextFunction } from 'express'
 import { BasketItemModel } from '../models/basketitem'
 import { QuantityModel } from '../models/quantity'
+import { ProductModel } from '../models/product'
 import challengeUtils = require('../lib/challengeUtils')
 
 import * as utils from '../lib/utils'
@@ -85,6 +86,13 @@ async function quantityCheck (req: Request, res: Response, next: NextFunction, i
   const product = await QuantityModel.findOne({ where: { ProductId: id } })
   if (product == null) {
     throw new Error('No such product found!')
+  }
+
+  // Check if product is sold out
+  const productInfo = await ProductModel.findOne({ where: { id } })
+  if (productInfo?.soldOut) {
+    res.status(400).json({ error: res.__('This product is sold out! Sorry for the inconvenience.') })
+    return
   }
 
   // is product limited per user and order, except if user is deluxe?

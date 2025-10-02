@@ -31,7 +31,7 @@ application:
     questionnaireUrl: ~
   recyclePage:
     topProductImage: fruit_press.jpg
-    bottomProductImage: apple_pressings.jpg
+    bottomProductImage: fruit_press.jpg
   welcomeBanner:
     showOnFirstStart: true
     title: 'Welcome to OWASP Juice Shop!'
@@ -92,6 +92,7 @@ products:
     limitPerUser: 5
     description: 'The all-time classic.'
     image: apple_juice.jpg
+    soldOut: true
     reviews:
       - { text: 'One of my favorites!', author: admin }
   -
@@ -235,6 +236,7 @@ products:
     price: 0.89
     limitPerUser: 5
     image: apple_pressings.jpg
+    soldOut: true
   -
     name: 'Fruit Press'
     description: 'Fruits go in. Juice comes out. Pomace you can send back to us for recycling purposes.'
