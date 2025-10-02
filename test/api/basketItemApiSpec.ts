@@ -83,6 +83,39 @@ describe('/api/BasketItems', () => {
       .expect('status', 400)
       .expect('json', 'error', 'You can order only up to 5 items of this product.')
   })
+
+  it('POST new Lemon Juice (1000ml) basket item respects limit of 3', () => {
+    return frisby.get(API_URL + '/Products', { headers: authHeader })
+      .expect('status', 200)
+      .then(({ json }) => {
+        const lemonJuice1000ml = json.data.find((product: any) => product.name === 'Lemon Juice (1000ml)')
+        expect(lemonJuice1000ml).toBeDefined()
+        
+        // Test adding within limit
+        return frisby.post(API_URL + '/BasketItems', {
+          headers: authHeader,
+          body: {
+            BasketId: 2,
+            ProductId: lemonJuice1000ml.id,
+            quantity: 3
+          }
+        })
+          .expect('status', 200)
+          .then(() => {
+            // Test adding more than limit
+            return frisby.post(API_URL + '/BasketItems', {
+              headers: authHeader,
+              body: {
+                BasketId: 2,
+                ProductId: lemonJuice1000ml.id,
+                quantity: 4
+              }
+            })
+              .expect('status', 400)
+              .expect('json', 'error', 'You can order only up to 3 items of this product.')
+          })
+      })
+  })
 })
 
 describe('/api/BasketItems/:id', () => {
