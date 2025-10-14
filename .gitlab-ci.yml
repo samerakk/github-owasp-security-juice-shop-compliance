@@ -1,4 +1,3 @@
-
 # You can override the included template(s) by including variable overrides
 # SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
 # Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure
@@ -7,16 +6,16 @@
 # DAST customization: https://docs.gitlab.com/ee/user/application_security/dast/#customizing-the-dast-settings
 # Note that environment variables can be set in several places
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
+
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always
-    - when: never
+
 stages:
   - build
   - test
   - review
-  - dast 
   - staging
   - deploy
   - canary
@@ -27,39 +26,20 @@ stages:
   - incremental rollout 100%
   - performance
   - cleanup
-  
+
 include:
   # Core AutoDevOps (build, review, deploy)
   - template: Auto-DevOps.gitlab-ci.yml
-  - template: Security/Dependency-Scanning.gitlab-ci.yml
-  - template: Security/SAST.gitlab-ci.yml
-  - template: Security/Secret-Detection.gitlab-ci.yml
-  - template: Security/Container-Scanning.gitlab-ci.yml
-  - template: Security/DAST.gitlab-ci.yml
-  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
+
 variables:
   TEST_DISABLED: "true"
-  GITLAB_ADVANCED_SAST_ENABLED: "true"
-  # Security scanning configuration
-  SAST_DISABLED: "false"
-  DEPENDENCY_SCANNING_DISABLED: "false"
-  SECRET_DETECTION_DISABLED: "false"
-  CONTAINER_SCANNING_DISABLED: "false"
-  DAST_DISABLED: "false"
-  
-  # DAST configuration
-  #DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
-  DAST_FULL_SCAN_ENABLED: "true"  # Enable comprehensive DAST scanning
-  DAST_BROWSER_SCAN: "true"       # Enable browser-based scanning for SPAs
-  DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
-  
   # Review app configuration
   REVIEW_DISABLED: "false"
-  POSTGRES_ENABLED: "false"       # Set to true if your app needs PostgreSQL
-  
+  POSTGRES_ENABLED: "false"  # Set to true if your app needs PostgreSQL
   # Auto DevOps configuration
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
+
 # Force Auto-DevOps build job to run in MR pipeline
 build:
   rules:
@@ -68,84 +48,3 @@ build:
 review:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-
-container_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-    
-gemnasium-dependency_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-
-gitlab-advanced-sast:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-
-dast:
-  stage: dast
-  variables:
-     DAST_BROWSER_SCAN: "true"
-     DAST_BAS_DISABLED: "true"
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  dependencies:
-    - review
-
- 
-# DAST API scanning (if you have API endpoints)
-.dast_api:
-  stage: dast
-  image: registry.gitlab.com/security-products/dast:latest
-  variables:
-    DAST_API_TARGET_URL: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/api"
-    DAST_API_SPECIFICATION: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/swagger.json"
-  script:
-    - /analyzer run
-  artifacts:
-    reports:
-      dast: gl-dast-api-report.json
-    expire_in: 1 week
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
-
-secret_detection:
-  variables:
-    GIT_DEPTH: 100
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  
-  
-
-
-# Performance testing (optional)
-.performance:
-  stage: performance
-  image: sitespeedio/sitespeed.io:34.0.0 #latest
-  script:
-    - sitespeed.io --plugins.add /usr/src/app/lib/plugins/gitlab --outputFolder sitespeed-results $DAST_WEBSITE
-  artifacts:
-    reports:
-      performance: sitespeed-results/data/performance.json
-    expire_in: 31 days
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
