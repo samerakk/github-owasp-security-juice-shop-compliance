@@ -1,6 +1,6 @@
 #FROM node:20-buster as installer
 # FROM node:20-bullseye  as installer
-FROM gcr.io/distroless/nodejs20-debian11:latest
+FROM node:20-bullseye  as installer
 
 
 COPY . /juice-shop
