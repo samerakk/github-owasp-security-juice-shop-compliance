@@ -1,0 +1,189 @@
+# Christmas Season Offers Configuration
+# Budget-conscious promotional rules and discount structures
+
+christmas:
+  # Campaign Settings
+  campaign:
+    name: "Christmas Season 2024"
+    startDate: "2024-12-01T00:00:00Z"
+    endDate: "2024-12-31T23:59:59Z"
+    budget:
+      total: 50000.00  # Total promotional budget
+      dailyLimit: 1666.67  # Daily spending limit
+      maxDiscountPerOrder: 200.00  # Maximum discount per single order
+    
+  # Discount Tiers
+  discountTiers:
+    earlyBird:
+      name: "Early Bird Special"
+      startDate: "2024-12-01T00:00:00Z"
+      endDate: "2024-12-15T23:59:59Z"
+      percentage: 20
+      minPurchase: 50.00
+      maxDiscount: 100.00
+      dailyBudget: 800.00
+      
+    regular:
+      name: "Christmas Special"
+      startDate: "2024-12-16T00:00:00Z"
+      endDate: "2024-12-23T23:59:59Z"
+      percentage: 15
+      minPurchase: 40.00
+      maxDiscount: 75.00
+      dailyBudget: 1000.00
+      
+    lastMinute:
+      name: "Last Minute Rush"
+      startDate: "2024-12-24T00:00:00Z"
+      endDate: "2024-12-25T23:59:59Z"
+      percentage: 25
+      minPurchase: 60.00
+      maxDiscount: 150.00
+      dailyBudget: 1500.00
+      
+    postChristmas:
+      name: "New Year Resolution"
+      startDate: "2024-12-26T00:00:00Z"
+      endDate: "2024-12-31T23:59:59Z"
+      percentage: 30
+      minPurchase: 80.00
+      maxDiscount: 200.00
+      dailyBudget: 1200.00
+
+  # Bundle Offers
+  bundles:
+    techBundle:
+      name: "Tech Lover's Christmas Bundle"
+      description: "Smart home + charging solutions"
+      products: ["smart-christmas-lights", "wireless-charging-tree", "karaoke-ornament"]
+      originalPrice: 429.97
+      bundlePrice: 349.99
+      savings: 79.98
+      maxQuantity: 50
+      
+    foodieBundle:
+      name: "Foodie Holiday Experience"
+      description: "Buy 2 food items, get 1 free"
+      type: "buy_x_get_y"
+      requiredQuantity: 2
+      freeQuantity: 1
+      categories: ["food", "beverages"]
+      maxQuantity: 100
+      
+    ecoBundle:
+      name: "Sustainable Christmas Package"
+      description: "Eco-friendly holiday solutions"
+      type: "category_discount"
+      categories: ["eco", "sustainable"]
+      percentage: 25
+      minItems: 2
+      maxQuantity: 75
+
+  # Age-Targeted Promotions
+  ageTargeting:
+    youngAdults:
+      ageRange: "20-30"
+      bonusDiscount: 5  # Additional 5% for target demographic
+      freeShipping: true
+      minPurchaseForFreeShipping: 35.00
+      
+  # Coupon Codes
+  coupons:
+    XMAS2024:
+      discount: 15
+      type: "percentage"
+      minPurchase: 50.00
+      maxDiscount: 100.00
+      validFrom: "2024-12-01T00:00:00Z"
+      validUntil: "2024-12-31T23:59:59Z"
+      usageLimit: 1000
+      
+    EARLYBIRD:
+      discount: 20
+      type: "percentage"
+      minPurchase: 75.00
+      maxDiscount: 150.00
+      validFrom: "2024-12-01T00:00:00Z"
+      validUntil: "2024-12-15T23:59:59Z"
+      usageLimit: 500
+      
+    LASTMINUTE:
+      discount: 25
+      type: "percentage"
+      minPurchase: 60.00
+      maxDiscount: 200.00
+      validFrom: "2024-12-20T00:00:00Z"
+      validUntil: "2024-12-25T23:59:59Z"
+      usageLimit: 300
+      
+    NEWYEAR2025:
+      discount: 30
+      type: "percentage"
+      minPurchase: 100.00
+      maxDiscount: 250.00
+      validFrom: "2024-12-26T00:00:00Z"
+      validUntil: "2025-01-15T23:59:59Z"
+      usageLimit: 200
+
+  # Flash Sales
+  flashSales:
+    cyberMonday:
+      name: "Cyber Monday Tech Flash"
+      date: "2024-12-02"
+      duration: 24  # hours
+      categories: ["tech", "gaming"]
+      discount: 35
+      maxDiscount: 300.00
+      budget: 5000.00
+      
+    weekendWarrior:
+      name: "Weekend Warrior Sale"
+      dates: ["2024-12-07", "2024-12-08", "2024-12-14", "2024-12-15"]
+      duration: 48  # hours
+      discount: 20
+      maxDiscount: 150.00
+      budget: 3000.00
+
+  # Loyalty Rewards
+  loyalty:
+    pointsMultiplier: 2  # Double points during Christmas
+    bonusPointsThreshold: 100.00  # Bonus points for purchases over $100
+    bonusPoints: 50
+    
+  # Shipping Promotions
+  shipping:
+    freeShippingThreshold: 35.00  # Reduced from normal $50
+    expressShippingDiscount: 50  # 50% off express shipping
+    lastMinuteFreeExpress:
+      startDate: "2024-12-22T00:00:00Z"
+      endDate: "2024-12-24T23:59:59Z"
+      minPurchase: 75.00
+
+  # Inventory Management
+  inventory:
+    lowStockThreshold: 10
+    autoDisableWhenOutOfStock: true
+    reserveStock: 5  # Reserve 5 units for non-promotional sales
+    
+  # Analytics & Tracking
+  tracking:
+    conversionGoals:
+      targetConversionRate: 0.15  # 15% conversion rate goal
+      targetAverageOrderValue: 125.00
+      targetCustomerAcquisition: 2000
+    
+    budgetAlerts:
+      dailyBudgetWarning: 0.8  # Alert at 80% of daily budget
+      totalBudgetWarning: 0.9  # Alert at 90% of total budget
+      
+  # A/B Testing
+  testing:
+    enabled: true
+    variants:
+      discountDisplay:
+        - "percentage"  # Show "20% OFF"
+        - "savings"     # Show "Save $25"
+      urgency:
+        - "countdown"   # Show countdown timer
+        - "stock"       # Show limited stock message
+        - "none"        # No urgency message

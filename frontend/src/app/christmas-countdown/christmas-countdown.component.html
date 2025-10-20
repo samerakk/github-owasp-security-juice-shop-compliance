@@ -1,0 +1,101 @@
+<!--
+  ~ Copyright (c) 2014-2024 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<div class="countdown-container" [class.urgent]="isUrgent" [class.expired]="isExpired">
+  <!-- Header -->
+  <div class="countdown-header" *ngIf="config.title || config.subtitle">
+    <h2 class="countdown-title" *ngIf="config.title">{{ config.title }}</h2>
+    <p class="countdown-subtitle" *ngIf="config.subtitle && !isExpired">{{ config.subtitle }}</p>
+    <p class="countdown-subtitle expired-message" *ngIf="isExpired">
+      🎄 Christmas has arrived! Check out our New Year offers! 🎊
+    </p>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-container" *ngIf="!isExpired">
+    <div class="progress-bar">
+      <div 
+        class="progress-fill" 
+        [style.width.%]="progressPercentage"
+        [style.background-color]="getProgressColor()">
+      </div>
+    </div>
+    <div class="progress-label">
+      {{ progressPercentage.toFixed(0) }}% of Christmas season completed
+    </div>
+  </div>
+
+  <!-- Countdown Display -->
+  <div class="countdown-display" *ngIf="!isExpired">
+    <!-- Days -->
+    <div 
+      class="time-unit" 
+      *ngIf="shouldShowUnit('days')"
+      [style.animation-delay]="getAnimationDelay(0)">
+      <div class="time-number">{{ getTimeUnit('days') }}</div>
+      <div class="time-label">{{ getUnitLabel('days', timeRemaining.days) }}</div>
+    </div>
+
+    <!-- Hours -->
+    <div 
+      class="time-unit" 
+      *ngIf="shouldShowUnit('hours')"
+      [style.animation-delay]="getAnimationDelay(1)">
+      <div class="time-number">{{ getTimeUnit('hours') }}</div>
+      <div class="time-label">{{ getUnitLabel('hours', timeRemaining.hours) }}</div>
+    </div>
+
+    <!-- Minutes -->
+    <div 
+      class="time-unit" 
+      *ngIf="shouldShowUnit('minutes')"
+      [style.animation-delay]="getAnimationDelay(2)">
+      <div class="time-number">{{ getTimeUnit('minutes') }}</div>
+      <div class="time-label">{{ getUnitLabel('minutes', timeRemaining.minutes) }}</div>
+    </div>
+
+    <!-- Seconds -->
+    <div 
+      class="time-unit" 
+      *ngIf="shouldShowUnit('seconds')"
+      [style.animation-delay]="getAnimationDelay(3)">
+      <div class="time-number">{{ getTimeUnit('seconds') }}</div>
+      <div class="time-label">{{ getUnitLabel('seconds', timeRemaining.seconds) }}</div>
+    </div>
+  </div>
+
+  <!-- Urgency Message -->
+  <div class="urgency-message" *ngIf="isUrgent && !isExpired && getUrgencyMessage()">
+    <mat-icon>warning</mat-icon>
+    <span>{{ getUrgencyMessage() }}</span>
+  </div>
+
+  <!-- Expired State -->
+  <div class="expired-state" *ngIf="isExpired">
+    <div class="expired-icon">🎁</div>
+    <h3>Christmas Offers Have Ended!</h3>
+    <p>But don't worry - check out our amazing New Year deals!</p>
+    <button mat-raised-button color="accent" class="new-offers-btn">
+      <mat-icon>celebration</mat-icon>
+      View New Year Offers
+    </button>
+  </div>
+
+  <!-- Compact Display (Alternative) -->
+  <div class="compact-display" *ngIf="!isExpired" style="display: none;">
+    <mat-icon class="clock-icon">schedule</mat-icon>
+    <span class="compact-time">{{ formatTimeRemaining() }}</span>
+    <span class="compact-label">until Christmas!</span>
+  </div>
+</div>
+
+<!-- Floating Countdown (for sticky positioning) -->
+<div class="floating-countdown" *ngIf="!isExpired" style="display: none;">
+  <div class="floating-content">
+    <span class="floating-emoji">🎄</span>
+    <span class="floating-time">{{ formatTimeRemaining() }}</span>
+    <span class="floating-text">left!</span>
+  </div>
+</div>
