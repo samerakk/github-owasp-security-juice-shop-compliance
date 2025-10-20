@@ -1,0 +1,41 @@
+# Promotional configuration for OWASP Juice Shop
+# Copyright (c) 2014-2024 Bjoern Kimminich & the OWASP Juice Shop contributors.
+# SPDX-License-Identifier: MIT
+
+promotions:
+  appleJuicePromotion:
+    productId: 1
+    productName: 'Apple Juice (1000ml)'
+    discountPercentage: 50
+    startDate: '2024-01-01T00:00:00Z'
+    endDate: '2024-12-31T23:59:59Z'
+    isActive: true
+    description: 'Limited time 50% off Apple Juice (1000ml)'
+    bannerText: '50% OFF Apple Juice!'
+    urgencyMessage: 'Hurry! This offer won\'t last long.'
+    features:
+      - '100% Natural'
+      - 'No Added Sugar'
+      - 'Rich in Vitamins'
+    socialProof:
+      rating: 4.8
+      reviewCount: 127
+      recentPurchases: 15
+    pricing:
+      originalPrice: 1.99
+      discountedPrice: 0.99
+      savings: 1.00
+    limits:
+      maxQuantityPerUser: 10
+      totalStockLimit: 1000
+    display:
+      showBanner: true
+      showSection: true
+      highlightInProductList: true
+      badgeText: '50% OFF'
+      badgeColor: '#ff6b35'
+    conditions:
+      requireLogin: true
+      minimumOrderValue: 0
+      applicableRegions: ['all']
+      excludedUsers: []

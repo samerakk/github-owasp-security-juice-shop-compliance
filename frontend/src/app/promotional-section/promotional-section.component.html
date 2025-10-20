@@ -1,0 +1,125 @@
+<div class="promotional-section" *ngIf="isPromotionActive">
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">🍎 Limited Time Offer!</h2>
+      <div class="countdown-badge">
+        <span class="countdown-text">Ends in: {{ formatTimeRemaining() }}</span>
+      </div>
+    </div>
+    
+    <div class="promotion-content">
+      <div class="product-showcase">
+        <div class="product-image-container">
+          <img src="assets/public/images/products/apple_juice.jpg" 
+               alt="Apple Juice (1000ml)" 
+               class="product-image">
+          <div class="discount-overlay">
+            <span class="discount-text">50% OFF</span>
+          </div>
+        </div>
+        
+        <div class="product-info">
+          <h3 class="product-name">Apple Juice (1000ml)</h3>
+          <p class="product-description">
+            The all-time classic! Made from the finest apples, this refreshing juice 
+            is perfect for any time of day. Don't miss this incredible deal!
+          </p>
+          
+          <div class="product-features">
+            <div class="feature">
+              <mat-icon>check_circle</mat-icon>
+              <span>100% Natural</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check_circle</mat-icon>
+              <span>No Added Sugar</span>
+            </div>
+            <div class="feature">
+              <mat-icon>check_circle</mat-icon>
+              <span>Rich in Vitamins</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="pricing-section">
+        <div class="price-comparison">
+          <div class="original-price-section">
+            <span class="price-label">Regular Price:</span>
+            <span class="original-price">1.99¤</span>
+          </div>
+          
+          <div class="discounted-price-section">
+            <span class="price-label">Special Price:</span>
+            <span class="discounted-price">0.99¤</span>
+            <span class="savings-badge">Save 1.00¤</span>
+          </div>
+        </div>
+        
+        <div class="promotion-details">
+          <div class="detail-item">
+            <mat-icon>schedule</mat-icon>
+            <span>Limited time offer</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon>local_shipping</mat-icon>
+            <span>Free shipping on orders over 10¤</span>
+          </div>
+          <div class="detail-item">
+            <mat-icon>star</mat-icon>
+            <span>Customer favorite</span>
+          </div>
+        </div>
+        
+        <div class="action-buttons">
+          <button mat-raised-button 
+                  color="accent" 
+                  class="primary-cta"
+                  (click)="addToBasket()"
+                  *ngIf="isLoggedIn()"
+                  [disabled]="!isPromotionActive">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add to Cart - 0.99¤
+          </button>
+          
+          <button mat-raised-button 
+                  color="primary" 
+                  class="secondary-cta"
+                  routerLink="/login"
+                  *ngIf="!isLoggedIn()">
+            <mat-icon>login</mat-icon>
+            Login to Purchase
+          </button>
+          
+          <button mat-stroked-button 
+                  class="tertiary-cta"
+                  (click)="viewProductDetails()">
+            <mat-icon>info</mat-icon>
+            View Details
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="promotion-footer">
+      <div class="urgency-message">
+        <mat-icon class="warning-icon">warning</mat-icon>
+        <span>Hurry! This offer won't last long. Stock is limited!</span>
+      </div>
+      
+      <div class="social-proof">
+        <div class="rating">
+          <div class="stars">
+            <mat-icon *ngFor="let star of [1,2,3,4,5]">star</mat-icon>
+          </div>
+          <span class="rating-text">4.8/5 (127 reviews)</span>
+        </div>
+        
+        <div class="recent-purchases">
+          <mat-icon>people</mat-icon>
+          <span>{{ recentPurchases }} people bought this in the last hour</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
