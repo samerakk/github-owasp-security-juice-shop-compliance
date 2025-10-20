@@ -125,6 +125,54 @@ Feel free to have a look at the latest version of OWASP Juice Shop:
 > supposed__ to use this instance for your own hacking endeavours! No
 > guaranteed uptime! Guaranteed stern looks if you break it!
 
+## Features
+
+### Promotional Pricing
+
+OWASP Juice Shop now includes a promotional pricing system that allows for time-based discounts on products. This feature demonstrates real-world e-commerce functionality with the following capabilities:
+
+#### Key Features
+- **Time-based Promotions**: Configure promotional periods with specific start and end dates
+- **Percentage Discounts**: Apply percentage-based discounts (e.g., 50% off)
+- **Product-specific Promotions**: Target specific products for promotional pricing
+- **Automatic Expiration**: Promotions automatically expire after the configured period
+- **Frontend Integration**: Promotional pricing is displayed in search results, product details, and shopping cart
+
+#### Implementation Details
+- **Apple Juice (1000ml)** includes a 50% discount promotion for 3 days
+- Promotional pricing is calculated server-side and validated client-side
+- Integration with existing deluxe pricing system
+- Comprehensive test coverage including unit, integration, and end-to-end tests
+
+#### Configuration
+Promotional pricing is configured in the product configuration files (`config/default.yml`):
+
+```yaml
+products:
+  - name: 'Apple Juice (1000ml)'
+    price: 1.99
+    deluxePrice: 0.99
+    promotion:
+      discount: 50
+      startDate: '2024-01-01T00:00:00Z'
+      endDate: '2024-01-04T00:00:00Z'
+      active: true
+```
+
+#### API Integration
+The promotional pricing system integrates with the existing product search API (`/rest/products/search`) and returns additional fields:
+- `hasPromotion`: Boolean indicating if the product has an active promotion
+- `originalPrice`: The original price before discount
+- `discountPercentage`: The percentage discount applied
+- `promotionalPrice`: The calculated promotional price
+
+#### Testing
+The promotional pricing feature includes comprehensive testing:
+- **Unit Tests**: `test/server/discountServiceSpec.ts` - Tests discount calculation logic
+- **Integration Tests**: `test/api/promotionalPricingApiSpec.ts` - Tests API endpoints
+- **Frontend Tests**: `frontend/src/app/search-result/search-result.component.promotional.spec.ts` - Tests UI components
+- **End-to-End Tests**: Updated `test/cypress/e2e/search.spec.ts` - Tests complete user workflows
+
 ## Documentation
 
 ### Node.js version compatibility

@@ -51,6 +51,17 @@ export class PurchaseBasketComponent implements OnInit {
           product.price = product.deluxePrice
         })
       }
+      
+      // Apply promotional pricing if available
+      basket.Products.forEach(product => {
+        if (product.hasPromotion && product.originalPrice) {
+          // Use promotional price if not deluxe, or if promotional price is better than deluxe price
+          if (!this.isDeluxe() || product.price < product.deluxePrice) {
+            product.originalPrice = this.isDeluxe() ? product.deluxePrice : product.originalPrice
+          }
+        }
+      })
+      
       this.dataSource = basket.Products
       // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
       this.itemTotal = basket.Products.reduce((itemTotal, product) => itemTotal + product.price * product.BasketItem.quantity, 0)
