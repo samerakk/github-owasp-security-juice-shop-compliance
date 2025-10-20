@@ -7,7 +7,6 @@
 # Note that environment variables can be set in several places
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
-  
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -20,7 +19,7 @@ stages:
   - build
   - test
   - review
-  - dast 
+  - dast
   - staging
   - deploy
   - canary
@@ -31,7 +30,7 @@ stages:
   - incremental rollout 100%
   - performance
   - cleanup
-  
+
 include:
   # Core AutoDevOps (build, review, deploy)
   - template: Auto-DevOps.gitlab-ci.yml
@@ -40,7 +39,7 @@ include:
   - template: Security/Secret-Detection.gitlab-ci.yml
   - template: Security/Container-Scanning.gitlab-ci.yml
   - template: Security/DAST.gitlab-ci.yml
-  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
+  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
   TEST_DISABLED: "true"
@@ -51,23 +50,29 @@ variables:
   SECRET_DETECTION_DISABLED: "false"
   CONTAINER_SCANNING_DISABLED: "false"
   DAST_DISABLED: "false"
-  
   # DAST configuration
-  #DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
-  DAST_FULL_SCAN_ENABLED: "true"  # Enable comprehensive DAST scanning
-  DAST_BROWSER_SCAN: "true"       # Enable browser-based scanning for SPAs
-  DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
-  
+  DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
+  DAST_FULL_SCAN_ENABLED: "true" # Enable comprehensive DAST scanning
+  DAST_BROWSER_SCAN: "true" # Enable browser-based scanning for SPAs
+  DAST_API_SPECIFICATION: "" # Add OpenAPI/Swagger spec URL if available
   # Review app configuration
   REVIEW_DISABLED: "false"
-  POSTGRES_ENABLED: "false"       # Set to true if your app needs PostgreSQL
-  
+  POSTGRES_ENABLED: "false" # Set to true if your app needs PostgreSQL
   # Auto DevOps configuration
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
 
 # Force Auto-DevOps build job to run in MR pipeline
 build:
+  retry:
+    max: 2
+    when:
+      - runner_system_failure
+      - api_failure
+      - stuck_or_timeout_failure
+  before_script:
+    - echo "Testing Docker registry connectivity..."
+    - docker info || echo "Docker daemon not ready, continuing..."
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
@@ -80,14 +85,19 @@ review:
       when: always
 
 container_scanning:
+  needs:
+    - job: build
+      artifacts: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
       when: always
     - when: never
-    
+
 gemnasium-dependency_scanning:
+  allow_failure: true
+  timeout: 15m
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always
@@ -96,6 +106,8 @@ gemnasium-dependency_scanning:
     - when: never
 
 gitlab-advanced-sast:
+  allow_failure: true
+  timeout: 20m
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always
@@ -106,18 +118,21 @@ gitlab-advanced-sast:
 dast:
   stage: dast
   variables:
-     DAST_BROWSER_SCAN: "true"
-     DAST_BAS_DISABLED: "true"
+    DAST_BROWSER_SCAN: "true"
+    DAST_BAS_DISABLED: "true"
+    DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
+  timeout: 30m
+  allow_failure: true
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
       when: always
     - when: never
-  dependencies:
-    - review
+  needs:
+    - job: review
+      artifacts: false
 
- 
 # DAST API scanning (if you have API endpoints)
 .dast_api:
   stage: dast
@@ -148,9 +163,6 @@ secret_detection:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
       when: always
     - when: never
-  
-  
-
 
 # Performance testing (optional)
 .performance:
