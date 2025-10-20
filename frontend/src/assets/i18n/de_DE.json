@@ -476,5 +476,6 @@
   "NFT_MINT_TEXT_SUCCESS": "Erfolgreich geprägt",
   "NFT_MINT_TEXT_AWAITING_APPROVAL": "Warte auf Freigabe",
   "NFT_MINT_TEXT_CONFIRM": "Prägung bestätigen...",
-  "NFT_MINT_TEXT_IN_PROGRESS": "Prägung in Arbeit..."
+  "NFT_MINT_TEXT_IN_PROGRESS": "Prägung in Arbeit...",
+  "APPLE_JUICE_DISCOUNT_ANNOUNCEMENT": "Sonderangebot: 50% Rabatt auf Apfelsaft für 3 Jahre!"
 }

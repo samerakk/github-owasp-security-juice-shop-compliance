@@ -476,5 +476,6 @@
   "NFT_MINT_TEXT_SUCCESS": "Minted Successfully",
   "NFT_MINT_TEXT_AWAITING_APPROVAL": "Awaiting Approval",
   "NFT_MINT_TEXT_CONFIRM": "Confirm Mint...",
-  "NFT_MINT_TEXT_IN_PROGRESS": "Mint in Process..."
+  "NFT_MINT_TEXT_IN_PROGRESS": "Mint in Process...",
+  "APPLE_JUICE_DISCOUNT_ANNOUNCEMENT": "特別オファー：アップルジュースが3年間50%オフ！"
 }

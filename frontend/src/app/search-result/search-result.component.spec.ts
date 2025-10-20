@@ -349,4 +349,39 @@ describe('SearchResultComponent', () => {
     component.addToBasket(2)
     expect(console.log).toHaveBeenCalledWith('Error')
   }))
+
+  // Tests for Apple Juice promotional functionality
+  describe('Apple Juice Promotional Display', () => {
+    it('should identify Apple Juice products correctly', () => {
+      expect(component.isAppleJuice('Apple Juice (1000ml)')).toBe(true)
+      expect(component.isAppleJuice('apple juice (500ml)')).toBe(true)
+      expect(component.isAppleJuice('APPLE JUICE')).toBe(true)
+      expect(component.isAppleJuice('Orange Juice (1000ml)')).toBe(false)
+      expect(component.isAppleJuice('Banana Juice')).toBe(false)
+      expect(component.isAppleJuice('')).toBe(false)
+      expect(component.isAppleJuice(null)).toBe(false)
+      expect(component.isAppleJuice(undefined)).toBe(false)
+    })
+
+    it('should return false for non-Apple Juice products', () => {
+      expect(component.isAppleJuice('Orange Juice (1000ml)')).toBe(false)
+      expect(component.isAppleJuice('Lemon Juice (500ml)')).toBe(false)
+      expect(component.isAppleJuice('Raspberry Juice (1000ml)')).toBe(false)
+      expect(component.isAppleJuice('Green Smoothie')).toBe(false)
+    })
+
+    it('should handle edge cases for Apple Juice detection', () => {
+      expect(component.isAppleJuice('Apple')).toBe(false)
+      expect(component.isAppleJuice('Juice')).toBe(false)
+      expect(component.isAppleJuice('Apple Pie')).toBe(false)
+      expect(component.isAppleJuice('Pineapple Juice')).toBe(false)
+    })
+
+    it('should be case insensitive for Apple Juice detection', () => {
+      expect(component.isAppleJuice('apple juice')).toBe(true)
+      expect(component.isAppleJuice('APPLE JUICE')).toBe(true)
+      expect(component.isAppleJuice('Apple Juice')).toBe(true)
+      expect(component.isAppleJuice('ApPlE jUiCe')).toBe(true)
+    })
+  })
 })

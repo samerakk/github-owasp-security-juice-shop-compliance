@@ -113,3 +113,81 @@ mat-card {
   top: 30px;
   transform: rotate(-45deg);
 }
+
+/* Apple Juice Promotional Styling */
+.apple-juice-promo {
+  border: 2px solid #ff6b35;
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  position: relative;
+  overflow: visible;
+}
+
+.promo-banner {
+  background: linear-gradient(135deg, #ff6b35, #f7931e);
+  color: white;
+  padding: 8px 12px;
+  margin: -16px -16px 12px -16px;
+  position: relative;
+  z-index: 10;
+  border-radius: 4px 4px 0 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.promo-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.promo-text {
+  font-weight: 600;
+  font-size: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.promo-badge {
+  background: rgba(255, 255, 255, 0.9);
+  color: #ff6b35;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive design for promotional elements */
+@media (max-width: 768px) {
+  .promo-text {
+    font-size: 12px;
+  }
+  
+  .promo-badge {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  
+  .promo-banner {
+    padding: 6px 10px;
+    margin: -12px -12px 8px -12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .promo-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .promo-text {
+    font-size: 11px;
+  }
+  
+  .promo-badge {
+    align-self: flex-end;
+  }
+}
