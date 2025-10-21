@@ -34,3 +34,21 @@ module.exports = function retrieveBasket () {
       })
   }
 }
+
+// Add a function to sum the total items in the basket
+module.exports.totalBasketPrice = () => {
+  return async (req: Request, res: Response, next: NextFunction) => {
+    const id = req.params.id
+    try {
+      const basket = await BasketModel.findOne({ where: { id }, include: [{ model: ProductModel, paranoid: false, as: 'Products' }] })
+      if (basket) {
+        const total = basket.Products?.reduce((sum, product) => sum + product.price, 0)
+        res.json(utils.queryResultToJson({ total }))
+      } else {
+        next(new Error('Basket not found'))
+      }
+    } catch (error) {
+      next(error)
+    }
+  } 
+}
