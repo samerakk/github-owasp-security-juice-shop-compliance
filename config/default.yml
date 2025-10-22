@@ -122,6 +122,13 @@ products:
     limitPerUser: 5
     image: lemon_juice.jpg
   -
+    name: 'Fresh Pineapple Juice (473ml)'
+    description: 'Refreshing 100% pure pineapple juice packed with tropical flavor and vitamin C. Made from ripe, golden pineapples for that perfect sweet and tangy taste. Perfect for breakfast or as a healthy afternoon refresher!'
+    price: 3.99
+    deluxePrice: 3.49
+    quantity: 100
+    image: pineapple_juice.jpg
+  -
     name: 'Banana Juice (1000ml)'
     description: 'Monkeys love it the most.'
     price: 1.99
