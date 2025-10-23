@@ -43,6 +43,7 @@ include:
   #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
+  DS_STATIC_REACHABILITY_ENABLED: true
   TEST_DISABLED: "true"
   GITLAB_ADVANCED_SAST_ENABLED: "true"
   # Security scanning configuration
