@@ -37,10 +37,7 @@ variables:
   GITLAB_ADVANCED_SAST_ENABLED: "true"
   # Security scanning configuration
   SAST_DISABLED: "false"
-  DEPENDENCY_SCANNING_DISABLED: "false"
-  SECRET_DETECTION_DISABLED: "false"
-  CONTAINER_SCANNING_DISABLED: "false"
-  DAST_DISABLED: "false"
+
   
   # DAST configuration
   #DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
@@ -56,28 +53,6 @@ variables:
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
 
-
-
-gitlab-advanced-sast:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-
-
-
-secret_detection:
-  variables:
-    GIT_DEPTH: 100
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-  
   
 
 
