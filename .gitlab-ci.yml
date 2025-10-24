@@ -32,11 +32,13 @@ include:
 
 variables:
   INVALID_GITLAB_PIT: "glpat-N5hs05UvPBHbxpk9zoRv1m86MQp1OjJzMTZiCw.01.121honnwr"
+  SECRET_DETECTION_HISTORIC_SCAN: "true"
   DS_STATIC_REACHABILITY_ENABLED: true
   TEST_DISABLED: "true"
   GITLAB_ADVANCED_SAST_ENABLED: "true"
   # Security scanning configuration
   SAST_DISABLED: "false"
+
 
   
   # DAST configuration
