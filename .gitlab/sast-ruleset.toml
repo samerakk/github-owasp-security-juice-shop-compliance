@@ -3,7 +3,7 @@
 
 [gitlab-advanced-sast]
   description = "Custom ruleset for GitLab Advanced SAST with enhanced security rules"
-
+  
   # Disable specific rules by CWE identifier
   [[gitlab-advanced-sast.ruleset]]
     disable = true
