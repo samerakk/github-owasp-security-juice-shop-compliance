@@ -3,4 +3,4 @@
   description = "My custom ruleset for Semgrep"
   [[gitlab-advanced-sast.passthrough]]
     type  = "file"
-    value = "my-gitlab-advanced-sast-rules.yaml"
+    value = "my-gitlab-advanced-sast-rules.yaml" 
