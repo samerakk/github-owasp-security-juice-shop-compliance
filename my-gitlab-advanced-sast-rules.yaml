@@ -2,9 +2,9 @@
 ---
 rules:
 - id: my-custom-rule
-  pattern: console.log("Hello World");
+  pattern: print("Hello World")
   message: |
     Unauthorized use of Hello World.
   severity: ERROR
   languages:
-  - typescript
+  - python
