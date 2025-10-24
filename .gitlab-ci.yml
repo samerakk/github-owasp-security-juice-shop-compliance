@@ -33,28 +33,9 @@ include:
 variables:
   INVALID_GITLAB_PIT: "glpat-N5hs05UvPBHbxpk9zoRv1m86MQp1OjJzMTZiCw.01.121honnwr"
   SECRET_DETECTION_HISTORIC_SCAN: "true"
+  ADVANCED_SAST_PARTIAL_SCAN	: "true"
   DS_STATIC_REACHABILITY_ENABLED: true
-  TEST_DISABLED: "true"
   GITLAB_ADVANCED_SAST_ENABLED: "true"
-  # Security scanning configuration
-  SAST_DISABLED: "false"
 
-
-  
-  # DAST configuration
-  #DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
-  DAST_FULL_SCAN_ENABLED: "true"  # Enable comprehensive DAST scanning
-  DAST_BROWSER_SCAN: "true"       # Enable browser-based scanning for SPAs
-  DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
-  
-  # Review app configuration
-  REVIEW_DISABLED: "false"
-  POSTGRES_ENABLED: "false"       # Set to true if your app needs PostgreSQL
-  
-  # Auto DevOps configuration
-  AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
-  POSTGRES_VERSION: "13.6"
-
-  
 
 
