@@ -1,6 +1,6 @@
 [gitlab-advanced-sast]
+  keepdefaultrules = "true"
   description = "My custom ruleset for Semgrep"
-
   [[gitlab-advanced-sast.passthrough]]
     type  = "file"
     value = "my-gitlab-advanced-sast-rules.yaml"
