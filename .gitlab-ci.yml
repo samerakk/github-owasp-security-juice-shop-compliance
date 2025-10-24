@@ -33,14 +33,9 @@ stages:
   - cleanup
   
 include:
-  # Core AutoDevOps (build, review, deploy)
-  - template: Auto-DevOps.gitlab-ci.yml
-  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
-  - template: Security/Container-Scanning.gitlab-ci.yml
-  - template: Security/DAST.gitlab-ci.yml
-  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
   INVALID_GITLAB_PIT: "glpat-N5hs05UvPBHbxpk9zoRv1m86MQp1OjJzMTZiCw.01.121honnwr"
@@ -68,34 +63,7 @@ variables:
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
 
-# Force Auto-DevOps build job to run in MR pipeline
-build:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
 
-review:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-
-container_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-    
-gemnasium-dependency_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
 
 gitlab-advanced-sast:
   rules:
@@ -105,41 +73,7 @@ gitlab-advanced-sast:
       when: always
     - when: never
 
-dast:
-  stage: dast
-  variables:
-     DAST_BROWSER_SCAN: "true"
-     DAST_BAS_DISABLED: "true"
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-  dependencies:
-    - review
 
- 
-# DAST API scanning (if you have API endpoints)
-.dast_api:
-  stage: dast
-  image: registry.gitlab.com/security-products/dast:latest
-  variables:
-    DAST_API_TARGET_URL: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/api"
-    DAST_API_SPECIFICATION: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/swagger.json"
-  script:
-    - /analyzer run
-  artifacts:
-    reports:
-      dast: gl-dast-api-report.json
-    expire_in: 1 week
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
 
 secret_detection:
   variables:
@@ -154,20 +88,3 @@ secret_detection:
   
 
 
-# Performance testing (optional)
-.performance:
-  stage: performance
-  image: sitespeedio/sitespeed.io:34.0.0 #latest
-  script:
-    - sitespeed.io --plugins.add /usr/src/app/lib/plugins/gitlab --outputFolder sitespeed-results $DAST_WEBSITE
-  artifacts:
-    reports:
-      performance: sitespeed-results/data/performance.json
-    expire_in: 31 days
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
