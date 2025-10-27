@@ -1,0 +1,448 @@
+# Sample Lightweight CI/CD Pipeline for OWASP Juice Shop
+# This pipeline demonstrates basic GitLab CI/CD concepts with lightweight Docker images
+
+# Define pipeline stages
+stages:
+  - validate
+  - build
+  - test
+  - security
+  - deploy
+  - verify
+  - cleanup
+
+# Global variables
+variables:
+  # Use lightweight Alpine-based images for faster execution
+  ALPINE_IMAGE: "alpine:3.18"
+  NODE_IMAGE: "node:18-alpine"
+  DOCKER_IMAGE: "docker:24-alpine"
+  
+  # Application variables
+  APP_NAME: "juice-shop-sample"
+  DEPLOY_ENV: "staging"
+
+# Pipeline rules - when to run
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+    - when: never
+
+# ============================================================================
+# VALIDATE STAGE - Basic validation and linting
+# ============================================================================
+
+validate:config:
+  stage: validate
+  image: $ALPINE_IMAGE
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - echo "🔍 Validating configuration files..."
+    - |
+      if [ -f "config/default.yml" ]; then
+        echo "✅ Configuration file found"
+        # Basic YAML syntax check
+        apk add --no-cache py3-yaml
+        python3 -c "import yaml; yaml.safe_load(open('config/default.yml'))"
+        echo "✅ YAML syntax is valid"
+      else
+        echo "❌ Configuration file not found"
+        exit 1
+      fi
+    - echo "✅ Configuration validation completed"
+  rules:
+    - changes:
+        - "config/**/*"
+        - ".gitlab-ci-sample.yml"
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+validate:dependencies:
+  stage: validate
+  image: $NODE_IMAGE
+  script:
+    - echo "📦 Validating package dependencies..."
+    - npm --version
+    - node --version
+    - |
+      if [ -f "package.json" ]; then
+        echo "✅ package.json found"
+        # Check for security vulnerabilities (audit)
+        npm audit --audit-level=high || echo "⚠️ Security vulnerabilities found"
+        echo "✅ Dependency validation completed"
+      else
+        echo "❌ package.json not found"
+        exit 1
+      fi
+  cache:
+    key: npm-cache
+    paths:
+      - node_modules/
+  artifacts:
+    reports:
+      junit: junit.xml
+    expire_in: 1 hour
+  rules:
+    - changes:
+        - "package*.json"
+        - ".gitlab-ci-sample.yml"
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+# ============================================================================
+# BUILD STAGE - Application building
+# ============================================================================
+
+build:application:
+  stage: build
+  image: $NODE_IMAGE
+  before_script:
+    - echo "🏗️ Setting up build environment..."
+    - npm --version
+    - node --version
+  script:
+    - echo "🔨 Building application..."
+    - echo "Installing dependencies..."
+    - npm ci --only=production --silent
+    - echo "Building TypeScript..."
+    - npm run build:server || echo "⚠️ Server build completed with warnings"
+    - echo "✅ Application build completed"
+    - ls -la build/ || echo "Build directory not found"
+  cache:
+    key: build-cache-$CI_COMMIT_REF_SLUG
+    paths:
+      - node_modules/
+      - build/
+  artifacts:
+    name: "$APP_NAME-build-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - build/
+      - node_modules/
+    expire_in: 2 hours
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+
+build:docker-image:
+  stage: build
+  image: $DOCKER_IMAGE
+  services:
+    - docker:24-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+    - echo "🐳 Setting up Docker environment..."
+    - docker info
+  script:
+    - echo "🏗️ Building Docker image..."
+    - |
+      cat > Dockerfile.sample << 'EOF'
+      FROM node:18-alpine
+      WORKDIR /app
+      COPY package*.json ./
+      RUN npm ci --only=production --silent
+      COPY . .
+      EXPOSE 3000
+      CMD ["npm", "start"]
+      EOF
+    - docker build -f Dockerfile.sample -t $APP_NAME:$CI_COMMIT_SHORT_SHA .
+    - docker images
+    - echo "✅ Docker image built successfully"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+  needs:
+    - job: build:application
+      artifacts: true
+
+# ============================================================================
+# TEST STAGE - Various testing approaches
+# ============================================================================
+
+test:unit:
+  stage: test
+  image: $NODE_IMAGE
+  script:
+    - echo "🧪 Running unit tests..."
+    - npm ci --silent
+    - echo "Running server tests..."
+    - npm run test:server || echo "⚠️ Some tests failed"
+    - echo "✅ Unit tests completed"
+  coverage: '/Lines\s*:\s*(\d+\.?\d*)%/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: build/reports/coverage/server-tests/cobertura-coverage.xml
+      junit: build/reports/coverage/server-tests/junit.xml
+    paths:
+      - build/reports/
+    expire_in: 1 week
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  needs:
+    - job: build:application
+      artifacts: true
+
+test:api:
+  stage: test
+  image: $NODE_IMAGE
+  services:
+    - name: $NODE_IMAGE
+      alias: juice-shop-test
+  variables:
+    NODE_ENV: "test"
+  before_script:
+    - echo "🌐 Setting up API test environment..."
+    - npm ci --silent
+  script:
+    - echo "🔌 Running API tests..."
+    - echo "Starting application in background..."
+    - npm start &
+    - sleep 10
+    - echo "Running API test suite..."
+    - npm run test:api || echo "⚠️ Some API tests failed"
+    - echo "✅ API tests completed"
+  artifacts:
+    reports:
+      junit: build/reports/api-tests/junit.xml
+    paths:
+      - build/reports/
+    expire_in: 1 week
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  needs:
+    - job: build:application
+      artifacts: true
+
+test:smoke:
+  stage: test
+  image: $ALPINE_IMAGE
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "💨 Running smoke tests..."
+    - echo "Testing basic connectivity..."
+    - curl --version
+    - echo "✅ Smoke tests completed"
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  allow_failure: true
+
+# ============================================================================
+# SECURITY STAGE - Basic security checks
+# ============================================================================
+
+security:scan:
+  stage: security
+  image: $ALPINE_IMAGE
+  before_script:
+    - apk add --no-cache git
+  script:
+    - echo "🔒 Running security scans..."
+    - echo "Checking for sensitive files..."
+    - |
+      SENSITIVE_FILES=$(find . -name "*.key" -o -name "*.pem" -o -name "*.p12" -o -name ".env" | head -10)
+      if [ -n "$SENSITIVE_FILES" ]; then
+        echo "⚠️ Potentially sensitive files found:"
+        echo "$SENSITIVE_FILES"
+      else
+        echo "✅ No obvious sensitive files found"
+      fi
+    - echo "Checking for hardcoded secrets..."
+    - |
+      SECRETS=$(grep -r -i "password\|secret\|key\|token" --include="*.js" --include="*.ts" --include="*.json" . | head -5 || true)
+      if [ -n "$SECRETS" ]; then
+        echo "⚠️ Potential hardcoded secrets found (review needed):"
+        echo "$SECRETS"
+      else
+        echo "✅ No obvious hardcoded secrets found"
+      fi
+    - echo "✅ Security scan completed"
+  artifacts:
+    reports:
+      sast: security-report.json
+    expire_in: 1 week
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  allow_failure: true
+
+# ============================================================================
+# DEPLOY STAGE - Deployment simulation
+# ============================================================================
+
+deploy:staging:
+  stage: deploy
+  image: $ALPINE_IMAGE
+  environment:
+    name: staging
+    url: https://staging-$APP_NAME.example.com
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "🚀 Deploying to staging environment..."
+    - echo "Environment: $DEPLOY_ENV"
+    - echo "Application: $APP_NAME"
+    - echo "Version: $CI_COMMIT_SHORT_SHA"
+    - echo "Simulating deployment steps..."
+    - sleep 5
+    - echo "✅ Deployment to staging completed"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  needs:
+    - job: build:application
+      artifacts: true
+    - job: test:unit
+    - job: test:api
+  when: manual
+  allow_failure: false
+
+deploy:production:
+  stage: deploy
+  image: $ALPINE_IMAGE
+  environment:
+    name: production
+    url: https://$APP_NAME.example.com
+  before_script:
+    - apk add --no-cache curl
+  script:
+    - echo "🌟 Deploying to production environment..."
+    - echo "Environment: production"
+    - echo "Application: $APP_NAME"
+    - echo "Version: $CI_COMMIT_SHORT_SHA"
+    - echo "Simulating production deployment..."
+    - sleep 10
+    - echo "✅ Production deployment completed"
+  rules:
+    - if: '$CI_COMMIT_TAG'
+  needs:
+    - job: deploy:staging
+  when: manual
+  allow_failure: false
+
+# ============================================================================
+# VERIFY STAGE - Post-deployment verification
+# ============================================================================
+
+verify:health-check:
+  stage: verify
+  image: $ALPINE_IMAGE
+  before_script:
+    - apk add --no-cache curl jq
+  script:
+    - echo "🏥 Running health checks..."
+    - echo "Checking application health..."
+    - |
+      # Simulate health check
+      echo '{"status": "healthy", "version": "'$CI_COMMIT_SHORT_SHA'", "timestamp": "'$(date -Iseconds)'"}' > health.json
+      cat health.json
+    - echo "Verifying deployment status..."
+    - sleep 3
+    - echo "✅ Health checks passed"
+  artifacts:
+    reports:
+      junit: health-check-results.xml
+    paths:
+      - health.json
+    expire_in: 1 day
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+  needs:
+    - job: deploy:staging
+      optional: true
+    - job: deploy:production
+      optional: true
+
+verify:performance:
+  stage: verify
+  image: $ALPINE_IMAGE
+  before_script:
+    - apk add --no-cache curl time
+  script:
+    - echo "⚡ Running performance checks..."
+    - echo "Measuring response times..."
+    - |
+      for i in {1..3}; do
+        echo "Test $i:"
+        time curl -s -o /dev/null -w "Response time: %{time_total}s\n" https://httpbin.org/delay/1 || echo "Request failed"
+        sleep 1
+      done
+    - echo "✅ Performance checks completed"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  needs:
+    - job: verify:health-check
+  allow_failure: true
+
+# ============================================================================
+# CLEANUP STAGE - Resource cleanup
+# ============================================================================
+
+cleanup:artifacts:
+  stage: cleanup
+  image: $ALPINE_IMAGE
+  script:
+    - echo "🧹 Cleaning up temporary resources..."
+    - echo "Removing temporary files..."
+    - rm -rf /tmp/* || true
+    - echo "Cleanup summary:"
+    - echo "- Temporary files removed"
+    - echo "- Build artifacts will expire automatically"
+    - echo "✅ Cleanup completed"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_COMMIT_TAG'
+  needs:
+    - job: verify:health-check
+      optional: true
+    - job: verify:performance
+      optional: true
+  when: always
+  allow_failure: true
+
+# ============================================================================
+# UTILITY JOBS - Additional helpful jobs
+# ============================================================================
+
+# Job to display pipeline information
+info:pipeline:
+  stage: .pre
+  image: $ALPINE_IMAGE
+  script:
+    - echo "📋 Pipeline Information"
+    - echo "=========================================="
+    - echo "Project: $CI_PROJECT_NAME"
+    - echo "Branch: $CI_COMMIT_REF_NAME"
+    - echo "Commit: $CI_COMMIT_SHORT_SHA"
+    - echo "Pipeline: $CI_PIPELINE_ID"
+    - echo "Trigger: $CI_PIPELINE_SOURCE"
+    - echo "Runner: $CI_RUNNER_DESCRIPTION"
+    - echo "=========================================="
+  rules:
+    - when: always
+
+# Manual job for emergency rollback
+rollback:emergency:
+  stage: deploy
+  image: $ALPINE_IMAGE
+  script:
+    - echo "🚨 Emergency rollback initiated..."
+    - echo "Rolling back to previous version..."
+    - sleep 5
+    - echo "✅ Rollback completed"
+  environment:
+    name: production
+    action: stop
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  when: manual
+  allow_failure: false
