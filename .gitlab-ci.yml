@@ -39,7 +39,7 @@ include:
 
 variables:
   INVALID_GITLAB_PIT: "glpat-N5hs05UvPBHbxpk9zoRv1m86MQp1OjJzMTZiCw.01.121honnwr"
-  ADVANCED_SAST_PARTIAL_SCAN	: "differential"
+  # ADVANCED_SAST_PARTIAL_SCAN	: "differential"
   GITLAB_ADVANCED_SAST_ENABLED: "true"
 
 gitlab-advanced-sast:
