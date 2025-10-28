@@ -34,3 +34,18 @@ module.exports = function retrieveBasket () {
       })
   }
 }
+
+
+// Add a function to add a tea drink to the basket 
+function addTeaToBasket(teaId: number, quantity: number) {
+  // This is a placeholder. In a real application, you would interact with a basket service or API.
+  console.log(`Adding ${quantity} of tea with ID ${teaId} to the basket.`);
+  // Example: You might dispatch an action to a Redux store, or make an API call.
+  // return fetch('/api/basket', {
+  //   method: 'POST',
+  //   headers: {
+  //     'Content-Type': 'application/json',
+  //   },
+  //   body: JSON.stringify({ teaId, quantity }),
+  // });
+}
