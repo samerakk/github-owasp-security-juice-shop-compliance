@@ -274,6 +274,15 @@ products:
     reviews:
       - { text: '0 st4rs f0r 7h3 h0rr1bl3 s3cur17y', author: uvogin }
   -
+    name: 'Grape Juice (1000ml)'
+    description: 'Made from the finest grapes, this juice offers a rich and sweet flavor perfect for any occasion.'
+    price: 3.49
+    deluxePrice: 2.99
+    limitPerUser: 5
+    image: grape_juice.jpg
+    reviews:
+      - { text: 'Absolutely delicious! The perfect balance of sweet and tart.', author: admin }
+  -
     name: 'OWASP Juice Shop Sweden Tour 2017 Sticker Sheet (Special Edition)'
     description: '10 sheets of Sweden-themed stickers with 15 stickers on each.'
     price: 19.1
