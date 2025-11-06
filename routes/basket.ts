@@ -34,3 +34,22 @@ module.exports = function retrieveBasket () {
       })
   }
 }
+
+// Add  a function for the new flat white latte coffee drink in Juice Shop
+// function for the new flat white latte coffee drink
+function addNewLatteDrink() {
+  // TODO: Implement the functionality to add a new flat white latte coffee drink
+
+  ProductModel.create({
+    name: 'Flat White Latte',
+    description: 'A delicious coffee drink with a double shot of espresso and steamed milk.',
+    price: 3.99,
+    image: 'flat_white_latte.jpg'
+  })
+    .then((product: ProductModel) => {
+      console.log('New product added:', product.name);
+    })
+    .catch((error: Error) => {
+      console.error('Error adding new product:', error);
+    });
+}
