@@ -274,6 +274,11 @@ products:
     reviews:
       - { text: '0 st4rs f0r 7h3 h0rr1bl3 s3cur17y', author: uvogin }
   -
+    name: 'Chai Latte'
+    description: 'Warm and spicy chai latte with a perfect blend of aromatic spices. Introductory offer!'
+    price: 2
+    image: chai_latte.jpg
+  -
     name: 'OWASP Juice Shop Sweden Tour 2017 Sticker Sheet (Special Edition)'
     description: '10 sheets of Sweden-themed stickers with 15 stickers on each.'
     price: 19.1
