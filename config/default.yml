@@ -274,6 +274,13 @@ products:
     reviews:
       - { text: '0 st4rs f0r 7h3 h0rr1bl3 s3cur17y', author: uvogin }
   -
+    name: 'Coffee with Milk'
+    description: 'Premium coffee blended with fresh milk'
+    price: 5
+    deluxePrice: 5
+    image: coffee_with_milk.svg
+    quantity: 100
+  -
     name: 'OWASP Juice Shop Sweden Tour 2017 Sticker Sheet (Special Edition)'
     description: '10 sheets of Sweden-themed stickers with 15 stickers on each.'
     price: 19.1
