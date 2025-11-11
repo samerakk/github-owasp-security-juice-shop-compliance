@@ -392,6 +392,14 @@ products:
     image: 20th.jpeg
     reviews:
       - { text: "I'll be there! Will you, too?", author: bjoernOwasp }
+  -
+    name: 'Latte Coffee (12oz)'
+    description: 'Smooth and creamy espresso-based coffee drink with steamed milk. Perfect for coffee lovers!'
+    price: 3.49
+    deluxePrice: 2.99
+    image: latte.jpg
+    reviews:
+      - { text: 'Best latte in town! Smooth and delicious.', author: admin }
 memories:
   -
     image: 'magn(et)ificent!-1571814229653.jpg'
