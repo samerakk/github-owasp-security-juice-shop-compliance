@@ -151,7 +151,13 @@ secret_detection:
       when: always
     - when: never
   
-  
+kics-iac-sast:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      when: always
+    - when: never
 
 
 # Performance testing (optional)
