@@ -1,0 +1,191 @@
+# GitLab Duo MR Review Instructions for OWASP Security Juice Shop Compliance
+# This file configures automated merge request reviews for security, code quality, and compliance
+
+version: 1
+
+rules:
+  # Security Review Rules
+  - name: "Security Vulnerability Check"
+    description: "Ensure no new security vulnerabilities are introduced"
+    conditions:
+      - file_patterns:
+          - "**/*.ts"
+          - "**/*.js"
+          - "**/*.html"
+    checks:
+      - type: "security"
+        severity: "high"
+        message: "Review code for common OWASP Top 10 vulnerabilities (XSS, SQL Injection, CSRF, etc.)"
+      - type: "dependency"
+        message: "Check for vulnerable dependencies in package.json and package-lock.json"
+
+  - name: "Authentication & Authorization"
+    description: "Verify proper authentication and authorization mechanisms"
+    conditions:
+      - file_patterns:
+          - "**/auth*.ts"
+          - "**/login*.ts"
+          - "**/user*.ts"
+          - "**/routes/*.ts"
+    checks:
+      - type: "security"
+        message: "Ensure proper authentication checks are in place"
+      - type: "security"
+        message: "Verify authorization controls prevent privilege escalation"
+      - type: "security"
+        message: "Check for secure session management and token handling"
+
+  - name: "Input Validation"
+    description: "Ensure all user inputs are properly validated and sanitized"
+    conditions:
+      - file_patterns:
+          - "**/routes/*.ts"
+          - "**/api/*.ts"
+          - "**/controllers/*.ts"
+    checks:
+      - type: "security"
+        message: "Verify input validation for all user-supplied data"
+      - type: "security"
+        message: "Check for proper sanitization to prevent XSS attacks"
+      - type: "security"
+        message: "Ensure parameterized queries are used to prevent SQL injection"
+
+  # Code Quality Rules
+  - name: "TypeScript Best Practices"
+    description: "Enforce TypeScript coding standards"
+    conditions:
+      - file_patterns:
+          - "**/*.ts"
+    checks:
+      - type: "code_quality"
+        message: "Ensure proper TypeScript types are used (avoid 'any' type)"
+      - type: "code_quality"
+        message: "Check for proper error handling with try-catch blocks"
+      - type: "code_quality"
+        message: "Verify async/await patterns are used correctly"
+
+  - name: "Frontend Security"
+    description: "Review frontend code for security issues"
+    conditions:
+      - file_patterns:
+          - "**/*.html"
+          - "**/*.scss"
+          - "frontend/**/*.ts"
+    checks:
+      - type: "security"
+        message: "Check for XSS vulnerabilities in template rendering"
+      - type: "security"
+        message: "Verify Content Security Policy (CSP) compliance"
+      - type: "security"
+        message: "Ensure sensitive data is not exposed in client-side code"
+
+  # Configuration & Infrastructure
+  - name: "Configuration Security"
+    description: "Review configuration files for security issues"
+    conditions:
+      - file_patterns:
+          - "config/**/*"
+          - "**/*.yaml"
+          - "**/*.yml"
+          - "**/*.json"
+    checks:
+      - type: "security"
+        message: "Ensure no hardcoded secrets or credentials"
+      - type: "security"
+        message: "Verify secure default configurations"
+      - type: "compliance"
+        message: "Check configuration follows security best practices"
+
+  - name: "Dependency Updates"
+    description: "Review dependency changes"
+    conditions:
+      - file_patterns:
+          - "package.json"
+          - "package-lock.json"
+    checks:
+      - type: "security"
+        message: "Verify new dependencies are from trusted sources"
+      - type: "security"
+        message: "Check for known vulnerabilities in updated packages"
+      - type: "compliance"
+        message: "Ensure license compatibility with project requirements"
+
+  # Data Protection
+  - name: "Data Privacy & Protection"
+    description: "Ensure proper handling of sensitive data"
+    conditions:
+      - file_patterns:
+          - "data/**/*"
+          - "**/models/*.ts"
+          - "**/database*.ts"
+    checks:
+      - type: "security"
+        message: "Verify sensitive data is encrypted at rest and in transit"
+      - type: "compliance"
+        message: "Check for GDPR/privacy compliance in data handling"
+      - type: "security"
+        message: "Ensure proper data sanitization before storage"
+
+  # API Security
+  - name: "API Endpoint Security"
+    description: "Review API endpoints for security vulnerabilities"
+    conditions:
+      - file_patterns:
+          - "**/routes/*.ts"
+          - "**/api/*.ts"
+    checks:
+      - type: "security"
+        message: "Verify rate limiting is implemented for API endpoints"
+      - type: "security"
+        message: "Check for proper CORS configuration"
+      - type: "security"
+        message: "Ensure API endpoints require proper authentication"
+      - type: "security"
+        message: "Verify input validation on all API parameters"
+
+  # Testing Requirements
+  - name: "Security Testing"
+    description: "Ensure adequate security testing coverage"
+    conditions:
+      - file_patterns:
+          - "**/*.ts"
+          - "**/*.js"
+    checks:
+      - type: "testing"
+        message: "Verify security-related changes include appropriate tests"
+      - type: "testing"
+        message: "Check for negative test cases (invalid inputs, unauthorized access)"
+
+  # Documentation
+  - name: "Security Documentation"
+    description: "Ensure security changes are properly documented"
+    conditions:
+      - file_patterns:
+          - "**/*.md"
+          - "**/*.ts"
+    checks:
+      - type: "documentation"
+        message: "Verify security-related changes are documented"
+      - type: "documentation"
+        message: "Check for updated security guidelines if applicable"
+
+# General review guidelines
+guidelines:
+  - "All merge requests must pass security scanning before approval"
+  - "Critical and high severity vulnerabilities must be addressed before merging"
+  - "Code changes affecting authentication/authorization require security team review"
+  - "Dependency updates must be tested thoroughly before merging"
+  - "Follow OWASP secure coding practices"
+  - "Ensure backward compatibility unless explicitly breaking change"
+  - "All public APIs must have proper input validation and error handling"
+
+# Automatic review triggers
+auto_review:
+  enabled: true
+  on_events:
+    - merge_request_created
+    - merge_request_updated
+  focus_areas:
+    - security
+    - code_quality
+    - compliance
