@@ -36,6 +36,7 @@ import restoreOverwrittenFilesWithOriginals from './lib/startup/restoreOverwritt
 import registerWebsocketEvents from './lib/startup/registerWebsocketEvents'
 import customizeApplication from './lib/startup/customizeApplication'
 import customizeEasterEgg from './lib/startup/customizeEasterEgg' // vuln-code-snippet hide-line
+import * as errorHandler from './lib/errorHandler'
 
 import authenticatedUsers from './routes/authenticatedUsers'
 
@@ -120,6 +121,7 @@ const dataExport = require('./routes/dataExport')
 const address = require('./routes/address')
 const payment = require('./routes/payment')
 const wallet = require('./routes/wallet')
+const rating = require('./routes/rating')
 const orderHistory = require('./routes/orderHistory')
 const delivery = require('./routes/delivery')
 const deluxe = require('./routes/deluxe')
@@ -594,6 +596,8 @@ restoreOverwrittenFilesWithOriginals().then(() => {
   app.put('/rest/order-history/:id/delivery-status', security.isAccounting(), orderHistory.toggleDeliveryStatus())
   app.get('/rest/wallet/balance', security.appendUserId(), wallet.getWalletBalance())
   app.put('/rest/wallet/balance', security.appendUserId(), wallet.addWalletBalance())
+  app.post('/rest/products/:id/rating', security.isAuthorized(), security.appendUserId(), rating.addRating())
+  app.get('/rest/products/:id/ratings', rating.getProductRatings())
   app.get('/rest/deluxe-membership', deluxe.deluxeMembershipStatus())
   app.post('/rest/deluxe-membership', security.appendUserId(), deluxe.upgradeToDeluxe())
   app.get('/rest/memories', memory.getMemories())
@@ -644,6 +648,7 @@ restoreOverwrittenFilesWithOriginals().then(() => {
   app.use(angular())
 
   /* Error Handling */
+  app.use(errorHandler.errorMiddleware)
   app.use(verify.errorHandlingChallenge())
   app.use(errorhandler())
 }).catch((err) => {
@@ -678,7 +683,7 @@ const uploadToDisk = multer({
   })
 })
 
-const expectedModels = ['Address', 'Basket', 'BasketItem', 'Captcha', 'Card', 'Challenge', 'Complaint', 'Delivery', 'Feedback', 'ImageCaptcha', 'Memory', 'PrivacyRequestModel', 'Product', 'Quantity', 'Recycle', 'SecurityAnswer', 'SecurityQuestion', 'User', 'Wallet']
+const expectedModels = ['Address', 'Basket', 'BasketItem', 'Captcha', 'Card', 'Challenge', 'Complaint', 'Delivery', 'Feedback', 'ImageCaptcha', 'Memory', 'PrivacyRequestModel', 'Product', 'Quantity', 'Rating', 'Recycle', 'SecurityAnswer', 'SecurityQuestion', 'User', 'Wallet']
 while (!expectedModels.every(model => Object.keys(sequelize.models).includes(model))) {
   logger.info(`Entity models ${colors.bold(Object.keys(sequelize.models).length.toString())} of ${colors.bold(expectedModels.length.toString())} are initialized (${colors.yellow('WAITING')})`)
 }
