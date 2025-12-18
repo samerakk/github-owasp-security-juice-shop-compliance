@@ -1,0 +1,14 @@
+PLACEHOLDER IMAGE FILE FOR MANGO JUICE PRODUCT
+
+This is a placeholder file that documents the image requirement.
+The actual mango_juice.jpg image file needs to be added manually.
+
+Image Requirements:
+- Filename: mango_juice.jpg
+- Location: frontend/src/assets/public/images/products/
+- Content: Product photo of mango juice
+- Style: Similar to existing juice product images (apple_juice.jpg, orange_juice.jpg, etc.)
+- Format: JPEG image file
+
+This placeholder should be replaced with an actual product image of mango juice
+before the application is deployed or tested.

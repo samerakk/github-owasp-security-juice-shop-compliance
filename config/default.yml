@@ -129,6 +129,12 @@ products:
     reviews:
       - { text: 'Fry liked it too.', author: bender }
   -
+    name: 'Mango Juice (1000ml)'
+    description: 'Tropical flavor'
+    price: 3.49
+    deluxePrice: 2.99
+    image: mango_juice.jpg
+  -
     name: 'OWASP Juice Shop T-Shirt'
     description: 'Real fans wear it 24/7!'
     price: 22.49
