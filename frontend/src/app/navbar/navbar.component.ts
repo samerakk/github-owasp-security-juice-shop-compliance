@@ -16,6 +16,7 @@ import { SocketIoService } from '../Services/socket-io.service'
 import { LanguagesService } from '../Services/languages.service'
 import { MatSnackBar } from '@angular/material/snack-bar'
 import { BasketService } from '../Services/basket.service'
+import { ThemeService } from '../Services/theme.service'
 
 import {
   faBomb,
@@ -68,7 +69,7 @@ export class NavbarComponent implements OnInit {
     private readonly configurationService: ConfigurationService, private readonly userService: UserService, private readonly ngZone: NgZone,
     private readonly cookieService: CookieService, private readonly router: Router, private readonly translate: TranslateService,
     private readonly io: SocketIoService, private readonly langService: LanguagesService, private readonly loginGuard: LoginGuard,
-    private readonly snackBar: MatSnackBar, private readonly basketService: BasketService) { }
+    private readonly snackBar: MatSnackBar, private readonly basketService: BasketService, private readonly themeService: ThemeService) { }
 
   ngOnInit () {
     this.getLanguages()
@@ -216,5 +217,9 @@ export class NavbarComponent implements OnInit {
   isAccounting () {
     const payload = this.loginGuard.tokenDecode()
     return payload?.data && payload.data.role === roles.accounting
+  }
+
+  toggleTheme () {
+    this.themeService.toggleTheme()
   }
 }

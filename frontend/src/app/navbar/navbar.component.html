@@ -95,6 +95,14 @@
             style="font-size: 47px;">{{itemTotal}}</span>
     </button>
 
+    <button (click)="toggleTheme()" mat-button style="height:48px; width: 48px;" class="buttons"
+            aria-label="Toggle dark/light theme"
+            matTooltip="{{ 'THEME_TOGGLE_HINT' | translate }}" matTooltipPosition="below">
+      <mat-icon>
+        brightness_4
+      </mat-icon>
+    </button>
+
     <button [matMenuTriggerFor]="menu" mat-button style="height:48px; width: 48px;" class="buttons"
             aria-label="Language selection menu"
             matTooltip="{{ 'LANGUAGE_SEL_HINT' | translate }}" matTooltipPosition="below">
