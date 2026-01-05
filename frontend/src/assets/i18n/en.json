@@ -254,6 +254,7 @@
   "BTN_DISMISS": "Dismiss",
   "SIDENAV_HINT": "Open side menu",
   "LANGUAGE_SEL_HINT": "Choose language",
+  "THEME_TOGGLE_HINT": "Toggle dark/light theme",
   "PLACE_ORDER_AND_PAY": "Place your order and pay",
   "ORDER_SUMMARY": "Order Summary",
   "ITEMS": "Items",

@@ -282,14 +282,12 @@ $bg-hacking-instructor: rgba(0, 0, 0, 0.3);
 }
 
 html[data-theme="dark"],
-html[data-theme="dark"] body,
 body.dark-mode {
   background-color: #1a1a1a !important;
   color: #ffffff !important;
 }
 
 html[data-theme="light"],
-html[data-theme="light"] body,
 body.light-mode {
   background-color: #ffffff !important;
   color: #000000 !important;
