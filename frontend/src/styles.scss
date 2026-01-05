@@ -281,17 +281,16 @@ $bg-hacking-instructor: rgba(0, 0, 0, 0.3);
   height: 600px !important;
 }
 
-[data-theme="dark"] {
-  background-color: #1a1a1a;
-  color: #ffffff;
+html[data-theme="dark"],
+html[data-theme="dark"] body,
+body.dark-mode {
+  background-color: #1a1a1a !important;
+  color: #ffffff !important;
 }
 
-[data-theme="light"] {
-  background-color: #ffffff;
-  color: #000000;
-}
-
-.dark-mode {
-  background-color: #1a1a1a;
-  color: #ffffff;
+html[data-theme="light"],
+html[data-theme="light"] body,
+body.light-mode {
+  background-color: #ffffff !important;
+  color: #000000 !important;
 }

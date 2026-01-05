@@ -16,27 +16,35 @@ export class ThemeService {
     const currentTheme = this._document.documentElement.getAttribute('data-theme') || 'light'
     const newTheme = currentTheme === 'light' ? 'dark' : 'light'
     
+    console.log('Toggling theme from', currentTheme, 'to', newTheme)
+    
     this._document.documentElement.setAttribute('data-theme', newTheme)
+    this._document.documentElement.style.colorScheme = newTheme
     localStorage.setItem('theme-preference', newTheme)
     
     if (newTheme === 'dark') {
       this._document.body.classList.add('dark-mode')
+      this._document.body.classList.remove('light-mode')
     } else {
       this._document.body.classList.remove('dark-mode')
+      this._document.body.classList.add('light-mode')
     }
   }
 
   initializeTheme (): void {
-    const savedTheme = localStorage.getItem('theme-preference')
+    const savedTheme = localStorage.getItem('theme-preference') || 'light'
     
-    if (savedTheme) {
-      this._document.documentElement.setAttribute('data-theme', savedTheme)
-      
-      if (savedTheme === 'dark') {
-        this._document.body.classList.add('dark-mode')
-      } else {
-        this._document.body.classList.remove('dark-mode')
-      }
+    console.log('Initializing theme to', savedTheme)
+    
+    this._document.documentElement.setAttribute('data-theme', savedTheme)
+    this._document.documentElement.style.colorScheme = savedTheme
+    
+    if (savedTheme === 'dark') {
+      this._document.body.classList.add('dark-mode')
+      this._document.body.classList.remove('light-mode')
+    } else {
+      this._document.body.classList.remove('dark-mode')
+      this._document.body.classList.add('light-mode')
     }
   }
 }
