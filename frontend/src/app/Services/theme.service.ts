@@ -10,41 +10,45 @@ import { DOCUMENT } from '@angular/common'
   providedIn: 'root'
 })
 export class ThemeService {
+  private readonly LIGHT_THEME = 'indigo-pink-theme'
+  private readonly DARK_THEME = 'deeppurple-amber-theme'
+  private readonly THEME_PREFERENCE_KEY = 'theme-preference'
+
   constructor (@Inject(DOCUMENT) private readonly _document: HTMLDocument) { }
 
   toggleTheme (): void {
-    const currentTheme = this._document.documentElement.getAttribute('data-theme') || 'light'
-    const newTheme = currentTheme === 'light' ? 'dark' : 'light'
+    const currentTheme = this._document.body.className
+    const isDarkMode = currentTheme.includes(this.DARK_THEME)
+    const newTheme = isDarkMode ? this.LIGHT_THEME : this.DARK_THEME
     
-    console.log('Toggling theme from', currentTheme, 'to', newTheme)
+    console.log('Toggling theme from', isDarkMode ? 'dark' : 'light', 'to', isDarkMode ? 'light' : 'dark')
     
-    this._document.documentElement.setAttribute('data-theme', newTheme)
-    this._document.documentElement.style.colorScheme = newTheme
-    localStorage.setItem('theme-preference', newTheme)
-    
-    if (newTheme === 'dark') {
-      this._document.body.classList.add('dark-mode')
-      this._document.body.classList.remove('light-mode')
-    } else {
-      this._document.body.classList.remove('dark-mode')
-      this._document.body.classList.add('light-mode')
-    }
+    this.applyTheme(newTheme)
+    localStorage.setItem(this.THEME_PREFERENCE_KEY, newTheme)
   }
 
   initializeTheme (): void {
-    const savedTheme = localStorage.getItem('theme-preference') || 'light'
+    const savedTheme = localStorage.getItem(this.THEME_PREFERENCE_KEY) || this.LIGHT_THEME
     
     console.log('Initializing theme to', savedTheme)
     
-    this._document.documentElement.setAttribute('data-theme', savedTheme)
-    this._document.documentElement.style.colorScheme = savedTheme
+    this.applyTheme(savedTheme)
+  }
+
+  private applyTheme (theme: string): void {
+    // Remove all theme classes
+    this._document.body.classList.remove(
+      this.LIGHT_THEME,
+      this.DARK_THEME,
+      'deeppurple-amber-theme',
+      'pink-bluegrey-theme',
+      'purple-green-theme',
+      'bluegrey-lightgreen-theme',
+      'blue-lightblue-theme',
+      'deeporange-indigo-theme'
+    )
     
-    if (savedTheme === 'dark') {
-      this._document.body.classList.add('dark-mode')
-      this._document.body.classList.remove('light-mode')
-    } else {
-      this._document.body.classList.remove('dark-mode')
-      this._document.body.classList.add('light-mode')
-    }
+    // Add the new theme class
+    this._document.body.classList.add(theme)
   }
 }
