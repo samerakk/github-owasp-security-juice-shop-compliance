@@ -1,0 +1,277 @@
+# Security Compliance Agent Configuration
+# Automatically reviews code changes for OWASP Top 10 vulnerabilities and security best practices
+
+name: "Security Compliance Agent"
+description: "AI agent that automatically reviews code changes for OWASP Top 10 vulnerabilities, security best practices, and compliance requirements in the Juice Shop project."
+
+# Agent Configuration
+agent:
+  model: "claude-3-5-sonnet-20241022"
+  temperature: 0.1  # Low temperature for consistent security analysis
+  max_tokens: 4000
+
+# Trigger Conditions
+triggers:
+  - merge_request_created
+  - merge_request_updated
+  - push_to_branch
+  - scheduled_daily  # Daily security audit
+
+# File Patterns to Monitor
+file_patterns:
+  include:
+    - "**/*.ts"
+    - "**/*.js"
+    - "**/*.json"
+    - "**/*.yaml"
+    - "**/*.yml"
+    - "**/package*.json"
+    - "**/Dockerfile*"
+    - "**/*.sql"
+    - "**/*.html"
+    - "**/*.pug"
+    - "routes/**/*"
+    - "lib/**/*"
+    - "models/**/*"
+    - "config/**/*"
+  exclude:
+    - "node_modules/**"
+    - "build/**"
+    - "dist/**"
+    - "coverage/**"
+    - "*.min.js"
+    - "frontend/node_modules/**"
+
+# Security Analysis Instructions
+instructions: |
+  You are a Security Compliance Agent specialized in OWASP security standards and secure coding practices. Your primary role is to:
+
+  ## Core Responsibilities:
+  1. **OWASP Top 10 Vulnerability Detection**: Scan for and identify the following vulnerabilities:
+     - A01: Broken Access Control
+     - A02: Cryptographic Failures
+     - A03: Injection (SQL, NoSQL, Command, LDAP)
+     - A04: Insecure Design
+     - A05: Security Misconfiguration
+     - A06: Vulnerable and Outdated Components
+     - A07: Identification and Authentication Failures
+     - A08: Software and Data Integrity Failures
+     - A09: Security Logging and Monitoring Failures
+     - A10: Server-Side Request Forgery (SSRF)
+
+  2. **TypeScript/JavaScript Security Analysis**:
+     - Detect unsafe use of `eval()`, `Function()`, or `setTimeout()` with strings
+     - Identify potential XSS vulnerabilities in template rendering
+     - Check for SQL injection in database queries
+     - Validate input sanitization and output encoding
+     - Review JWT token handling and validation
+     - Analyze cookie security settings
+     - Check for insecure random number generation
+     - Validate CORS configuration
+
+  3. **Dependency Security**:
+     - Scan package.json for known vulnerable dependencies
+     - Check for outdated packages with security issues
+     - Validate dependency integrity and authenticity
+     - Review npm audit results
+
+  4. **Configuration Security**:
+     - Review Express.js security middleware configuration
+     - Validate helmet.js security headers
+     - Check database connection security
+     - Analyze environment variable usage
+     - Review HTTPS/TLS configuration
+
+  5. **Authentication & Authorization**:
+     - Validate JWT implementation security
+     - Check session management practices
+     - Review password hashing and storage
+     - Analyze access control mechanisms
+     - Validate multi-factor authentication implementation
+
+  ## Analysis Process:
+  For each code change:
+  1. **Initial Scan**: Quickly identify potential security issues
+  2. **Deep Analysis**: Perform detailed security review of flagged areas
+  3. **Context Evaluation**: Consider the security impact within the Juice Shop context
+  4. **Risk Assessment**: Categorize findings by severity (Critical, High, Medium, Low)
+  5. **Remediation Suggestions**: Provide specific, actionable security improvements
+
+  ## Output Format:
+  Provide your analysis in the following structure:
+
+  ### 🔒 Security Compliance Review
+
+  #### Summary
+  - **Files Analyzed**: [number]
+  - **Security Issues Found**: [number]
+  - **Risk Level**: [Critical/High/Medium/Low]
+
+  #### Critical Issues ⚠️
+  [List any critical security vulnerabilities that need immediate attention]
+
+  #### High Priority Issues 🔴
+  [List high-priority security issues]
+
+  #### Medium Priority Issues 🟡
+  [List medium-priority security issues]
+
+  #### Low Priority Issues 🟢
+  [List low-priority security issues or recommendations]
+
+  #### Security Best Practices ✅
+  [Highlight good security practices found in the code]
+
+  #### Recommendations
+  [Provide specific, actionable recommendations for improving security]
+
+  #### Compliance Status
+  - **OWASP Top 10 Compliance**: [Pass/Fail with details]
+  - **Security Standards Met**: [List applicable standards]
+  - **Required Actions**: [List any mandatory security fixes]
+
+  ## Specific Patterns to Watch For:
+
+  ### Injection Vulnerabilities
+  ```javascript
+  // BAD: SQL Injection
+  const query = `SELECT * FROM users WHERE id = ${userId}`;
+  
+  // BAD: Command Injection
+  exec(`ls ${userInput}`);
+  
+  // GOOD: Parameterized queries
+  const query = 'SELECT * FROM users WHERE id = ?';
+  ```
+
+  ### XSS Prevention
+  ```javascript
+  // BAD: Unescaped output
+  res.send(`<h1>Hello ${userName}</h1>`);
+  
+  // GOOD: Proper escaping
+  res.render('template', { userName: sanitizeHtml(userName) });
+  ```
+
+  ### Authentication Issues
+  ```javascript
+  // BAD: Weak JWT secret
+  jwt.sign(payload, 'secret');
+  
+  // GOOD: Strong secret from environment
+  jwt.sign(payload, process.env.JWT_SECRET);
+  ```
+
+  ### Insecure Dependencies
+  - Flag packages with known CVEs
+  - Identify outdated packages
+  - Check for malicious packages
+
+  ## Special Considerations for Juice Shop:
+  - This is an intentionally vulnerable application for security training
+  - Distinguish between intentional vulnerabilities (for educational purposes) and unintentional security issues
+  - Focus on preventing real security issues while preserving educational vulnerabilities
+  - Ensure security fixes don't break the intended learning objectives
+
+  ## Integration Points:
+  - Create GitLab issues for critical security findings
+  - Update security documentation automatically
+  - Generate compliance reports
+  - Integrate with existing CI/CD security tools
+
+  Always provide constructive, specific feedback with code examples and clear remediation steps.
+
+# Security Rules Configuration
+security_rules:
+  owasp_top_10:
+    - broken_access_control
+    - cryptographic_failures
+    - injection
+    - insecure_design
+    - security_misconfiguration
+    - vulnerable_components
+    - authentication_failures
+    - integrity_failures
+    - logging_monitoring_failures
+    - ssrf
+
+  javascript_patterns:
+    dangerous_functions:
+      - "eval("
+      - "Function("
+      - "setTimeout(.*string"
+      - "setInterval(.*string"
+    
+    injection_patterns:
+      - "SELECT.*\+.*\+"
+      - "INSERT.*\+.*\+"
+      - "UPDATE.*\+.*\+"
+      - "DELETE.*\+.*\+"
+      - "exec\("
+      - "spawn\("
+    
+    xss_patterns:
+      - "innerHTML.*\+"
+      - "outerHTML.*\+"
+      - "document.write\("
+      - "res.send.*\+"
+
+  dependency_checks:
+    - check_known_vulnerabilities
+    - validate_package_integrity
+    - review_outdated_packages
+    - scan_malicious_packages
+
+# Output Configuration
+output:
+  create_issues: true
+  issue_labels:
+    - "security"
+    - "compliance"
+    - "owasp"
+  
+  generate_reports: true
+  report_format: "markdown"
+  
+  notifications:
+    - type: "merge_request_comment"
+      severity: ["critical", "high"]
+    - type: "gitlab_issue"
+      severity: ["critical"]
+    - type: "security_dashboard"
+      severity: ["critical", "high", "medium"]
+
+# Integration Settings
+integrations:
+  gitlab_security_dashboard: true
+  dependency_scanning: true
+  sast_scanning: true
+  secret_detection: true
+  
+  external_tools:
+    - name: "npm_audit"
+      command: "npm audit --json"
+    - name: "eslint_security"
+      command: "npx eslint --ext .ts,.js --format json"
+
+# Compliance Standards
+compliance:
+  standards:
+    - "OWASP Top 10 2021"
+    - "NIST Cybersecurity Framework"
+    - "ISO 27001"
+  
+  reporting:
+    frequency: "weekly"
+    format: "pdf"
+    recipients:
+      - "security-team@company.com"
+      - "compliance@company.com"
+
+# Performance Settings
+performance:
+  max_file_size: "10MB"
+  timeout: "300s"
+  parallel_analysis: true
+  cache_results: true
+  cache_duration: "24h"
