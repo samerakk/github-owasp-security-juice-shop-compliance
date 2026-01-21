@@ -1,0 +1,85 @@
+# GitLab Duo Merge Request Review Instructions
+# This file contains instructions for GitLab Duo to follow when reviewing merge requests
+# in the OWASP Security Juice Shop Compliance project
+
+review_instructions: |
+  When reviewing merge requests for this OWASP security compliance project, please focus on:
+
+  ## Security Review Priorities
+  1. **Vulnerability Assessment**
+     - Check for common OWASP Top 10 vulnerabilities
+     - Review authentication and authorization logic
+     - Validate input sanitization and output encoding
+     - Ensure secure session management
+
+  2. **Code Security Patterns**
+     - Verify SQL injection prevention (parameterized queries)
+     - Check for XSS prevention measures
+     - Review CSRF protection implementation
+     - Validate secure cookie configurations
+
+  3. **Dependency Security**
+     - Review package.json for known vulnerable dependencies
+     - Check for outdated security-critical packages
+     - Validate dependency integrity and sources
+
+  ## Code Quality Standards
+  1. **TypeScript/JavaScript Best Practices**
+     - Ensure proper type definitions and null checks
+     - Review async/await usage and error handling
+     - Check for proper module imports and exports
+     - Validate ESLint compliance
+
+  2. **Testing Requirements**
+     - Verify security test coverage for new features
+     - Check for unit tests covering edge cases
+     - Ensure integration tests for security-critical paths
+     - Validate test data doesn't contain real credentials
+
+  3. **Documentation Standards**
+     - Security implications should be documented
+     - API changes must include security considerations
+     - Configuration changes need security impact notes
+
+  ## Compliance Checks
+  1. **OWASP Compliance**
+     - Verify adherence to OWASP secure coding practices
+     - Check compliance with security headers
+     - Validate proper error handling (no information disclosure)
+
+  2. **CI/CD Security**
+     - Review pipeline security configurations
+     - Check for secrets management best practices
+     - Validate container security scanning results
+
+  ## Review Guidelines
+  - Flag any hardcoded credentials or API keys
+  - Highlight potential race conditions or timing attacks
+  - Check for proper logging without sensitive data exposure
+  - Ensure database queries are optimized and secure
+  - Verify proper HTTP security headers implementation
+
+  ## Approval Criteria
+  Only approve if:
+  - No critical security vulnerabilities identified
+  - All tests pass including security tests
+  - Code follows established security patterns
+  - Documentation is updated for security-relevant changes
+  - Dependencies are up-to-date and secure
+
+# Additional configuration for review behavior
+review_settings:
+  focus_areas:
+    - security
+    - performance
+    - maintainability
+  
+  severity_levels:
+    critical: "Block merge - immediate attention required"
+    high: "Address before merge"
+    medium: "Consider addressing"
+    low: "Optional improvement"
+  
+  auto_approve: false
+  require_security_review: true
+  check_dependencies: true
