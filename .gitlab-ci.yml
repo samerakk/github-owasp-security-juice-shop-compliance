@@ -65,9 +65,9 @@ variables:
   POSTGRES_VERSION: "13.6"
 
 # Force Auto-DevOps build job to run in MR pipeline
-build:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
+#build:
+#  rules:
+#    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+#    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+#      when: always
 
