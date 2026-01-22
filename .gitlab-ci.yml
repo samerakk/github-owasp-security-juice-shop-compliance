@@ -8,7 +8,13 @@
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
    
-
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      when: always
+    - when: never
 
 stages:
   - build
@@ -26,9 +32,9 @@ stages:
   - performance
   - cleanup
   
-include:
+#
   # Core AutoDevOps (build, review, deploy)
-  - template: Auto-DevOps.gitlab-ci.yml
+  #- template: Auto-DevOps.gitlab-ci.yml
 
   #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
