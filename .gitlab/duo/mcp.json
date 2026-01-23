@@ -3,6 +3,12 @@
     "gitlab-knowledge-graph": {
       "type": "http",
       "url": "http://localhost:27495/mcp"
+    },
+    "owasp-documentation-agent": {
+      "type": "agent",
+      "config": ".gitlab/duo/agents/owasp-documentation-agent.yaml",
+      "enabled": true,
+      "priority": "high"
     }
   }
 }
