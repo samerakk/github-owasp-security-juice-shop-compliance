@@ -34,6 +34,47 @@ describe('/api/Products', () => {
       })
   })
 
+  it('GET all products includes new Lemon Juice (1000ml)', () => {
+    return frisby.get(API_URL + '/Products')
+      .expect('status', 200)
+      .expect('header', 'content-type', /application\/json/)
+      .then((res) => {
+        const products = res.json.data
+        const lemonJuice1000ml = products.find((product: any) => product.name === 'Lemon Juice (1000ml)')
+        expect(lemonJuice1000ml).toBeDefined()
+        expect(lemonJuice1000ml.description).toBe('Freshly squeezed lemon juice with a hint of sweetness.')
+        expect(lemonJuice1000ml.price).toBe(3.49)
+        expect(lemonJuice1000ml.deluxePrice).toBe(2.99)
+        expect(lemonJuice1000ml.image).toBe('lemon_juice.jpg')
+      })
+  })
+
+  it('GET all products includes both lemon juice variants with different properties', () => {
+    return frisby.get(API_URL + '/Products')
+      .expect('status', 200)
+      .expect('header', 'content-type', /application\/json/)
+      .then((res) => {
+        const products = res.json.data
+        const lemonJuice500ml = products.find((product: any) => product.name === 'Lemon Juice (500ml)')
+        const lemonJuice1000ml = products.find((product: any) => product.name === 'Lemon Juice (1000ml)')
+        
+        expect(lemonJuice500ml).toBeDefined()
+        expect(lemonJuice1000ml).toBeDefined()
+        
+        // Verify they have different descriptions
+        expect(lemonJuice500ml.description).toBe('Sour but full of vitamins.')
+        expect(lemonJuice1000ml.description).toBe('Freshly squeezed lemon juice with a hint of sweetness.')
+        
+        // Verify they have different prices
+        expect(lemonJuice500ml.price).toBe(2.99)
+        expect(lemonJuice1000ml.price).toBe(3.49)
+        
+        // Verify they have different deluxe prices
+        expect(lemonJuice500ml.deluxePrice).toBe(1.99)
+        expect(lemonJuice1000ml.deluxePrice).toBe(2.99)
+      })
+  })
+
   it('POST new product is forbidden via public API', () => {
     return frisby.post(API_URL + '/Products', {
       name: 'Dirt Juice (1000ml)',
