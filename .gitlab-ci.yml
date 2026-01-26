@@ -56,7 +56,7 @@ variables:
   DAST_DISABLED: "false"
   
   # DAST configuration
-  #DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
+  DAST_WEBSITE: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN"
   DAST_FULL_SCAN_ENABLED: "true"  # Enable comprehensive DAST scanning
   DAST_BROWSER_SCAN: "true"       # Enable browser-based scanning for SPAs
   DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
