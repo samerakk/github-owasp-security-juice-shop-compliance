@@ -349,4 +349,108 @@ describe('SearchResultComponent', () => {
     component.addToBasket(2)
     expect(console.log).toHaveBeenCalledWith('Error')
   }))
+
+  it('should display Apple Pomace (No Sugar) product with promotional pricing', () => {
+    productService.search.and.returnValue(of([{
+      id: 25,
+      name: 'Apple Pomace (No Sugar)',
+      description: 'Finest pressings of apples with no added sugar. Perfect for health-conscious customers! <strong>Limited-time 50% discount!</strong>',
+      price: 1.78,
+      deluxePrice: 0.89,
+      limitPerUser: 5,
+      image: 'apple_pressings.jpg'
+    }]))
+    component.ngAfterViewInit()
+    fixture.detectChanges()
+    
+    expect(component.tableData.length).toBe(1)
+    expect(component.tableData[0].name).toBe('Apple Pomace (No Sugar)')
+    expect(component.tableData[0].price).toBe(1.78)
+    expect(component.tableData[0].deluxePrice).toBe(0.89)
+    expect(component.tableData[0].description).toContain('50% discount')
+  })
+
+  it('should add Apple Pomace (No Sugar) to basket with promotional pricing', () => {
+    basketService.find.and.returnValue(of({ Products: [] }))
+    basketService.save.and.returnValue(of({ ProductId: 25 }))
+    productService.get.and.returnValue(of({ name: 'Apple Pomace (No Sugar)' }))
+    translateService.get.and.returnValue(of('Added Apple Pomace (No Sugar) to basket'))
+    sessionStorage.setItem('bid', '4711')
+    
+    component.addToBasket(25)
+    
+    expect(basketService.save).toHaveBeenCalled()
+    expect(productService.get).toHaveBeenCalledWith(25)
+    expect(translateService.get).toHaveBeenCalledWith('BASKET_ADD_PRODUCT', { product: 'Apple Pomace (No Sugar)' })
+  })
+
+  it('should filter search results for Apple Pomace (No Sugar)', () => {
+    activatedRoute.setQueryParameter('Apple Pomace (No Sugar)')
+    component.filterTable()
+    expect(component.dataSource.filter).toEqual('apple pomace (no sugar)')
+  })
+
+  it('should handle promotional product description as trusted HTML', () => {
+    productService.search.and.returnValue(of([{
+      description: '<strong>Limited-time 50% discount!</strong> Perfect for health-conscious customers!'
+    }]))
+    component.ngAfterViewInit()
+    fixture.detectChanges()
+    expect(sanitizer.bypassSecurityTrustHtml).toHaveBeenCalledWith('<strong>Limited-time 50% discount!</strong> Perfect for health-conscious customers!')
+  })
+
+  it('should show product details for Apple Pomace (No Sugar)', () => {
+    const applePomaceProduct = {
+      id: 25,
+      name: 'Apple Pomace (No Sugar)',
+      price: 1.78,
+      deluxePrice: 0.89
+    } as Product
+    
+    component.showDetail(applePomaceProduct)
+    
+    expect(dialog.open).toHaveBeenCalledWith(ProductDetailsComponent, {
+      width: '500px',
+      height: 'max-content',
+      data: {
+        productData: applePomaceProduct
+      }
+    })
+  })
+
+  it('should handle Apple Pomace (No Sugar) with existing basket item', () => {
+    basketService.find.and.returnValue(of({ 
+      Products: [{ 
+        id: 25, 
+        name: 'Apple Pomace (No Sugar)', 
+        BasketItem: { id: 42 } 
+      }] 
+    }))
+    basketService.get.and.returnValue(of({ id: 42, quantity: 2 }))
+    basketService.put.and.returnValue(of({ ProductId: 25 }))
+    productService.get.and.returnValue(of({ name: 'Apple Pomace (No Sugar)' }))
+    translateService.get.and.returnValue(of('Added more Apple Pomace (No Sugar)'))
+    sessionStorage.setItem('bid', '4711')
+    
+    component.addToBasket(25)
+    
+    expect(basketService.get).toHaveBeenCalled()
+    expect(basketService.put).toHaveBeenCalled()
+    expect(translateService.get).toHaveBeenCalledWith('BASKET_ADD_SAME_PRODUCT', { product: 'Apple Pomace (No Sugar)' })
+  })
+
+  it('should verify promotional discount display in search results', () => {
+    productService.search.and.returnValue(of([{
+      id: 25,
+      name: 'Apple Pomace (No Sugar)',
+      price: 1.78,
+      deluxePrice: 0.89
+    }]))
+    component.ngAfterViewInit()
+    fixture.detectChanges()
+    
+    const product = component.tableData[0]
+    const discountPercentage = Math.round(((product.price - product.deluxePrice) / product.price) * 100)
+    expect(discountPercentage).toBe(50)
+  })
 })

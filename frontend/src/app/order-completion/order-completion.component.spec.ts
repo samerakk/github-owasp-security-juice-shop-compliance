@@ -159,4 +159,140 @@ describe('OrderCompletionComponent', () => {
     component.ngOnInit()
     expect(console.log).toHaveBeenCalledWith('Error')
   }))
+
+  it('should display order with Apple Pomace (No Sugar) promotional pricing', () => {
+    trackOrderService.find.and.returnValue(of({ 
+      data: [{ 
+        totalPrice: 1.78, 
+        promotionalAmount: 0.89, 
+        deliveryPrice: 0, 
+        addressId: 1, 
+        paymentId: 1, 
+        products: [{ 
+          quantity: 1, 
+          name: 'Apple Pomace (No Sugar)', 
+          price: 1.78, 
+          deluxePrice: 0.89,
+          total: 0.89, 
+          bonus: 0 
+        }], 
+        bonus: 0, 
+        eta: '3' 
+      }] 
+    }))
+    component.ngOnInit()
+    fixture.detectChanges()
+    
+    expect(component.orderDetails.products.length).toBe(1)
+    expect(component.orderDetails.products[0].name).toBe('Apple Pomace (No Sugar)')
+    expect(component.orderDetails.products[0].total).toBe(0.89)
+    expect(component.promotionalDiscount).toBe(0.89)
+  })
+
+  it('should include Apple Pomace (No Sugar) in tweet text', () => {
+    trackOrderService.find.and.returnValue(of({ 
+      data: [{ 
+        products: [
+          { name: 'Apple Pomace (No Sugar)' }, 
+          { name: 'Orange Juice' }
+        ] 
+      }] 
+    }))
+    configurationService.getApplicationConfiguration.and.returnValue(of({}))
+    component.ngOnInit()
+    
+    expect(component.tweetText).toBe('I just purchased%0a- Apple Pomace (No Sugar)%0a- Orange Juice')
+  })
+
+  it('should handle multiple Apple Pomace (No Sugar) items in order', () => {
+    trackOrderService.find.and.returnValue(of({ 
+      data: [{ 
+        totalPrice: 3.56, 
+        promotionalAmount: 1.78, 
+        deliveryPrice: 0, 
+        products: [
+          { 
+            quantity: 2, 
+            name: 'Apple Pomace (No Sugar)', 
+            price: 1.78, 
+            deluxePrice: 0.89,
+            total: 1.78, 
+            bonus: 0 
+          }
+        ], 
+        bonus: 0 
+      }] 
+    }))
+    component.ngOnInit()
+    fixture.detectChanges()
+    
+    expect(component.orderDetails.products[0].quantity).toBe(2)
+    expect(component.orderDetails.products[0].total).toBe(1.78)
+    expect(component.promotionalDiscount).toBe(1.78)
+  })
+
+  it('should calculate correct item total with Apple Pomace (No Sugar) discount', () => {
+    trackOrderService.find.and.returnValue(of({ 
+      data: [{ 
+        totalPrice: 2.67, 
+        promotionalAmount: 0.89, 
+        deliveryPrice: 1.99, 
+        products: [
+          { 
+            quantity: 1, 
+            name: 'Apple Pomace (No Sugar)', 
+            price: 1.78, 
+            deluxePrice: 0.89,
+            total: 0.89, 
+            bonus: 0 
+          }
+        ], 
+        bonus: 0 
+      }] 
+    }))
+    component.ngOnInit()
+    fixture.detectChanges()
+    
+    // itemTotal = totalPrice + promotionalAmount
+    expect(parseFloat(component.orderDetails.itemTotal.toFixed(2))).toBe(3.56)
+    expect(component.deliveryPrice).toBe(1.99)
+    expect(parseFloat(component.orderDetails.totalPrice.toFixed(2))).toBe(2.67)
+  })
+
+  it('should handle Apple Pomace (No Sugar) with bonus points', () => {
+    trackOrderService.find.and.returnValue(of({ 
+      data: [{ 
+        totalPrice: 0.89, 
+        promotionalAmount: 0.89, 
+        deliveryPrice: 0, 
+        products: [
+          { 
+            quantity: 1, 
+            name: 'Apple Pomace (No Sugar)', 
+            price: 1.78, 
+            deluxePrice: 0.89,
+            total: 0.89, 
+            bonus: 5 
+          }
+        ], 
+        bonus: 5 
+      }] 
+    }))
+    component.ngOnInit()
+    fixture.detectChanges()
+    
+    expect(component.orderDetails.products[0].bonus).toBe(5)
+    expect(component.orderDetails.bonus).toBe(5)
+  })
+
+  it('should truncate tweet with Apple Pomace (No Sugar) if too long', () => {
+    const longProductList = Array(10).fill(0).map((_, i) => ({ name: `Apple Pomace (No Sugar) Variant ${i + 1}` }))
+    trackOrderService.find.and.returnValue(of({ data: [{ products: longProductList }] }))
+    configurationService.getApplicationConfiguration.and.returnValue(of({}))
+    component.ngOnInit()
+    
+    expect(component.tweetText.length).toBeLessThanOrEqual(140)
+    expect(component.tweetText).toContain('Apple Pomace (No Sugar)')
+    expect(component.tweetText).toContain('...')
+  })
 })
