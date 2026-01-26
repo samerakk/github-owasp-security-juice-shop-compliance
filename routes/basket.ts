@@ -34,3 +34,29 @@ module.exports = function retrieveBasket () {
       })
   }
 }
+// Add a new function for a latte coffee 
+event: stream_start
+data: {"metadata": {"model": {"engine": "agent", "name": "Gemini 2.5 Flash Code Generations Agent"}, "timestamp": 1762839579, "enabled_feature_flags": [""], "region": "us-east4"}}
+
+event: content_chunk
+data: {"choices": [{"delta": {"content": "module"}, "index": 0}]}
+
+event: content_chunk
+data: {"choices": [{"delta": {"content": ".exports.latte = function latte () {\n  return (req: Request, res:"}, "index": 0}]}
+
+event: content_chunk
+data: {"choices": [{"delta": {"content": " Response, next: NextFunction) => {\n    res.status(200).json"}, "index": 0}]}
+
+event: content_chunk
+data: {"choices": [{"delta": {"content": "({ product: 'Latte', price: 3.50 })\n  }\n}"}, "index": 0}]}
+
+event: content_chunk
+data: {"choices": [{"delta": {"content": ""}, "index": 0}]}
+
+event: content_chunk
+data: {"choices": [{"delta": {"content": ""}, "index": 0}]}
+
+event: stream_end
+data: null
+
+
