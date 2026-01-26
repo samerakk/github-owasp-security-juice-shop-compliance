@@ -122,6 +122,7 @@ import { WalletComponent } from './wallet/wallet.component'
 import { WalletService } from './Services/wallet.service'
 import { OrderHistoryComponent } from './order-history/order-history.component'
 import { OrderHistoryService } from './Services/order-history.service'
+import { ThemeService } from './Services/theme.service'
 import { DeliveryMethodComponent } from './delivery-method/delivery-method.component'
 import { DeliveryService } from './Services/delivery.service'
 import { PhotoWallComponent } from './photo-wall/photo-wall.component'
@@ -309,7 +310,8 @@ export function HttpLoaderFactory (http: HttpClient) {
     WalletService,
     OrderHistoryService,
     DeliveryService,
-    PhotoWallService
+    PhotoWallService,
+    ThemeService
   ],
   bootstrap: [AppComponent]
 })
