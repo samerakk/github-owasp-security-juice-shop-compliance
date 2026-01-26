@@ -31,6 +31,10 @@ entire
 [OWASP Top Ten](https://owasp.org/www-project-top-ten) along with many other security flaws found in real-world
 applications!
 
+## Recent Updates
+
+- **Fresh Pineapple Juice (473ml)** - Added new tropical fruit juice option to the product menu. Features 100% pure pineapple juice with vitamin C, priced at $3.99 (deluxe price $3.49). Available with initial stock of 100 units and compatible with existing promotional offers.
+
 ![Juice Shop Screenshot Slideshow](screenshots/slideshow.gif)
 
 For a detailed introduction, full list of features and architecture overview please visit the official project page:
