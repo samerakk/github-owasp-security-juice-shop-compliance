@@ -28,6 +28,7 @@ InferCreationAttributes<Product>
   declare price: number
   declare deluxePrice: number
   declare image: string
+  declare averageRating: CreationOptional<number>
   declare BasketItem?: CreationOptional<BasketItemModel> // Note this is optional since it's only populated when explicitly requested in code
 }
 
@@ -58,7 +59,11 @@ const ProductModelInit = (sequelize: Sequelize) => {
       },
       price: DataTypes.DECIMAL,
       deluxePrice: DataTypes.DECIMAL,
-      image: DataTypes.STRING
+      image: DataTypes.STRING,
+      averageRating: {
+        type: DataTypes.DECIMAL,
+        defaultValue: 0
+      }
     },
     {
       tableName: 'Products',

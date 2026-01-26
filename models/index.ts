@@ -17,6 +17,7 @@ import { MemoryModelInit } from './memory'
 import { PrivacyRequestModelInit } from './privacyRequests'
 import { ProductModelInit } from './product'
 import { QuantityModelInit } from './quantity'
+import { RatingModelInit } from './rating'
 import { RecycleModelInit } from './recycle'
 import { relationsInit } from './relations'
 import { SecurityAnswerModelInit } from './securityAnswer'
@@ -51,6 +52,7 @@ MemoryModelInit(sequelize)
 PrivacyRequestModelInit(sequelize)
 ProductModelInit(sequelize)
 QuantityModelInit(sequelize)
+RatingModelInit(sequelize)
 RecycleModelInit(sequelize)
 SecurityAnswerModelInit(sequelize)
 SecurityQuestionModelInit(sequelize)
