@@ -1,0 +1,76 @@
+<div class="promotional-banner" *ngIf="isPromotionActive">
+  <div class="banner-content">
+    <div class="banner-left">
+      <div class="discount-badge">
+        <span class="discount-text">50% OFF</span>
+      </div>
+      <div class="product-info">
+        <img src="assets/public/images/products/apple_juice.jpg" alt="Apple Juice" class="product-image">
+        <div class="product-details">
+          <h3 class="product-name">Apple Juice (1000ml)</h3>
+          <p class="product-description">Limited Time Offer!</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="banner-center">
+      <div class="countdown-container">
+        <h4 class="countdown-title">Offer Ends In:</h4>
+        <div class="countdown-timer">
+          <div class="time-unit">
+            <span class="time-value">{{ timeRemaining.days }}</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value">{{ timeRemaining.hours }}</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value">{{ timeRemaining.minutes }}</span>
+            <span class="time-label">Minutes</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value">{{ timeRemaining.seconds }}</span>
+            <span class="time-label">Seconds</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="banner-right">
+      <div class="pricing-info">
+        <div class="original-price">
+          <span class="price-label">Was:</span>
+          <span class="price-value strikethrough">1.99¤</span>
+        </div>
+        <div class="discounted-price">
+          <span class="price-label">Now:</span>
+          <span class="price-value highlighted">0.99¤</span>
+        </div>
+      </div>
+      <button 
+        mat-raised-button 
+        color="accent" 
+        class="cta-button"
+        (click)="addToBasket()"
+        *ngIf="isLoggedIn()"
+        [disabled]="!isPromotionActive">
+        <mat-icon>shopping_cart</mat-icon>
+        Add to Cart
+      </button>
+      <button 
+        mat-raised-button 
+        color="accent" 
+        class="cta-button"
+        routerLink="/login"
+        *ngIf="!isLoggedIn()">
+        <mat-icon>login</mat-icon>
+        Login to Buy
+      </button>
+    </div>
+  </div>
+  
+  <button class="close-banner" (click)="closeBanner()" mat-icon-button>
+    <mat-icon>close</mat-icon>
+  </button>
+</div>

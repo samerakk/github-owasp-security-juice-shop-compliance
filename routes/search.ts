@@ -64,6 +64,20 @@ module.exports = function searchProducts () {
         for (let i = 0; i < products.length; i++) {
           products[i].name = req.__(products[i].name)
           products[i].description = req.__(products[i].description)
+          
+          // Apply Apple Juice promotional pricing
+          if (products[i].id === 1 && products[i].name.includes('Apple Juice')) {
+            const now = new Date()
+            const promotionEndTime = new Date()
+            promotionEndTime.setDate(promotionEndTime.getDate() + 3) // 3 days from now
+            
+            if (now < promotionEndTime) {
+              products[i].originalPrice = products[i].price
+              products[i].price = Math.round(products[i].price * 0.5 * 100) / 100 // 50% discount
+              products[i].isOnPromotion = true
+              products[i].promotionEndTime = promotionEndTime
+            }
+          }
         }
         res.json(utils.queryResultToJson(products))
       }).catch((error: ErrorWithParent) => {

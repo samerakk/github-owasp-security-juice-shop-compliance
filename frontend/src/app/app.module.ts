@@ -25,6 +25,8 @@ import { NavbarComponent } from './navbar/navbar.component'
 import { WelcomeComponent } from './welcome/welcome.component'
 import { WelcomeBannerComponent } from './welcome-banner/welcome-banner.component'
 import { SearchResultComponent } from './search-result/search-result.component'
+import { PromotionalBannerComponent } from './promotional-banner/promotional-banner.component'
+import { PromotionalSectionComponent } from './promotional-section/promotional-section.component'
 import { ForgotPasswordComponent } from './forgot-password/forgot-password.component'
 import { RegisterComponent } from './register/register.component'
 import { ContactComponent } from './contact/contact.component'
@@ -154,6 +156,8 @@ export function HttpLoaderFactory (http: HttpClient) {
     WelcomeComponent,
     WelcomeBannerComponent,
     SearchResultComponent,
+  PromotionalBannerComponent,
+  PromotionalSectionComponent,
     ForgotPasswordComponent,
     RegisterComponent,
     ContactComponent,

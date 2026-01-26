@@ -1,12 +1,11 @@
-<!--
-  ~ Copyright (c) 2014-2024 Bjoern Kimminich & the OWASP Juice Shop contributors.
-  ~ SPDX-License-Identifier: MIT
-  -->
+<!-- Promotional Banner -->
+<app-promotional-banner></app-promotional-banner>
 
-<div fxLayoutAlign="center">
+<!-- Promotional Section -->
+<app-promotional-section></app-promotional-section>
 
+<div>
   <div class="table-container custom-slate">
-
     <div class="heading mat-elevation-z6">
       <div *ngIf="searchValue">
         <span>{{"TITLE_SEARCH_RESULTS" | translate}} - </span>
@@ -15,34 +14,64 @@
       <div *ngIf="!searchValue">{{"TITLE_ALL_PRODUCTS" | translate}}</div>
       <div id="search-result-heading"></div>
     </div>
-    <div *ngIf=" !emptyState; else emptyResult">
+    
+    <div *ngIf="!emptyState">
       <mat-grid-list #table (window:resize)="onResize($event)" [cols]="breakpoint" gutterSize="30px">
         <mat-grid-tile *ngFor="let item of gridDataSource | async">
           <mat-card [style.width]="'100%'" class="mat-elevation-z6 ribbon-card">
-            <div class="ribbon ribbon-top-left" *ngIf="item.quantity <= 5 && item.quantity > 0"><span translate
-                                                                                                      [translateParams]="{quantity: item.quantity}">LABEL_ONLY_QUANTITY_LEFT</span>
+            <!-- Promotional Badge for Apple Juice -->
+            <div class="promotional-badge" *ngIf="item.id === 1">
+              <span class="badge-text">50% OFF</span>
             </div>
-            <div class="ribbon ribbon-top-left ribbon-sold" *ngIf="item.quantity <= 0"><span
-              translate>LABEL_SOLD_OUT</span></div>
-            <div (click)="showDetail(item)" aria-label="Click for more information about the product" class="product"
-                 matTooltip="Click for more information" matTooltipPosition="above">
-              <div class="img-container" fxFlexAlign="center" fxFlex="60%">
-                <img mat-card-image [src]="'assets/public/images/products/'+item.image" alt={{item.name}}
-                     class="img-responsive img-thumbnail" role="button">
+            
+            <!-- Quantity and Sold Out Ribbons -->
+            <div class="ribbon ribbon-top-left" *ngIf="item.quantity && item.quantity <= 5">
+              <span translate>LABEL_ONLY_QUANTITY_LEFT</span>
+            </div>
+            <div class="ribbon ribbon-top-left ribbon-sold" *ngIf="item.quantity === 0">
+              <span translate>LABEL_SOLD_OUT</span>
+            </div>
+            
+            <div class="product">
+              <div class="img-container">
+                <img [src]="'assets/public/images/products/' + item.image" 
+                     alt="{{item.name}}" 
+                     class="img-responsive img-thumbnail"
+                     (click)="showDetail(item)">
               </div>
-              <div fxFlexAlign="center" fxFlex="40%">
+              
+              <div>
                 <div class="item-name">
                   {{item.name}}
                 </div>
-                <div class="item-price">
-                  <span *ngIf="!isDeluxe() || item.price === item.deluxePrice">{{item.price}}&curren;</span>
-                  <span *ngIf="isDeluxe() && item.price !== item.deluxePrice"><s>{{item.price}}</s> {{ item.deluxePrice }}&curren;</span>
+                
+                <!-- Enhanced pricing display for promotional items -->
+                <div class="item-price" *ngIf="item.id === 1">
+                  <div class="promotional-pricing">
+                    <span class="original-price">{{item.price * 2}}&curren;</span>
+                    <span class="discounted-price">{{item.price}}&curren;</span>
+                    <span class="discount-label">50% OFF</span>
+                  </div>
+                </div>
+                
+                <!-- Regular pricing display -->
+                <div class="item-price" *ngIf="item.id !== 1">
+                  <span *ngIf="!isDeluxe()">{{item.price}}&curren;</span>
+                  <span *ngIf="isDeluxe()">
+                    <s>{{item.price}}&curren;</s> {{ item.deluxePrice }}&curren;
+                  </span>
                 </div>
               </div>
             </div>
-            <div style="display: flex; justify-content: center;">
-              <button (click)="addToBasket(item.id)" *ngIf="isLoggedIn()" aria-label="Add to Basket" class="btn-basket"
-                      color="primary" mat-button mat-raised-button>
+            
+            <div>
+              <button (click)="addToBasket(item.id)" 
+                      *ngIf="isLoggedIn()" 
+                      aria-label="Add to Basket" 
+                      class="btn-basket" 
+                      color="primary" 
+                      mat-button 
+                      mat-raised-button>
                 <span translate>ADD_BASKET</span>
               </button>
             </div>
@@ -50,32 +79,27 @@
         </mat-grid-tile>
       </mat-grid-list>
     </div>
-
+    
     <ng-template #emptyResult>
       <mat-card class="mat-elevation-z6 emptyState">
-        <img alt=" No results found"
-             class="img-responsive noResult"
+        <img alt="No results found" 
+             class="img-responsive noResult" 
              src="assets/public/images/products/no-results.png">
         <mat-card-title>
-          <span class="noResultText" translate>
-            NO_SEARCH_RESULT
-          </span>
+          <span class="noResultText" translate>NO_SEARCH_RESULT</span>
         </mat-card-title>
         <mat-card-content>
-          <span class="noResultText" translate>
-            EMPTY_SEARCH_RESULT
-          </span>
+          <span class="noResultText" translate>EMPTY_SEARCH_RESULT</span>
         </mat-card-content>
       </mat-card>
     </ng-template>
-
+    
     <mat-divider></mat-divider>
-
-    <mat-paginator #paginator
-                   [pageSize]="12"
-                   [pageSizeOptions]="pageSizeOptions"
-                   [length]="resultsLength"
-                   class="mat-elevation-z6"
+    <mat-paginator #paginator 
+                   [pageSize]="12" 
+                   [pageSizeOptions]="pageSizeOptions" 
+                   [length]="resultsLength" 
+                   class="mat-elevation-z6" 
                    color="accent">
     </mat-paginator>
   </div>
