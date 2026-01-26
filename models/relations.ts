@@ -41,6 +41,12 @@ const relationsInit = (_sequelize: Sequelize) => {
       name: 'BasketId'
     }
   })
+  BasketModel.hasMany(BasketItemModel, {
+    as: 'BasketItems',
+    foreignKey: {
+      name: 'BasketId'
+    }
+  })
   // @ts-expect-error FIXME type mismatch
   makeKeyNonUpdatable(BasketItemModel, 'BasketId')
 

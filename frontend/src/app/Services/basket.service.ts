@@ -63,4 +63,8 @@ export class BasketService {
   getItemTotal (): Observable<any> {
     return this.itemTotal.asObservable()
   }
+
+  calculateTotalItems (id?: number): Observable<any> {
+    return this.http.get(`${this.hostServer}/rest/basket/${id}/total-items`).pipe(map((response: any) => response.data), catchError((error) => { throw error }))
+  }
 }

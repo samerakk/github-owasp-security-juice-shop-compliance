@@ -15,6 +15,7 @@ import {
   type Sequelize
 } from 'sequelize'
 import { type ProductModel } from './product'
+import { type BasketItemModel } from './basketitem'
 
 class Basket extends Model<
 InferAttributes<Basket>,
@@ -24,6 +25,7 @@ InferCreationAttributes<Basket>
   declare id: CreationOptional<number>
   declare coupon: CreationOptional<string> | null
   declare Products?: NonAttribute<ProductModel[]>
+  declare BasketItems?: NonAttribute<BasketItemModel[]>
 }
 
 const BasketModelInit = (sequelize: Sequelize) => {
