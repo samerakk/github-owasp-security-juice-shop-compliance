@@ -252,4 +252,8 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
   isDeluxe () {
     return this.deluxeGuard.isDeluxe()
   }
+
+  isAppleJuice (productName: string): boolean {
+    return productName && productName.toLowerCase().includes('apple juice')
+  }
 }

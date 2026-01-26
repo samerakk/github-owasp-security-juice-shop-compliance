@@ -1,5 +1,7 @@
 #FROM node:20-buster as installer
+# FROM node:20-bullseye  as installer
 FROM node:20-bullseye  as installer
+
 
 COPY . /juice-shop
 WORKDIR /juice-shop
