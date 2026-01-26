@@ -1,0 +1,229 @@
+<!--
+  ~ Copyright (c) 2014-2024 Bjoern Kimminich & the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  -->
+
+<div class="christmas-offers-container">
+  <!-- Christmas Header Banner -->
+  <div class="christmas-banner">
+    <div class="banner-content">
+      <h1 class="banner-title">
+        🎄 Christmas Season Offers 2024 🎁
+      </h1>
+      <p class="banner-subtitle">
+        Exclusive deals for the holiday season - Limited time only!
+      </p>
+      
+      <!-- Countdown Timer -->
+      <div class="countdown-timer" *ngIf="countdown.timeRemaining > 0">
+        <div class="countdown-item">
+          <span class="countdown-number">{{ countdown.days || 0 }}</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number">{{ countdown.hours || 0 }}</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number">{{ countdown.minutes || 0 }}</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-number">{{ countdown.seconds || 0 }}</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      
+      <div class="countdown-message" *ngIf="countdown.message">
+        {{ countdown.message }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner></mat-spinner>
+    <p>Loading Christmas offers...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error && !loading">
+    <mat-icon color="warn">error</mat-icon>
+    <p>{{ error }}</p>
+    <button mat-raised-button color="primary" (click)="loadChristmasData()">
+      Try Again
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" *ngIf="!loading && !error">
+    
+    <!-- Category Filter -->
+    <div class="category-filter">
+      <h2>Shop by Category</h2>
+      <mat-chip-list>
+        <mat-chip 
+          *ngFor="let category of categories"
+          [selected]="selectedCategory === category.value"
+          (click)="filterByCategory(category.value)"
+          [color]="selectedCategory === category.value ? 'accent' : 'primary'">
+          {{ category.label }}
+        </mat-chip>
+      </mat-chip-list>
+    </div>
+
+    <!-- Active Offers Section -->
+    <section class="offers-section" *ngIf="offers.length > 0">
+      <h2>🎅 Active Christmas Offers</h2>
+      
+      <div class="offers-grid">
+        <mat-card class="offer-card" *ngFor="let offer of dataSource.data; trackBy: trackOfferClick">
+          <mat-card-header>
+            <mat-card-title>
+              {{ offer.name }}
+              <mat-chip 
+                class="discount-badge" 
+                [color]="getDiscountBadgeColor(offer.discountValue.toString())">
+                {{ offer.discountValue }}% OFF
+              </mat-chip>
+            </mat-card-title>
+            <mat-card-subtitle>{{ offer.description }}</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="offer-details">
+              <div class="offer-info" *ngIf="offer.minPurchase">
+                <mat-icon>shopping_cart</mat-icon>
+                <span>Min. purchase: ${{ offer.minPurchase }}</span>
+              </div>
+              
+              <div class="offer-info" *ngIf="offer.maxDiscount">
+                <mat-icon>savings</mat-icon>
+                <span>Max. discount: ${{ offer.maxDiscount }}</span>
+              </div>
+              
+              <div class="offer-info time-remaining" 
+                   [class.expiring-soon]="isOfferExpiringSoon(offer)">
+                <mat-icon>schedule</mat-icon>
+                <span>{{ formatTimeRemaining(offer.timeRemaining) }} remaining</span>
+              </div>
+            </div>
+          </mat-card-content>
+          
+          <mat-card-actions>
+            <button mat-raised-button color="accent" (click)="applyOffer(offer)">
+              Apply Offer
+            </button>
+            <button mat-icon-button (click)="shareOffer(offer)" matTooltip="Share offer">
+              <mat-icon>share</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </section>
+
+    <!-- Christmas Products Section -->
+    <section class="products-section" *ngIf="products.length > 0">
+      <h2>🎁 Christmas Special Products</h2>
+      
+      <div class="products-grid">
+        <mat-card class="product-card" *ngFor="let product of getFilteredProducts()">
+          <div class="product-image">
+            <img [src]="'assets/public/images/products/' + product.image" 
+                 [alt]="product.name"
+                 onerror="this.src='assets/public/images/products/undefined.png'">
+            <div class="discount-overlay">
+              <span class="discount-text">{{ product.discount }}% OFF</span>
+            </div>
+          </div>
+          
+          <mat-card-header>
+            <mat-card-title>{{ product.name }}</mat-card-title>
+            <mat-card-subtitle>{{ product.christmasCategory | titlecase }}</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <p class="product-description">{{ product.description }}</p>
+            
+            <div class="pricing">
+              <span class="original-price">${{ product.originalPrice }}</span>
+              <span class="christmas-price">${{ product.christmasPrice }}</span>
+              <span class="savings">Save ${{ (product.originalPrice - product.christmasPrice).toFixed(2) }}</span>
+            </div>
+          </mat-card-content>
+          
+          <mat-card-actions>
+            <button mat-raised-button color="primary" (click)="addToBasket(product)">
+              <mat-icon>add_shopping_cart</mat-icon>
+              Add to Cart
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </section>
+
+    <!-- Christmas Bundles Section -->
+    <section class="bundles-section" *ngIf="bundles.length > 0">
+      <h2>🎄 Christmas Bundle Deals</h2>
+      
+      <div class="bundles-grid">
+        <mat-card class="bundle-card" *ngFor="let bundle of bundles">
+          <mat-card-header>
+            <mat-card-title>
+              {{ bundle.name }}
+              <mat-chip class="savings-badge" color="warn">
+                Save {{ bundle.savingsPercentage }}%
+              </mat-chip>
+            </mat-card-title>
+            <mat-card-subtitle>{{ bundle.description }}</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="bundle-pricing">
+              <div class="price-comparison">
+                <span class="bundle-original-price">
+                  Individual: ${{ bundle.originalPrice }}
+                </span>
+                <span class="bundle-price">
+                  Bundle: ${{ bundle.bundlePrice }}
+                </span>
+              </div>
+              <div class="bundle-savings">
+                <mat-icon>savings</mat-icon>
+                <span>You save ${{ bundle.savings }}!</span>
+              </div>
+            </div>
+            
+            <div class="bundle-products">
+              <p><strong>Includes:</strong></p>
+              <ul>
+                <li *ngFor="let productId of bundle.products">
+                  Product {{ productId }}
+                </li>
+              </ul>
+            </div>
+          </mat-card-content>
+          
+          <mat-card-actions>
+            <button mat-raised-button color="accent" (click)="selectBundle(bundle)">
+              <mat-icon>card_giftcard</mat-icon>
+              Get Bundle
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>Don't Miss Out!</h2>
+        <p>Christmas offers are limited time only. Shop now and save big on your holiday shopping!</p>
+        <button mat-raised-button color="warn" size="large">
+          <mat-icon>local_offer</mat-icon>
+          Shop All Christmas Deals
+        </button>
+      </div>
+    </section>
+  </div>
+</div>

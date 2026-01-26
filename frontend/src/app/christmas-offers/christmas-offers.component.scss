@@ -1,0 +1,417 @@
+/*
+ * Copyright (c) 2014-2024 Bjoern Kimminich & the OWASP Juice Shop contributors.
+ * SPDX-License-Identifier: MIT
+ */
+
+.christmas-offers-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  
+  .christmas-banner {
+    background: linear-gradient(135deg, #c31432 0%, #240b36 100%);
+    color: white;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="20">❄️</text></svg>') repeat;
+      opacity: 0.1;
+      animation: snowfall 20s linear infinite;
+    }
+    
+    .banner-content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .banner-title {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      
+      @media (max-width: 768px) {
+        font-size: 2rem;
+      }
+    }
+    
+    .banner-subtitle {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+  }
+  
+  .countdown-timer {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+    
+    @media (max-width: 768px) {
+      gap: 1rem;
+    }
+    
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 1rem;
+      min-width: 80px;
+      backdrop-filter: blur(10px);
+      
+      .countdown-number {
+        font-size: 2rem;
+        font-weight: bold;
+        line-height: 1;
+      }
+      
+      .countdown-label {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 0.5rem;
+      }
+    }
+  }
+  
+  .countdown-message {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-top: 1rem;
+    animation: pulse 2s infinite;
+  }
+  
+  .main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    
+    section {
+      margin-bottom: 3rem;
+      
+      h2 {
+        color: white;
+        font-size: 2rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+  
+  .category-filter {
+    text-align: center;
+    margin-bottom: 3rem;
+    
+    mat-chip-list {
+      justify-content: center;
+    }
+    
+    mat-chip {
+      margin: 0.25rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+  
+  .offers-grid,
+  .products-grid,
+  .bundles-grid {
+    display: grid;
+    gap: 1.5rem;
+    
+    @media (min-width: 768px) {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+  }
+  
+  .offer-card,
+  .product-card,
+  .bundle-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    mat-card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem;
+      
+      mat-card-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+    }
+    
+    mat-card-content {
+      padding: 1.5rem;
+    }
+    
+    mat-card-actions {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid #eee;
+    }
+  }
+  
+  .discount-badge,
+  .savings-badge {
+    font-weight: bold;
+    animation: pulse 2s infinite;
+  }
+  
+  .offer-details {
+    .offer-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      
+      mat-icon {
+        font-size: 1.2rem;
+        width: 1.2rem;
+        height: 1.2rem;
+      }
+      
+      &.time-remaining {
+        font-weight: 500;
+        
+        &.expiring-soon {
+          color: #f44336;
+          animation: blink 1s infinite;
+        }
+      }
+    }
+  }
+  
+  .product-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    &:hover img {
+      transform: scale(1.1);
+    }
+    
+    .discount-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #f44336;
+      color: white;
+      padding: 0.5rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+  }
+  
+  .product-description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .pricing {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    
+    .original-price {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 0.9rem;
+    }
+    
+    .christmas-price {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #4caf50;
+    }
+    
+    .savings {
+      background: #4caf50;
+      color: white;
+      padding: 0.25rem 0.5rem;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+  }
+  
+  .bundle-pricing {
+    margin-bottom: 1rem;
+    
+    .price-comparison {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      
+      .bundle-original-price {
+        text-decoration: line-through;
+        color: #999;
+      }
+      
+      .bundle-price {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #4caf50;
+      }
+    }
+    
+    .bundle-savings {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #4caf50;
+      font-weight: bold;
+    }
+  }
+  
+  .bundle-products {
+    ul {
+      margin: 0.5rem 0;
+      padding-left: 1.5rem;
+      
+      li {
+        margin-bottom: 0.25rem;
+      }
+    }
+  }
+  
+  .cta-section {
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    
+    .cta-content {
+      h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      
+      p {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+      
+      button {
+        font-size: 1.1rem;
+        padding: 1rem 2rem;
+      }
+    }
+  }
+  
+  .loading-container,
+  .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: white;
+    text-align: center;
+    
+    mat-spinner {
+      margin-bottom: 1rem;
+    }
+    
+    mat-icon {
+      font-size: 3rem;
+      width: 3rem;
+      height: 3rem;
+      margin-bottom: 1rem;
+    }
+    
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+// Animations
+@keyframes snowfall {
+  0% { transform: translateY(-100vh) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.5; }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .christmas-offers-container {
+    .main-content {
+      padding: 1rem;
+    }
+    
+    .offers-grid,
+    .products-grid,
+    .bundles-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .countdown-timer {
+      .countdown-item {
+        min-width: 60px;
+        padding: 0.5rem;
+        
+        .countdown-number {
+          font-size: 1.5rem;
+        }
+      }
+    }
+  }
+}
