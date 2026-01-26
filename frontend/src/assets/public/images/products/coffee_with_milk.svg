@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Coffee cup -->
+  <g>
+    <!-- Cup body -->
+    <path d="M 50 60 L 60 140 Q 100 150 140 140 L 150 60 Z" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+    
+    <!-- Coffee with milk (lighter brown) -->
+    <ellipse cx="100" cy="65" rx="48" ry="12" fill="#C4A57B" opacity="0.9"/>
+    
+    <!-- Cup rim -->
+    <ellipse cx="100" cy="60" rx="50" ry="15" fill="#654321" stroke="#4A3319" stroke-width="2"/>
+    
+    <!-- Handle -->
+    <path d="M 150 80 Q 175 80 175 100 Q 175 120 150 120" fill="none" stroke="#654321" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- Steam -->
+    <path d="M 70 40 Q 65 30 70 20" fill="none" stroke="#E0E0E0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 90 35 Q 85 25 90 15" fill="none" stroke="#E0E0E0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 110 35 Q 115 25 110 15" fill="none" stroke="#E0E0E0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 130 40 Q 135 30 130 20" fill="none" stroke="#E0E0E0" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    
+    <!-- Milk drop accent -->
+    <ellipse cx="100" cy="70" rx="15" ry="8" fill="#F5DEB3" opacity="0.6"/>
+  </g>
+</svg>
