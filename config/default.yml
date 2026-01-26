@@ -274,6 +274,13 @@ products:
     reviews:
       - { text: '0 st4rs f0r 7h3 h0rr1bl3 s3cur17y', author: uvogin }
   -
+    name: 'Tea (500ml)'
+    description: 'A refreshing blend of premium tea leaves. Perfect for any time of day!'
+    price: 3.49
+    deluxePrice: 2.99
+    limitPerUser: 5
+    image: green_smoothie.jpg
+  -
     name: 'OWASP Juice Shop Sweden Tour 2017 Sticker Sheet (Special Edition)'
     description: '10 sheets of Sweden-themed stickers with 15 stickers on each.'
     price: 19.1
