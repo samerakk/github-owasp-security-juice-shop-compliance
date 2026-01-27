@@ -110,8 +110,9 @@ async function setup (req: Request, res: Response) {
     const { data: user } = data
 
     const { password, setupToken, initialToken } = req.body
-
-    if (user.password !== security.hash(password)) {
+    const crypto = require('crypto')
+    
+    if (!crypto.timingSafeEqual(Buffer.from(user.password), Buffer.from(security.hash(password)))) {
       throw new Error('Password doesnt match stored password')
     }
 
@@ -180,3 +181,4 @@ module.exports.disable = () => disable
 module.exports.verify = () => verify
 module.exports.status = () => status
 module.exports.setup = () => setup
+
