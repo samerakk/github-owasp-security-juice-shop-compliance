@@ -391,7 +391,7 @@ products:
     limitPerUser: 1
     image: 20th.jpeg
     reviews:
-      - { text: "I'll be there! Will you, too?", author: bjoernOwasp }
+      - { text: "I'll be there! Will you, too?", author: bjoernOwasp } - name: 'Premium Lemon Juice (1000ml)' description: 'Premium quality lemon juice made from hand-picked organic lemons. Double the size, double the vitamin C!' price: 5.00 image: premium_lemon_juice.jpg
 memories:
   -
     image: 'magn(et)ificent!-1571814229653.jpg'
