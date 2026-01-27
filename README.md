@@ -31,6 +31,16 @@ entire
 [OWASP Top Ten](https://owasp.org/www-project-top-ten) along with many other security flaws found in real-world
 applications!
 
+## 🍌 New Feature: Promotional Products
+
+This compliance version includes a new promotional product feature showcasing modern e-commerce promotional capabilities:
+
+- **Banana Shake Juice** - A new promotional product with special launch pricing
+- **40% OFF Special Offer** - Limited-time promotional pricing ($4.99 → $2.99)
+- **Promotional UI Elements** - Eye-catching badges, discount indicators, and urgency messaging
+- **Enhanced Product Display** - Improved product cards with promotional ribbons and animations
+- **Smart Pricing Logic** - Automatic promotional price application in cart and checkout
+
 ![Juice Shop Screenshot Slideshow](screenshots/slideshow.gif)
 
 For a detailed introduction, full list of features and architecture overview please visit the official project page:

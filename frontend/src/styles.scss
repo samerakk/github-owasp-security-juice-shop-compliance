@@ -55,6 +55,14 @@
     background-color: mat.get-color-from-palette(map-get($theme, warn));
   }
 
+  .ribbon-promo::before {
+    border: 5px solid #ff6b35;
+  }
+
+  .ribbon-promo span {
+    background: linear-gradient(45deg, #ff6b35, #f7931e);
+  }
+
   .primary-notification {
     background-color: mat.get-color-from-palette(map-get($theme, primary), darker);
   }

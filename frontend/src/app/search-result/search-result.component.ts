@@ -252,4 +252,9 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
   isDeluxe () {
     return this.deluxeGuard.isDeluxe()
   }
+
+  isPromotional (item: TableEntry) {
+    // Check if this is the Banana Shake Juice with promotional pricing
+    return item.name === 'Banana Shake Juice' && item.deluxePrice && item.deluxePrice < item.price
+  }
 }

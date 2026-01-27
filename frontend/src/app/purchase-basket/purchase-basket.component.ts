@@ -46,11 +46,15 @@ export class PurchaseBasketComponent implements OnInit {
 
   load () {
     this.basketService.find(parseInt(sessionStorage.getItem('bid'), 10)).subscribe((basket) => {
-      if (this.isDeluxe()) {
-        basket.Products.forEach(product => {
+      basket.Products.forEach(product => {
+        // Apply promotional pricing for Banana Shake Juice to all users
+        if (product.name === 'Banana Shake Juice' && product.deluxePrice && product.deluxePrice < product.price) {
           product.price = product.deluxePrice
-        })
-      }
+        } else if (this.isDeluxe() && product.deluxePrice) {
+          // Apply deluxe pricing for other products only to deluxe users
+          product.price = product.deluxePrice
+        }
+      })
       this.dataSource = basket.Products
       // eslint-disable-next-line @typescript-eslint/restrict-plus-operands
       this.itemTotal = basket.Products.reduce((itemTotal, product) => itemTotal + product.price * product.BasketItem.quantity, 0)
