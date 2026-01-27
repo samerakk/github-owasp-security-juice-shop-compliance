@@ -34,3 +34,6 @@ module.exports = function retrieveBasket () {
       })
   }
 }
+
+// add a function to calculate the total of this basket
+
