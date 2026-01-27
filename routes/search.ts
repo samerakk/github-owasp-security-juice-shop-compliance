@@ -9,6 +9,8 @@ import { UserModel } from '../models/user'
 import { challenges } from '../data/datacache'
 
 import * as utils from '../lib/utils'
+import { DiscountService } from '../lib/discountService'
+import config from 'config'
 const challengeUtils = require('../lib/challengeUtils')
 
 class ErrorWithParent extends Error {
@@ -61,9 +63,29 @@ module.exports = function searchProducts () {
             }
           })
         } // vuln-code-snippet hide-end
+        // Get product configurations for promotional pricing
+        const productConfigs = config.get<any[]>('products')
+        
         for (let i = 0; i < products.length; i++) {
           products[i].name = req.__(products[i].name)
           products[i].description = req.__(products[i].description)
+          
+          // Find matching product config for promotional pricing
+          const productConfig = productConfigs.find(p => p.name === products[i].name)
+          if (productConfig && productConfig.promotion) {
+            const promotionInfo = DiscountService.getPromotionInfo({
+              name: products[i].name,
+              price: parseFloat(products[i].price),
+              promotion: productConfig.promotion
+            })
+            
+            if (promotionInfo.hasPromotion) {
+              products[i].originalPrice = promotionInfo.originalPrice
+              products[i].price = promotionInfo.promotionalPrice
+              products[i].discountPercentage = promotionInfo.discountPercentage
+              products[i].hasPromotion = true
+            }
+          }
         }
         res.json(utils.queryResultToJson(products))
       }).catch((error: ErrorWithParent) => {

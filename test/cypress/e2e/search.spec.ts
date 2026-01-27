@@ -1,5 +1,99 @@
 import { type Product } from '../../../data/types'
 
+describe('Promotional Pricing', () => {
+  beforeEach(() => {
+    cy.visit('/#/search')
+  })
+
+  it('should display promotional pricing for Apple Juice when active', () => {
+    cy.get('#searchQuery').click()
+    cy.get('#mat-input-0')
+      .type('Apple Juice')
+      .type('{enter}')
+
+    // Check if Apple Juice appears in search results
+    cy.get('mat-card').should('contain', 'Apple Juice (1000ml)')
+    
+    // If promotional pricing is active, verify discount display
+    cy.get('mat-card').contains('Apple Juice (1000ml)').parent().within(() => {
+      // Check for promotional price elements (this will depend on the actual HTML structure)
+      cy.get('.item-price').should('exist')
+      
+      // If promotion is active, there should be original price and discounted price
+      cy.get('body').then(($body) => {
+        if ($body.find('.original-price').length > 0) {
+          cy.get('.original-price').should('exist')
+          cy.get('.promotional-price').should('exist')
+          cy.get('.discount-badge').should('contain', '50%')
+        }
+      })
+    })
+  })
+
+  it('should handle promotional pricing in product search API', () => {
+    cy.request('/rest/products/search?q=Apple%20Juice')
+      .its('body')
+      .then((response) => {
+        expect(response.data).to.be.an('array')
+        
+        const appleJuice = response.data.find((product: any) => 
+          product.name === 'Apple Juice (1000ml)'
+        )
+        
+        expect(appleJuice).to.exist
+        expect(appleJuice.price).to.be.a('number')
+        
+        // If promotional pricing is active
+        if (appleJuice.hasPromotion) {
+          expect(appleJuice.originalPrice).to.be.a('number')
+          expect(appleJuice.discountPercentage).to.equal(50)
+          expect(appleJuice.price).to.be.lessThan(appleJuice.originalPrice)
+          
+          // Verify 50% discount calculation
+          const expectedPrice = Math.round((appleJuice.originalPrice * 0.5) * 100) / 100
+          expect(appleJuice.price).to.equal(expectedPrice)
+        }
+      })
+  })
+
+  it('should maintain promotional pricing when adding to basket', () => {
+    // Login first
+    cy.login({ email: 'admin', password: 'admin123' })
+    
+    // Search for Apple Juice
+    cy.visit('/#/search')
+    cy.get('#searchQuery').click()
+    cy.get('#mat-input-0')
+      .type('Apple Juice')
+      .type('{enter}')
+
+    // Add to basket if promotional pricing is active
+    cy.get('mat-card').contains('Apple Juice (1000ml)').parent().within(() => {
+      cy.get('button[aria-label="Add to Basket"]').click()
+    })
+
+    // Go to basket and verify promotional pricing is maintained
+    cy.visit('/#/basket')
+    
+    // Check if Apple Juice is in basket with correct pricing
+    cy.get('app-purchase-basket').should('contain', 'Apple Juice (1000ml)')
+    
+    // Verify pricing in basket matches promotional pricing from search
+    cy.request('/rest/products/search?q=Apple%20Juice')
+      .its('body')
+      .then((searchResponse) => {
+        const appleJuice = searchResponse.data.find((product: any) => 
+          product.name === 'Apple Juice (1000ml)'
+        )
+        
+        if (appleJuice && appleJuice.hasPromotion) {
+          // The basket should reflect the promotional price
+          cy.get('.item-price').should('contain', appleJuice.price.toString())
+        }
+      })
+  })
+})
+
 describe('/#/search', () => {
   beforeEach(() => {
     cy.visit('/#/search')

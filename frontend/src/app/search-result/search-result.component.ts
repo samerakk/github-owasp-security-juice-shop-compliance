@@ -33,6 +33,9 @@ interface TableEntry {
   image: string
   description: string
   quantity?: number
+  originalPrice?: number
+  discountPercentage?: number
+  hasPromotion?: boolean
 }
 
 @Component({
@@ -74,7 +77,10 @@ export class SearchResultComponent implements OnDestroy, AfterViewInit {
           deluxePrice: product.deluxePrice,
           id: product.id,
           image: product.image,
-          description: product.description
+          description: product.description,
+          originalPrice: product.originalPrice,
+          discountPercentage: product.discountPercentage,
+          hasPromotion: product.hasPromotion
         })
       }
       for (const quantity of quantities) {

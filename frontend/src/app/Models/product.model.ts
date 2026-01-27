@@ -10,4 +10,8 @@ export interface Product {
   image: string
   price: number
   points: number
+  deluxePrice?: number
+  originalPrice?: number
+  discountPercentage?: number
+  hasPromotion?: boolean
 }
