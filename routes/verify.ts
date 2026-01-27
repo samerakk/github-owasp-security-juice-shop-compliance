@@ -23,7 +23,8 @@ const products = cache.products
 
 exports.emptyUserRegistration = () => (req: Request, res: Response, next: NextFunction) => {
   challengeUtils.solveIf(challenges.emptyUserRegistration, () => {
-    return req.body && req.body.email === '' && req.body.password === ''
+    return req.body && crypto.timingSafeEqual(Buffer.from(req.body.email || ''), Buffer.from('')) && 
+           crypto.timingSafeEqual(Buffer.from(req.body.password || ''), Buffer.from(''))
   })
   next()
 }
@@ -412,3 +413,4 @@ function dangerousIngredients () {
       return { [Op.like]: `%${keyword}%` }
     })
 }
+
