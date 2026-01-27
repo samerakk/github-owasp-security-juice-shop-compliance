@@ -73,6 +73,10 @@ export const getVerdict = (vulnLines: number[], neutralLines: number[], selected
 
 exports.checkVulnLines = () => async (req: Request<Record<string, unknown>, Record<string, unknown>, VerdictRequestBody>, res: Response, next: NextFunction) => {
   const key = req.body.key
+  if (typeof key !== 'string' || !key) {
+    res.status(400).json({ status: 'error', error: 'Invalid key parameter' })
+    return
+  }
   let snippetData
   try {
     snippetData = await retrieveCodeSnippet(key)
