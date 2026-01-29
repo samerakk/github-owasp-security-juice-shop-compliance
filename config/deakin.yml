@@ -1,0 +1,27 @@
+application:
+  domain: deakin-security.edu.au
+  name: 'Deakin Cybersecurity Lab'
+  customMetricsPrefix: deakin
+  welcomeBanner:
+    showOnFirstStart: true
+    title: 'Welcome to Deakin Cybersecurity Lab!'
+    message: "<p>This is a deliberately insecure web application designed for <strong>Deakin University</strong> cybersecurity education and training. Use this platform to learn about real-world security vulnerabilities and how to identify and fix them. This application is part of Deakin's commitment to cybersecurity awareness and education.</p><h2><a href='https://www.deakin.edu.au' target='_blank'>Learn more about Deakin's Cybersecurity Programs</a></h2>"
+  chatBot:
+    name: 'Deakin Security Bot'
+    greeting: "G'day <customer-name>, I'm <bot-name> from Deakin Cybersecurity Lab"
+    defaultResponse: "Sorry, I couldn't understand that. Try asking about security vulnerabilities or Deakin's cybersecurity programs!"
+  privacyContactEmail: cybersecurity@deakin.edu.au
+  social:
+    twitterUrl: 'https://twitter.com/deakinuni'
+    facebookUrl: 'https://www.facebook.com/deakinuniversity'
+    slackUrl: ~
+    redditUrl: ~
+    pressKitUrl: ~
+    nftUrl: ~
+    questionnaireUrl: ~
+challenges:
+  showSolvedNotifications: true
+  showHints: true
+  showMitigations: true
+hackingInstructor:
+  isEnabled: true
