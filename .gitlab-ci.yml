@@ -23,6 +23,7 @@ stages:
   - dast 
   - staging
   - deploy
+  - cloudformation
   - canary
   - production
   - incremental rollout 10%
@@ -161,6 +162,232 @@ kics-iac-sast:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
       when: always
     - when: never
+
+# CloudFormation Deployment Jobs
+cf_validate:
+  stage: cloudformation
+  image: amazon/aws-cli:latest
+  script:
+    - echo "Validating CloudFormation templates..."
+    - aws cloudformation validate-template --template-body file://infrastructure/cloudformation/juice-shop-stack.yaml --region ${AWS_REGION}
+    - echo "✓ CloudFormation template validation passed"
+  artifacts:
+    reports:
+      dotenv: cf_validate.env
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      when: always
+    - when: never
+  only:
+    changes:
+      - infrastructure/cloudformation/**
+  allow_failure: false
+
+cf_deploy_dev:
+  stage: cloudformation
+  image: amazon/aws-cli:latest
+  environment:
+    name: development
+    url: http://${ALB_DNS_NAME}
+  script:
+    - echo "Deploying CloudFormation stack to development environment..."
+    - |
+      STACK_NAME="juice-shop-stack-dev"
+      TEMPLATE_FILE="infrastructure/cloudformation/juice-shop-stack.yaml"
+      PARAMETERS_FILE="infrastructure/cloudformation/parameters.json"
+      
+      # Check if stack exists
+      if aws cloudformation describe-stacks --stack-name "$STACK_NAME" --region ${AWS_REGION} 2>/dev/null; then
+        echo "Stack exists. Updating..."
+        aws cloudformation update-stack \
+          --stack-name "$STACK_NAME" \
+          --template-body file://"$TEMPLATE_FILE" \
+          --parameters file://"$PARAMETERS_FILE" \
+          --region ${AWS_REGION} \
+          --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM || true
+        WAIT_CONDITION="stack-update-complete"
+      else
+        echo "Stack does not exist. Creating..."
+        aws cloudformation create-stack \
+          --stack-name "$STACK_NAME" \
+          --template-body file://"$TEMPLATE_FILE" \
+          --parameters file://"$PARAMETERS_FILE" \
+          --region ${AWS_REGION} \
+          --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM
+        WAIT_CONDITION="stack-create-complete"
+      fi
+      
+      echo "Waiting for stack operation to complete..."
+      aws cloudformation wait "$WAIT_CONDITION" \
+        --stack-name "$STACK_NAME" \
+        --region ${AWS_REGION}
+      
+      echo "✓ Stack operation completed successfully"
+      
+      # Get stack outputs
+      echo "Stack Outputs:"
+      aws cloudformation describe-stacks \
+        --stack-name "$STACK_NAME" \
+        --region ${AWS_REGION} \
+        --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' \
+        --output table
+      
+      # Export outputs for environment
+      ALB_DNS=$(aws cloudformation describe-stacks \
+        --stack-name "$STACK_NAME" \
+        --region ${AWS_REGION} \
+        --query 'Stacks[0].Outputs[?OutputKey==`ALBDNSName`].OutputValue' \
+        --output text)
+      
+      echo "ALB_DNS_NAME=$ALB_DNS" >> cf_deploy.env
+  artifacts:
+    reports:
+      dotenv: cf_deploy.env
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      when: manual
+    - when: never
+  only:
+    changes:
+      - infrastructure/cloudformation/**
+  needs:
+    - cf_validate
+  allow_failure: false
+
+cf_deploy_staging:
+  stage: cloudformation
+  image: amazon/aws-cli:latest
+  environment:
+    name: staging
+    url: http://${ALB_DNS_NAME}
+  script:
+    - echo "Deploying CloudFormation stack to staging environment..."
+    - |
+      STACK_NAME="juice-shop-stack-staging"
+      TEMPLATE_FILE="infrastructure/cloudformation/juice-shop-stack.yaml"
+      PARAMETERS_FILE="infrastructure/cloudformation/parameters.json"
+      
+      # Check if stack exists
+      if aws cloudformation describe-stacks --stack-name "$STACK_NAME" --region ${AWS_REGION} 2>/dev/null; then
+        echo "Stack exists. Updating..."
+        aws cloudformation update-stack \
+          --stack-name "$STACK_NAME" \
+          --template-body file://"$TEMPLATE_FILE" \
+          --parameters file://"$PARAMETERS_FILE" \
+          --region ${AWS_REGION} \
+          --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM || true
+        WAIT_CONDITION="stack-update-complete"
+      else
+        echo "Stack does not exist. Creating..."
+        aws cloudformation create-stack \
+          --stack-name "$STACK_NAME" \
+          --template-body file://"$TEMPLATE_FILE" \
+          --parameters file://"$PARAMETERS_FILE" \
+          --region ${AWS_REGION} \
+          --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM
+        WAIT_CONDITION="stack-create-complete"
+      fi
+      
+      echo "Waiting for stack operation to complete..."
+      aws cloudformation wait "$WAIT_CONDITION" \
+        --stack-name "$STACK_NAME" \
+        --region ${AWS_REGION}
+      
+      echo "✓ Stack operation completed successfully"
+      
+      # Get stack outputs
+      echo "Stack Outputs:"
+      aws cloudformation describe-stacks \
+        --stack-name "$STACK_NAME" \
+        --region ${AWS_REGION} \
+        --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' \
+        --output table
+      
+      # Export outputs for environment
+      ALB_DNS=$(aws cloudformation describe-stacks \
+        --stack-name "$STACK_NAME" \
+        --region ${AWS_REGION} \
+        --query 'Stacks[0].Outputs[?OutputKey==`ALBDNSName`].OutputValue' \
+        --output text)
+      
+      echo "ALB_DNS_NAME=$ALB_DNS" >> cf_deploy.env
+  artifacts:
+    reports:
+      dotenv: cf_deploy.env
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      when: manual
+    - when: never
+  only:
+    changes:
+      - infrastructure/cloudformation/**
+  needs:
+    - cf_validate
+  allow_failure: false
+
+cf_test_deployment:
+  stage: cloudformation
+  image: curlimages/curl:latest
+  script:
+    - echo "Testing CloudFormation deployment..."
+    - |
+      # Wait for application to be ready
+      MAX_RETRIES=30
+      RETRY_COUNT=0
+      
+      while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
+        if curl -f http://${ALB_DNS_NAME} > /dev/null 2>&1; then
+          echo "✓ Application is healthy"
+          exit 0
+        fi
+        RETRY_COUNT=$((RETRY_COUNT + 1))
+        echo "Attempt $RETRY_COUNT/$MAX_RETRIES: Waiting for application to be ready..."
+        sleep 10
+      done
+      
+      echo "✗ Application failed to become healthy"
+      exit 1
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      when: manual
+    - when: never
+  needs:
+    - cf_deploy_dev
+  allow_failure: true
+
+cf_destroy_dev:
+  stage: cleanup
+  image: amazon/aws-cli:latest
+  environment:
+    name: development
+    action: stop
+  script:
+    - echo "Destroying CloudFormation stack in development environment..."
+    - |
+      STACK_NAME="juice-shop-stack-dev"
+      
+      if aws cloudformation describe-stacks --stack-name "$STACK_NAME" --region ${AWS_REGION} 2>/dev/null; then
+        echo "Deleting stack..."
+        aws cloudformation delete-stack \
+          --stack-name "$STACK_NAME" \
+          --region ${AWS_REGION}
+        
+        echo "Waiting for stack deletion to complete..."
+        aws cloudformation wait stack-delete-complete \
+          --stack-name "$STACK_NAME" \
+          --region ${AWS_REGION}
+        
+        echo "✓ Stack deleted successfully"
+      else
+        echo "Stack does not exist"
+      fi
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+      when: manual
+    - when: never
+  allow_failure: true
 
 
 # Performance testing (optional)
