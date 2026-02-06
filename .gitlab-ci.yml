@@ -34,13 +34,7 @@ include:
       kube_base_domain: "34.66.148.128.nip.io"
       kube_context: "sakkoub-group/cicd-workshop/flux-agent-jan26-v1:flux-agent-jan26-v1"
 
-.workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
+
 
 stages:
   - build
@@ -88,12 +82,6 @@ variables:
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
 
-# Force Auto-DevOps build job to run in MR pipeline
-.build:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
 
 # Build and push the container to the GitLab Container Registry
 build:
