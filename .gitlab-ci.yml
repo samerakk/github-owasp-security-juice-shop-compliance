@@ -129,27 +129,6 @@ gitlab-advanced-sast:
 
 
 
- 
-# DAST API scanning (if you have API endpoints)
-.dast_api:
-  stage: dast
-  image: registry.gitlab.com/security-products/dast:latest
-  variables:
-    DAST_API_TARGET_URL: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/api"
-    DAST_API_SPECIFICATION: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/swagger.json"
-  script:
-    - /analyzer run
-  artifacts:
-    reports:
-      dast: gl-dast-api-report.json
-    expire_in: 1 week
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
 
 secret_detection:
   variables:
@@ -169,21 +148,3 @@ kics-iac-sast:
       when: always
     - when: never
 
-
-# Performance testing (optional)
-.performance:
-  stage: performance
-  image: sitespeedio/sitespeed.io:34.0.0 #latest
-  script:
-    - sitespeed.io --plugins.add /usr/src/app/lib/plugins/gitlab --outputFolder sitespeed-results $DAST_WEBSITE
-  artifacts:
-    reports:
-      performance: sitespeed-results/data/performance.json
-    expire_in: 31 days
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
