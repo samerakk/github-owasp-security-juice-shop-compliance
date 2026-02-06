@@ -108,11 +108,4 @@ dast:
         export DAST_WEBSITE="https://$CI_COMMIT_REF_SLUG.review.$[[ inputs.app_name ]].$[[ inputs.kube_base_domain ]]"
       fi
       echo "DAST will scan: $DAST_WEBSITE"
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
-      needs: [deploy_staging]
-      when: on_success
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
-      needs: [deploy_review]
-      when: on_success
-    - when: never
+ 
