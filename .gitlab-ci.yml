@@ -8,6 +8,13 @@
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
 
+# Pipeline set up
+image: docker:latest
+
+services:
+  - docker:dind
+
+
 
 include:
     # GitLab-native Security Scanners
