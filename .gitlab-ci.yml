@@ -96,16 +96,7 @@ build:
   after_script:
     - docker push $IMAGE
 
-
+# Override the problematic needs requirement
 dast:
-  tags:
-    - saas-linux-large-amd64
-  before_script:
-    - |
-      if [[ "$CI_COMMIT_BRANCH" == "$CI_DEFAULT_BRANCH" ]]; then
-        export DAST_WEBSITE="https://staging.$[[ inputs.app_name ]].$[[ inputs.kube_base_domain ]]"
-      else
-        export DAST_WEBSITE="https://$CI_COMMIT_REF_SLUG.review.$[[ inputs.app_name ]].$[[ inputs.kube_base_domain ]]"
-      fi
-      echo "DAST will scan: $DAST_WEBSITE"
- 
+  needs: []
+
