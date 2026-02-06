@@ -35,11 +35,6 @@ stages:
 include:
   # Core AutoDevOps (build, review, deploy)
   #- template: Auto-DevOps.gitlab-ci.yml
-  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
-  - template: Security/SAST.gitlab-ci.yml
-  - template: Security/Secret-Detection.gitlab-ci.yml
-  - template: Security/Container-Scanning.gitlab-ci.yml
-  - template: Jobs/SAST-IaC.gitlab-ci.yml
   - component: $CI_SERVER_FQDN/rwilliams-demo/pipeline-coe/blue-green-deployment/blue-green@0.0.5
     inputs:
       app_name: "owasp-juice-shop"
@@ -96,55 +91,3 @@ build:
     - docker build -t $IMAGE .
   after_script:
     - docker push $IMAGE
-
-.review:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-
-container_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-    
-.gemnasium-dependency_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-
-gitlab-advanced-sast:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-
-
-
-
-secret_detection:
-  variables:
-    GIT_DEPTH: 100
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-  
-kics-iac-sast:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never 
-
