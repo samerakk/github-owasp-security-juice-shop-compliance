@@ -1,14 +1,14 @@
 apiVersion: v1
 kind: ServiceMonitor
 metadata:
-  name: tanuki-racing-monitor
-  namespace: tanuki-racing
+  name: owasp-juice-shop-monitor
+  namespace: owasp-juice-shop
   labels:
-    app: tanuki-racing
+    app: owasp-juice-shop
 spec:
   selector:
     matchLabels:
-      app: tanuki-racing
+      app: owasp-juice-shop
   endpoints:
   - port: http
     path: /metrics
@@ -18,16 +18,16 @@ spec:
 apiVersion: monitoring.coreos.com/v1
 kind: PrometheusRule
 metadata:
-  name: tanuki-racing-alerts
-  namespace: tanuki-racing
+  name: owasp-juice-shop-alerts
+  namespace: owasp-juice-shop
   labels:
-    app: tanuki-racing
+    app: owasp-juice-shop
 spec:
   groups:
-  - name: tanuki-racing.rules
+  - name: owasp-juice-shop.rules
     rules:
     - alert: TanukiRacingDown
-      expr: up{job="tanuki-racing-service"} == 0
+      expr: up{job="owasp-juice-shop-service"} == 0
       for: 1m
       labels:
         severity: critical
@@ -36,7 +36,7 @@ spec:
         description: "Tanuki Racing application has been down for more than 1 minute."
     
     - alert: TanukiRacingHighErrorRate
-      expr: rate(http_requests_total{job="tanuki-racing-service",status=~"5.."}[5m]) > 0.1
+      expr: rate(http_requests_total{job="owasp-juice-shop-service",status=~"5.."}[5m]) > 0.1
       for: 2m
       labels:
         severity: warning
@@ -45,7 +45,7 @@ spec:
         description: "Error rate is {{ $value }} errors per second."
     
     - alert: TanukiRacingHighLatency
-      expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="tanuki-racing-service"}[5m])) > 1
+      expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="owasp-juice-shop-service"}[5m])) > 1
       for: 5m
       labels:
         severity: warning
@@ -54,7 +54,7 @@ spec:
         description: "95th percentile latency is {{ $value }} seconds."
     
     - alert: TanukiRacingDeploymentReplicasMismatch
-      expr: kube_deployment_spec_replicas{deployment=~"tanuki-racing-(blue|green)"} != kube_deployment_status_replicas_available{deployment=~"tanuki-racing-(blue|green)"}
+      expr: kube_deployment_spec_replicas{deployment=~"owasp-juice-shop-(blue|green)"} != kube_deployment_status_replicas_available{deployment=~"owasp-juice-shop-(blue|green)"}
       for: 5m
       labels:
         severity: warning

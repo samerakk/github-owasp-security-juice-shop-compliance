@@ -1,10 +1,10 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: tanuki-racing-ingress
-  namespace: tanuki-racing
+  name: owasp-juice-shop-ingress
+  namespace: owasp-juice-shop
   labels:
-    app: tanuki-racing
+    app: owasp-juice-shop
   annotations:
     # Use your existing GitLab-managed ingress class
     kubernetes.io/ingress.class: "nginx"
@@ -20,27 +20,27 @@ metadata:
 spec:
   tls:
   - hosts:
-    - tanuki-racing.34.23.37.23.sslip.io
-    secretName: tanuki-racing-tls  # cert-manager will create this automatically
+    - owasp-juice-shop.34.23.37.23.sslip.io
+    secretName: owasp-juice-shop-tls  # cert-manager will create this automatically
   rules:
-  - host: tanuki-racing.34.23.37.23.sslip.io
+  - host: owasp-juice-shop.34.23.37.23.sslip.io
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: tanuki-racing-service
+            name: owasp-juice-shop-service
             port:
               number: 8080
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: tanuki-racing-preview-ingress
-  namespace: tanuki-racing
+  name: owasp-juice-shop-preview-ingress
+  namespace: owasp-juice-shop
   labels:
-    app: tanuki-racing
+    app: owasp-juice-shop
     purpose: preview
   annotations:
     # Use your existing GitLab-managed ingress class
@@ -57,16 +57,16 @@ metadata:
 spec:
   tls:
   - hosts:
-    - preview.tanuki-racing.34.23.37.23.sslip.io
+    - preview.owasp-juice-shop.34.66.148.128.nip.io
     secretName: tanuki-racing-preview-tls  # cert-manager will create this automatically
   rules:
-  - host: preview.tanuki-racing.34.23.37.23.sslip.io
+  - host: preview.owasp-juice-shop.34.66.148.128.nip.io
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: tanuki-racing-service-preview
+            name: owasp-juice-shop-service-preview
             port:
               number: 8080

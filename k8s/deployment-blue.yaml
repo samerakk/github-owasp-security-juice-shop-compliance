@@ -1,25 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: tanuki-racing-blue
-  namespace: tanuki-racing
+  name: owasp-juice-shop-blue
+  namespace: owasp-juice-shop
   labels:
-    app: tanuki-racing
+    app: owasp-juice-shop
     version: blue
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: tanuki-racing
+      app: owasp-juice-shop
       version: blue
   template:
     metadata:
       labels:
-        app: tanuki-racing
+        app: owasp-juice-shop
         version: blue
     spec:
       containers:
-      - name: tanuki-racing
+      - name: towasp-juice-shop
         image: IMAGE_PLACEHOLDER  # Will be replaced by CI/CD
         ports:
         - containerPort: 8080
