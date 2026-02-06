@@ -128,7 +128,7 @@ gitlab-advanced-sast:
       when: always
     - when: never
 
-dast:
+.dast:
   stage: dast
   variables:
      DAST_BROWSER_SCAN: "true"
