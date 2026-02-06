@@ -8,15 +8,7 @@
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
 
-include:
-  # Core AutoDevOps (build, review, deploy)
-  #- template: Auto-DevOps.gitlab-ci.yml
 
-  - component: $CI_SERVER_FQDN/rwilliams-demo/pipeline-coe/blue-green-deployment/blue-green@0.0.5
-    inputs:
-      app_name: "owasp-juice-shop"
-      kube_base_domain: "34.66.148.128.nip.io"
-      kube_context: "sakkoub-group/cicd-workshop/flux-agent-jan26-v1:flux-agent-jan26-v1"
 
 
 .workflow:
@@ -43,8 +35,6 @@ stages:
   - performance
   - cleanup
   
-
-  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
   INVALID_GITLAB_PIT: "glpat-N5hs05UvPBHbxpk9zoRv1m86MQp1OjJzMTZiCw.01.121honnwr"
