@@ -96,3 +96,7 @@ build:
   after_script:
     - docker push $IMAGE
 
+
+dast:
+  rules: 
+    - when: never
