@@ -1,0 +1,72 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tanuki-racing-ingress
+  namespace: tanuki-racing
+  labels:
+    app: tanuki-racing
+  annotations:
+    # Use your existing GitLab-managed ingress class
+    kubernetes.io/ingress.class: "nginx"
+    # Cert-manager annotations for automatic TLS certificate management
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"  # or your cluster issuer name
+    cert-manager.io/acme-challenge-type: "http01"
+    # NGINX ingress annotations
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+spec:
+  tls:
+  - hosts:
+    - tanuki-racing.34.23.37.23.sslip.io
+    secretName: tanuki-racing-tls  # cert-manager will create this automatically
+  rules:
+  - host: tanuki-racing.34.23.37.23.sslip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: tanuki-racing-service
+            port:
+              number: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tanuki-racing-preview-ingress
+  namespace: tanuki-racing
+  labels:
+    app: tanuki-racing
+    purpose: preview
+  annotations:
+    # Use your existing GitLab-managed ingress class
+    kubernetes.io/ingress.class: "nginx"
+    # Cert-manager annotations for automatic TLS certificate management
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"  # or your cluster issuer name
+    cert-manager.io/acme-challenge-type: "http01"
+    # NGINX ingress annotations
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+spec:
+  tls:
+  - hosts:
+    - preview.tanuki-racing.34.23.37.23.sslip.io
+    secretName: tanuki-racing-preview-tls  # cert-manager will create this automatically
+  rules:
+  - host: preview.tanuki-racing.34.23.37.23.sslip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: tanuki-racing-service-preview
+            port:
+              number: 8080
