@@ -10,6 +10,22 @@
 
 
 include:
+    # GitLab-native Security Scanners
+  # Static Code Scans
+  - component: $CI_SERVER_FQDN/components/sast/sast@3.0.1
+    inputs:
+      run_advanced_sast: true
+  - component: $CI_SERVER_FQDN/components/sast/iac-sast@3.0.1   
+  # Not required, enforced through Scan Execution Policies
+  # - component: $CI_SERVER_FQDN/components/secret-detection/secret-detection@1.1.2 
+  
+  # Software Composition Analysis & SBOM
+  - component: $CI_SERVER_FQDN/components/dependency-scanning/main@0.8.0
+  - template: Jobs/Container-Scanning.gitlab-ci.yml
+  
+  # Runtime Scans
+  - template: Security/DAST.gitlab-ci.yml
+
   # Core AutoDevOps (build, review, deploy)
   #- template: Auto-DevOps.gitlab-ci.yml
   - component: $CI_SERVER_FQDN/rwilliams-demo/pipeline-coe/blue-green-deployment/blue-green@0.0.5
