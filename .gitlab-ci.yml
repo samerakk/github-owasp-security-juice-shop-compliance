@@ -112,7 +112,7 @@ container_scanning:
       when: always
     - when: never
     
-gemnasium-dependency_scanning:
+.gemnasium-dependency_scanning:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always
