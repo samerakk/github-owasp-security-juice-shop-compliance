@@ -34,13 +34,20 @@ stages:
   
 include:
   # Core AutoDevOps (build, review, deploy)
-  - template: Auto-DevOps.gitlab-ci.yml
+  #- template: Auto-DevOps.gitlab-ci.yml
   - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
   - template: Security/Container-Scanning.gitlab-ci.yml
   - template: Security/DAST.gitlab-ci.yml
   - template: Jobs/SAST-IaC.gitlab-ci.yml
+  - component: $CI_SERVER_FQDN/rwilliams-demo/pipeline-coe/blue-green-deployment/blue-green@0.0.5
+    inputs:
+      app_name: "tanuki-racing"
+      kube_base_domain: "34.66.148.128.nip.io"
+      kube_context: "sakkoub-group/cicd-workshop/flux-agent-jan26-v1:flux-agent-jan26-v1"
+
+
   #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
