@@ -47,6 +47,7 @@ stages:
   - canary
   - release
   - prod-deploy
+  - prod-switch
   - production
   - incremental rollout 10%
   - incremental rollout 25%
