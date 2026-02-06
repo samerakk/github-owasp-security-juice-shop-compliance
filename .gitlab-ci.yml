@@ -93,9 +93,3 @@ build:
     - docker build -t $IMAGE .
   after_script:
     - docker push $IMAGE
-
-.review:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
