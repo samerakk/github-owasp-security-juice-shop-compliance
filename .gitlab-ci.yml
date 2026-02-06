@@ -43,7 +43,7 @@ include:
   - template: Jobs/SAST-IaC.gitlab-ci.yml
   - component: $CI_SERVER_FQDN/rwilliams-demo/pipeline-coe/blue-green-deployment/blue-green@0.0.5
     inputs:
-      app_name: "tanuki-racing"
+      app_name: "owasp-juice-shop"
       kube_base_domain: "34.66.148.128.nip.io"
       kube_context: "sakkoub-group/cicd-workshop/flux-agent-jan26-v1:flux-agent-jan26-v1"
 
