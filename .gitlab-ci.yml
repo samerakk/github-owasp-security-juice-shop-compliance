@@ -39,7 +39,6 @@ include:
   - template: Security/SAST.gitlab-ci.yml
   - template: Security/Secret-Detection.gitlab-ci.yml
   - template: Security/Container-Scanning.gitlab-ci.yml
-  #- template: Security/DAST.gitlab-ci.yml
   - template: Jobs/SAST-IaC.gitlab-ci.yml
   - component: $CI_SERVER_FQDN/rwilliams-demo/pipeline-coe/blue-green-deployment/blue-green@0.0.5
     inputs:
