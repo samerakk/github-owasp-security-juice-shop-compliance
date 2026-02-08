@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: owasp-juice-shop-green
+  namespace: owasp-juice-shop
+  labels:
+    app: owasp-juice-shop
+    version: green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: owasp-juice-shop
+      version: green
+  template:
+    metadata:
+      labels:
+        app: owasp-juice-shop
+        version: green
+    spec:
+      containers:
+      - name: owasp-juice-shop
+        image: IMAGE_PLACEHOLDER  # Will be replaced by CI/CD
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: PORT
+          value: "8080"
+        - name: ENVIRONMENT
+          value: "green"
+        - name: ENVIRONMENT_TAG
+          value: "green"
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3

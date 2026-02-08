@@ -1,0 +1,72 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: owasp-juice-shop-ingress
+  namespace: owasp-juice-shop
+  labels:
+    app: owasp-juice-shop
+  annotations:
+    # Use your existing GitLab-managed ingress class
+    kubernetes.io/ingress.class: "nginx"
+    # Cert-manager annotations for automatic TLS certificate management
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"  # or your cluster issuer name
+    cert-manager.io/acme-challenge-type: "http01"
+    # NGINX ingress annotations
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+spec:
+  tls:
+  - hosts:
+    - owasp-juice-shop.34.23.37.23.sslip.io
+    secretName: owasp-juice-shop-tls  # cert-manager will create this automatically
+  rules:
+  - host: owasp-juice-shop.34.23.37.23.sslip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: owasp-juice-shop-service
+            port:
+              number: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: owasp-juice-shop-preview-ingress
+  namespace: owasp-juice-shop
+  labels:
+    app: owasp-juice-shop
+    purpose: preview
+  annotations:
+    # Use your existing GitLab-managed ingress class
+    kubernetes.io/ingress.class: "nginx"
+    # Cert-manager annotations for automatic TLS certificate management
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"  # or your cluster issuer name
+    cert-manager.io/acme-challenge-type: "http01"
+    # NGINX ingress annotations
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "50m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
+spec:
+  tls:
+  - hosts:
+    - preview.owasp-juice-shop.34.66.148.128.nip.io
+    secretName: tanuki-racing-preview-tls  # cert-manager will create this automatically
+  rules:
+  - host: preview.owasp-juice-shop.34.66.148.128.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: owasp-juice-shop-service-preview
+            port:
+              number: 8080

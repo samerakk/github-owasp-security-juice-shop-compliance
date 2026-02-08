@@ -7,14 +7,41 @@
 # Note that environment variables can be set in several places
 # See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
 
-    
-.workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
+
+# Pipeline set up
+image: docker:latest
+
+services:
+  - docker:dind
+
+
+
+include:
+    # GitLab-native Security Scanners
+  # Static Code Scans
+  - component: $CI_SERVER_FQDN/components/sast/sast@3.0.1
+    inputs:
+      run_advanced_sast: true
+  - component: $CI_SERVER_FQDN/components/sast/iac-sast@3.0.1   
+  # Not required, enforced through Scan Execution Policies
+  # - component: $CI_SERVER_FQDN/components/secret-detection/secret-detection@1.1.2 
+  
+  # Software Composition Analysis & SBOM
+  - component: $CI_SERVER_FQDN/components/dependency-scanning/main@0.8.0
+  - template: Jobs/Container-Scanning.gitlab-ci.yml
+  
+  # Runtime Scans
+  - template: Security/DAST.gitlab-ci.yml
+
+  # Core AutoDevOps (build, review, deploy)
+  #- template: Auto-DevOps.gitlab-ci.yml
+  - component: $CI_SERVER_FQDN/rwilliams-demo/pipeline-coe/blue-green-deployment/blue-green@0.0.5
+    inputs:
+      app_name: "owasp-juice-shop"
+      kube_base_domain: "34.66.148.128.nip.io"
+      kube_context: "sakkoub-group/cicd-workshop/flux-agent-jan26-v1:flux-agent-jan26-v1"
+
+
 
 stages:
   - build
@@ -22,8 +49,12 @@ stages:
   - review
   - dast 
   - staging
+  - staging-deploy
   - deploy
   - canary
+  - release
+  - prod-deploy
+  - prod-switch
   - production
   - incremental rollout 10%
   - incremental rollout 25%
@@ -32,16 +63,6 @@ stages:
   - performance
   - cleanup
   
-include:
-  # Core AutoDevOps (build, review, deploy)
-  - template: Auto-DevOps.gitlab-ci.yml
-  - template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
-  - template: Security/SAST.gitlab-ci.yml
-  - template: Security/Secret-Detection.gitlab-ci.yml
-  - template: Security/Container-Scanning.gitlab-ci.yml
-  - template: Security/DAST.gitlab-ci.yml
-  - template: Jobs/SAST-IaC.gitlab-ci.yml
-  #- template: Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml  # https://gitlab.com/gitlab-org/gitlab/blob/master/lib/gitlab/ci/templates/Jobs/DAST-Default-Branch-Deploy.gitlab-ci.yml
 
 variables:
   INVALID_GITLAB_PIT: "glpat-N5hs05UvPBHbxpk9zoRv1m86MQp1OjJzMTZiCw.01.121honnwr"
@@ -64,119 +85,28 @@ variables:
   DAST_API_SPECIFICATION: ""      # Add OpenAPI/Swagger spec URL if available
   
   # Review app configuration
-  REVIEW_DISABLED: "false"
+  #REVIEW_DISABLED: "false"
   POSTGRES_ENABLED: "false"       # Set to true if your app needs PostgreSQL
   
   # Auto DevOps configuration
   AUTO_DEVOPS_DOMAIN: "$KUBE_INGRESS_BASE_DOMAIN"
   POSTGRES_VERSION: "13.6"
 
-# Force Auto-DevOps build job to run in MR pipeline
+
+# Build and push the container to the GitLab Container Registry
 build:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
+  stage: build
+  variables:
+    IMAGE: $CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG:$CI_COMMIT_SHA
+  before_script:
+    - docker info
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - docker build -t $IMAGE .
+  after_script:
+    - docker push $IMAGE
 
-review:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-
-container_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-    
-gemnasium-dependency_scanning:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-
-gitlab-advanced-sast:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
 
 dast:
-  stage: dast
-  variables:
-     DAST_BROWSER_SCAN: "true"
-     DAST_BAS_DISABLED: "true"
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
+  rules: 
     - when: never
-  dependencies:
-    - review
-
- 
-# DAST API scanning (if you have API endpoints)
-.dast_api:
-  stage: dast
-  image: registry.gitlab.com/security-products/dast:latest
-  variables:
-    DAST_API_TARGET_URL: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/api"
-    DAST_API_SPECIFICATION: "https://$CI_PROJECT_PATH_SLUG-$CI_ENVIRONMENT_SLUG.$KUBE_INGRESS_BASE_DOMAIN/swagger.json"
-  script:
-    - /analyzer run
-  artifacts:
-    reports:
-      dast: gl-dast-api-report.json
-    expire_in: 1 week
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
-
-secret_detection:
-  variables:
-    GIT_DEPTH: 100
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-  
-kics-iac-sast:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
-      when: always
-    - when: never
-
-
-# Performance testing (optional)
-.performance:
-  stage: performance
-  image: sitespeedio/sitespeed.io:34.0.0 #latest
-  script:
-    - sitespeed.io --plugins.add /usr/src/app/lib/plugins/gitlab --outputFolder sitespeed-results $DAST_WEBSITE
-  artifacts:
-    reports:
-      performance: sitespeed-results/data/performance.json
-    expire_in: 31 days
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      when: always
-    - when: never
-  needs:
-    - job: review
-      optional: true
