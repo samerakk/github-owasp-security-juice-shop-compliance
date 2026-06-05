@@ -1,0 +1,578 @@
+[
+ {
+  "path": "server.ts",
+  "line": 174,
+  "cwe": [
+   "CWE-942"
+  ],
+  "sev": "medium",
+  "vuln": "Permissive cross-domain policy with untrusted domains"
+ },
+ {
+  "path": "routes/order.ts",
+  "line": 36,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "lib/insecurity.ts",
+  "line": 55,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/wallet.ts",
+  "line": 24,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/profileImageUrlUpload.ts",
+  "line": 23,
+  "cwe": [
+   "CWE-918"
+  ],
+  "sev": "high",
+  "vuln": "Server-side request forgery (SSRF)"
+ },
+ {
+  "path": "routes/basketItems.ts",
+  "line": 67,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "data/datacreator.ts",
+  "line": 221,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/captcha.ts",
+  "line": 19,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/captcha.ts",
+  "line": 17,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/vulnCodeSnippet.ts",
+  "line": 94,
+  "cwe": [
+   "CWE-502"
+  ],
+  "sev": "critical",
+  "vuln": "Deserialization of Untrusted Data"
+ },
+ {
+  "path": "routes/likeProductReviews.ts",
+  "line": 31,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/verify.ts",
+  "line": 26,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "routes/vulnCodeSnippet.ts",
+  "line": 94,
+  "cwe": [
+   "CWE-22"
+  ],
+  "sev": "high",
+  "vuln": "Path traversal"
+ },
+ {
+  "path": "routes/verify.ts",
+  "line": 61,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "routes/captcha.ts",
+  "line": 20,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/videoHandler.ts",
+  "line": 37,
+  "cwe": [
+   "CWE-113"
+  ],
+  "sev": "medium",
+  "vuln": "Improper neutralization of CRLF sequences in HTTP headers ('HTTP Request/Response Splitting')"
+ },
+ {
+  "path": "routes/showProductReviews.ts",
+  "line": 34,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/delivery.ts",
+  "line": 34,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/vulnCodeFixes.ts",
+  "line": 80,
+  "cwe": [
+   "CWE-502"
+  ],
+  "sev": "critical",
+  "vuln": "Deserialization of Untrusted Data"
+ },
+ {
+  "path": "routes/basketItems.ts",
+  "line": 85,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/deluxe.ts",
+  "line": 35,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/2fa.ts",
+  "line": 159,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "routes/deluxe.ts",
+  "line": 19,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "frontend/src/app/change-password/change-password.component.ts",
+  "line": 80,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "lib/insecurity.ts",
+  "line": 56,
+  "cwe": [
+   "CWE-798"
+  ],
+  "sev": "high",
+  "vuln": "Use of hard-coded credentials"
+ },
+ {
+  "path": "frontend/src/app/code-snippet/code-snippet.component.ts",
+  "line": 146,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/payment.ts",
+  "line": 41,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "lib/insecurity.ts",
+  "line": 76,
+  "cwe": [
+   "CWE-913"
+  ],
+  "sev": "medium",
+  "vuln": "Improper usage of user input to execute dynamic method calls"
+ },
+ {
+  "path": "data/datacreator.ts",
+  "line": 239,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/vulnCodeFixes.ts",
+  "line": 79,
+  "cwe": [
+   "CWE-22"
+  ],
+  "sev": "high",
+  "vuln": "Improper limitation of a pathname to a restricted directory ('Path Traversal')"
+ },
+ {
+  "path": "routes/wallet.ts",
+  "line": 12,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/captcha.ts",
+  "line": 16,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "lib/insecurity.ts",
+  "line": 54,
+  "cwe": [
+   "CWE-522"
+  ],
+  "sev": "low",
+  "vuln": "Insufficiently protected credentials"
+ },
+ {
+  "path": "frontend/src/hacking-instructor/helpers/helpers.ts",
+  "line": 149,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "routes/dataErasure.ts",
+  "line": 69,
+  "cwe": [
+   "CWE-22"
+  ],
+  "sev": "high",
+  "vuln": "Improper limitation of a pathname to a restricted directory ('Path Traversal')"
+ },
+ {
+  "path": "routes/2fa.ts",
+  "line": 114,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "data/datacreator.ts",
+  "line": 682,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/likeProductReviews.ts",
+  "line": 18,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/vulnCodeSnippet.ts",
+  "line": 103,
+  "cwe": [
+   "CWE-913"
+  ],
+  "sev": "medium",
+  "vuln": "Improper usage of user input to execute dynamic method calls"
+ },
+ {
+  "path": "routes/order.ts",
+  "line": 117,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "lib/insecurity.ts",
+  "line": 80,
+  "cwe": [
+   "CWE-913"
+  ],
+  "sev": "medium",
+  "vuln": "Improper usage of user input to execute dynamic method calls"
+ },
+ {
+  "path": "routes/captcha.ts",
+  "line": 15,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/deluxe.ts",
+  "line": 25,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "frontend/src/app/forgot-password/forgot-password.component.ts",
+  "line": 118,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "routes/address.ts",
+  "line": 18,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/dataExport.ts",
+  "line": 102,
+  "cwe": [
+   "CWE-79"
+  ],
+  "sev": "medium",
+  "vuln": "Improper neutralization of input during web page generation ('Cross-site Scripting')"
+ },
+ {
+  "path": "routes/payment.ts",
+  "line": 22,
+  "cwe": [
+   "CWE-606"
+  ],
+  "sev": "medium",
+  "vuln": "Unchecked input for loop condition"
+ },
+ {
+  "path": "frontend/src/app/register/register.component.ts",
+  "line": 93,
+  "cwe": [
+   "CWE-208"
+  ],
+  "sev": "medium",
+  "vuln": "Observable timing discrepancy"
+ },
+ {
+  "path": "routes/captcha.ts",
+  "line": 37,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/vulnCodeFixes.ts",
+  "line": 80,
+  "cwe": [
+   "CWE-22"
+  ],
+  "sev": "high",
+  "vuln": "Path traversal"
+ },
+ {
+  "path": "routes/trackOrder.ts",
+  "line": 17,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/vulnCodeSnippet.ts",
+  "line": 93,
+  "cwe": [
+   "CWE-22"
+  ],
+  "sev": "high",
+  "vuln": "Improper limitation of a pathname to a restricted directory ('Path Traversal')"
+ },
+ {
+  "path": "routes/dataErasure.ts",
+  "line": 27,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "data/datacreator.ts",
+  "line": 297,
+  "cwe": [
+   "CWE-338"
+  ],
+  "sev": "low",
+  "vuln": "Use of cryptographically weak pseudo-random number generator (PRNG)"
+ },
+ {
+  "path": "routes/dataExport.ts",
+  "line": 54,
+  "cwe": [
+   "CWE-606"
+  ],
+  "sev": "medium",
+  "vuln": "Unchecked input for loop condition"
+ },
+ {
+  "path": "routes/basket.ts",
+  "line": 18,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "routes/order.ts",
+  "line": 140,
+  "cwe": [
+   "CWE-943"
+  ],
+  "sev": "critical",
+  "vuln": "Improper neutralization of special elements in data query logic"
+ },
+ {
+  "path": "app.py",
+  "line": 103,
+  "cwe": [
+   "CWE-94"
+  ],
+  "sev": "critical",
+  "vuln": "Improper control of generation of code ('Code Injection')"
+ },
+ {
+  "path": "app.py",
+  "line": 39,
+  "cwe": [
+   "CWE-89"
+  ],
+  "sev": "high",
+  "vuln": "Improper neutralization of special elements used in an SQL Command ('SQL Injection')"
+ },
+ {
+  "path": "app.py",
+  "line": 51,
+  "cwe": [
+   "CWE-78"
+  ],
+  "sev": "high",
+  "vuln": "Improper neutralization of special elements used in an OS Command ('OS Command Injection')"
+ },
+ {
+  "path": "app.py",
+  "line": 60,
+  "cwe": [
+   "CWE-502"
+  ],
+  "sev": "high",
+  "vuln": "Deserialization of untrusted data"
+ },
+ {
+  "path": "app.py",
+  "line": 109,
+  "cwe": [
+   "CWE-489"
+  ],
+  "sev": "low",
+  "vuln": "Active debug code"
+ },
+ {
+  "path": "app.py",
+  "line": 94,
+  "cwe": [
+   "CWE-918"
+  ],
+  "sev": "high",
+  "vuln": "Server-side request forgery (SSRF)"
+ },
+ {
+  "path": "app.py",
+  "line": 70,
+  "cwe": [
+   "CWE-1336"
+  ],
+  "sev": "high",
+  "vuln": "Improper neutralization of special elements used in a template engine"
+ }
+]

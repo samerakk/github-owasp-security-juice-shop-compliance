@@ -1,0 +1,1718 @@
+[
+ {
+  "rule": "crypto-weak-algorithm",
+  "path": "Gruntfile.js",
+  "line": 77,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-327"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "sql-injection-db-cursor-execute",
+  "path": "app.py",
+  "line": 35,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "tainted-sql-string",
+  "path": "app.py",
+  "line": 39,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-915"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "tainted-sql-string",
+  "path": "app.py",
+  "line": 39,
+  "sev": "ERROR",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-704"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "formatted-sql-query",
+  "path": "app.py",
+  "line": 40,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "sqlalchemy-execute-raw-query",
+  "path": "app.py",
+  "line": 40,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "generic-sql-flask",
+  "path": "app.py",
+  "line": 40,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "subprocess-injection",
+  "path": "app.py",
+  "line": 51,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-78"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "tainted-os-command-stdlib-flask-secure-default",
+  "path": "app.py",
+  "line": 51,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-78"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "dangerous-subprocess-use",
+  "path": "app.py",
+  "line": 51,
+  "sev": "ERROR",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-78"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "subprocess-shell-true",
+  "path": "app.py",
+  "line": 51,
+  "sev": "ERROR",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-78"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "insecure-deserialization",
+  "path": "app.py",
+  "line": 60,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-502"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "avoid-pickle",
+  "path": "app.py",
+  "line": 60,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-502"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "tainted-pickle-flask",
+  "path": "app.py",
+  "line": 60,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-502"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "dangerous-template-string",
+  "path": "app.py",
+  "line": 69,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-96"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "raw-html-format",
+  "path": "app.py",
+  "line": 69,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "raw-html-format",
+  "path": "app.py",
+  "line": 69,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "render-template-string",
+  "path": "app.py",
+  "line": 70,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-96"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "directly-returned-format-string",
+  "path": "app.py",
+  "line": 78,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "raw-html-format",
+  "path": "app.py",
+  "line": 78,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "raw-html-format",
+  "path": "app.py",
+  "line": 78,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "directly-returned-format-string",
+  "path": "app.py",
+  "line": 86,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "ssrf-injection-requests",
+  "path": "app.py",
+  "line": 92,
+  "sev": "ERROR",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-918"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "ssrf-requests",
+  "path": "app.py",
+  "line": 94,
+  "sev": "ERROR",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-918"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "tainted-flask-http-request-requests",
+  "path": "app.py",
+  "line": 94,
+  "sev": "ERROR",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-918"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "user-eval",
+  "path": "app.py",
+  "line": 101,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-95"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "tainted-code-stdlib-flask",
+  "path": "app.py",
+  "line": 103,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-94"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "eval-injection",
+  "path": "app.py",
+  "line": 103,
+  "sev": "ERROR",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-95"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "eval-detected",
+  "path": "app.py",
+  "line": 103,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-95"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "active-debug-code-flask",
+  "path": "app.py",
+  "line": 109,
+  "sev": "INFO",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-489"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "avoid_app_run_with_bad_host",
+  "path": "app.py",
+  "line": 109,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-668"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "debug-enabled",
+  "path": "app.py",
+  "line": 109,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-489"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "sequelize-express",
+  "path": "data/static/codefixes/dbSchemaChallenge_1.ts",
+  "line": 5,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "express-sequelize-injection",
+  "path": "data/static/codefixes/dbSchemaChallenge_1.ts",
+  "line": 5,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "sequelize-express",
+  "path": "data/static/codefixes/dbSchemaChallenge_3.ts",
+  "line": 11,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "express-sequelize-injection",
+  "path": "data/static/codefixes/dbSchemaChallenge_3.ts",
+  "line": 11,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "detect-replaceall-sanitization",
+  "path": "data/static/codefixes/restfulXssChallenge_2.ts",
+  "line": 59,
+  "sev": "INFO",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "detect-replaceall-sanitization",
+  "path": "data/static/codefixes/restfulXssChallenge_2.ts",
+  "line": 59,
+  "sev": "INFO",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "sequelize-express",
+  "path": "data/static/codefixes/unionSqlInjectionChallenge_1.ts",
+  "line": 6,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "express-sequelize-injection",
+  "path": "data/static/codefixes/unionSqlInjectionChallenge_1.ts",
+  "line": 6,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "sequelize-express",
+  "path": "data/static/codefixes/unionSqlInjectionChallenge_3.ts",
+  "line": 10,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "express-sequelize-injection",
+  "path": "data/static/codefixes/unionSqlInjectionChallenge_3.ts",
+  "line": 10,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "detected-generic-secret",
+  "path": "data/static/users.yml",
+  "line": 150,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": true,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "data/staticData.ts",
+  "line": 7,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "no-new-privileges",
+  "path": "docker-compose.test.yml",
+  "line": 7,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-732"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "writable-filesystem-service",
+  "path": "docker-compose.test.yml",
+  "line": 7,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-732"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detected-jwt-token",
+  "path": "frontend/src/app/app.guard.spec.ts",
+  "line": 40,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-321"
+  ],
+  "is_secret": true,
+  "in_scope": false
+ },
+ {
+  "rule": "detected-jwt-token",
+  "path": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+  "line": 50,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-321"
+  ],
+  "is_secret": true,
+  "in_scope": false
+ },
+ {
+  "rule": "detected-jwt-token",
+  "path": "frontend/src/app/last-login-ip/last-login-ip.component.spec.ts",
+  "line": 56,
+  "sev": "ERROR",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-321"
+  ],
+  "is_secret": true,
+  "in_scope": false
+ },
+ {
+  "rule": "angular-route-bypass-security-trust",
+  "path": "frontend/src/app/search-result/search-result.component.ts",
+  "line": 151,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "prototype-pollution-loop",
+  "path": "frontend/src/hacking-instructor/helpers/helpers.ts",
+  "line": 36,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-915"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "missing-integrity",
+  "path": "frontend/src/index.html",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-353"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "missing-integrity",
+  "path": "frontend/src/index.html",
+  "line": 15,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-353"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "missing-integrity",
+  "path": "frontend/src/index.html",
+  "line": 16,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-353"
+  ],
+  "is_secret": false,
+  "in_scope": false
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "lib/codingChallenges.ts",
+  "line": 24,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "lib/codingChallenges.ts",
+  "line": 24,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detect-non-literal-regexp",
+  "path": "lib/codingChallenges.ts",
+  "line": 76,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-1333"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detect-non-literal-regexp",
+  "path": "lib/codingChallenges.ts",
+  "line": 76,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-1333"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detect-non-literal-regexp",
+  "path": "lib/codingChallenges.ts",
+  "line": 76,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-1333"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detect-non-literal-regexp",
+  "path": "lib/codingChallenges.ts",
+  "line": 78,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-1333"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detect-non-literal-regexp",
+  "path": "lib/codingChallenges.ts",
+  "line": 78,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-1333"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detect-non-literal-regexp",
+  "path": "lib/codingChallenges.ts",
+  "line": 78,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-1333"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detected-private-key",
+  "path": "lib/insecurity.ts",
+  "line": 23,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": true,
+  "in_scope": true
+ },
+ {
+  "rule": "detected-private-key",
+  "path": "lib/insecurity.ts",
+  "line": 23,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": true,
+  "in_scope": true
+ },
+ {
+  "rule": "crypto-weak-algorithm",
+  "path": "lib/insecurity.ts",
+  "line": 43,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-327"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "hardcoded-hmac-key",
+  "path": "lib/insecurity.ts",
+  "line": 44,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "hardcoded-jwt-secret",
+  "path": "lib/insecurity.ts",
+  "line": 56,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detected-private-key",
+  "path": "lib/insecurity.ts",
+  "line": 56,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": true,
+  "in_scope": true
+ },
+ {
+  "rule": "hardcoded-hmac-key",
+  "path": "lib/insecurity.ts",
+  "line": 152,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "detected-private-key",
+  "path": "lib/insecurity.ts",
+  "line": 152,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": true,
+  "in_scope": true
+ },
+ {
+  "rule": "cookies-default-express",
+  "path": "lib/insecurity.ts",
+  "line": 195,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-732"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "session-fixation",
+  "path": "lib/insecurity.ts",
+  "line": 195,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-384"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "lib/startup/restoreOverwrittenFilesWithOriginals.ts",
+  "line": 28,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "lib/startup/validatePreconditions.ts",
+  "line": 120,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "jssha-sha1",
+  "path": "lib/utils.ts",
+  "line": 90,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-327"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "node-sequelize-hardcoded-secret-argument",
+  "path": "models/index.ts",
+  "line": 29,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-798"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "vm-express",
+  "path": "routes/b2bOrder.ts",
+  "line": 22,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-94"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-detect-notevil-usage",
+  "path": "routes/b2bOrder.ts",
+  "line": 22,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-1104"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "eval-detected",
+  "path": "routes/captcha.ts",
+  "line": 23,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-95"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-path-join-resolve-traversal",
+  "path": "routes/dataErasure.ts",
+  "line": 69,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/dataErasure.ts",
+  "line": 69,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/dataExport.ts",
+  "line": 61,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/dataExport.ts",
+  "line": 80,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-res-sendfile",
+  "path": "routes/fileServer.ts",
+  "line": 33,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-73"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/fileServer.ts",
+  "line": 33,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/fileUpload.ts",
+  "line": 29,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "fs-express",
+  "path": "routes/fileUpload.ts",
+  "line": 30,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "fs-express",
+  "path": "routes/fileUpload.ts",
+  "line": 35,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/fileUpload.ts",
+  "line": 39,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "vm-express",
+  "path": "routes/fileUpload.ts",
+  "line": 80,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-94"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-libxml-vm-noent",
+  "path": "routes/fileUpload.ts",
+  "line": 80,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-611"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-res-sendfile",
+  "path": "routes/keyServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-73"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-path-join-resolve-traversal",
+  "path": "routes/keyServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/keyServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/likeProductReviews.ts",
+  "line": 18,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/likeProductReviews.ts",
+  "line": 25,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/likeProductReviews.ts",
+  "line": 31,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/likeProductReviews.ts",
+  "line": 42,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-res-sendfile",
+  "path": "routes/logfileServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-73"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-path-join-resolve-traversal",
+  "path": "routes/logfileServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/logfileServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "sequelize-express",
+  "path": "routes/login.ts",
+  "line": 36,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-sequelize-injection",
+  "path": "routes/login.ts",
+  "line": 36,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/order.ts",
+  "line": 45,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/orderHistory.ts",
+  "line": 17,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/orderHistory.ts",
+  "line": 36,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-fs-filename",
+  "path": "routes/profileImageFileUpload.ts",
+  "line": 28,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "fs-express",
+  "path": "routes/profileImageFileUpload.ts",
+  "line": 28,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "ssrf-deepsemgrep",
+  "path": "routes/profileImageUrlUpload.ts",
+  "line": 23,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-918"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-ssrf",
+  "path": "routes/profileImageUrlUpload.ts",
+  "line": 23,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-918"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-fs-filename",
+  "path": "routes/profileImageUrlUpload.ts",
+  "line": 31,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "fs-express",
+  "path": "routes/profileImageUrlUpload.ts",
+  "line": 31,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-res-sendfile",
+  "path": "routes/quarantineServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-73"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-path-join-resolve-traversal",
+  "path": "routes/quarantineServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "path-join-resolve-traversal",
+  "path": "routes/quarantineServer.ts",
+  "line": 14,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "open-redirect-deepsemgrep",
+  "path": "routes/redirect.ts",
+  "line": 19,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-601"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-open-redirect",
+  "path": "routes/redirect.ts",
+  "line": 19,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-601"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "tainted-redirect-express",
+  "path": "routes/redirect.ts",
+  "line": 19,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-601"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "sequelize-express",
+  "path": "routes/search.ts",
+  "line": 23,
+  "sev": "CRITICAL",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-sequelize-injection",
+  "path": "routes/search.ts",
+  "line": 23,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-89"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/showProductReviews.ts",
+  "line": 34,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/trackOrder.ts",
+  "line": 17,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-mongo-nosqli",
+  "path": "routes/updateProductReviews.ts",
+  "line": 18,
+  "sev": "CRITICAL",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-943"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "cookies-default-express",
+  "path": "routes/updateUserProfile.ts",
+  "line": 32,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-732"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "eval-detected",
+  "path": "routes/userProfile.ts",
+  "line": 36,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-95"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-insecure-template-usage",
+  "path": "routes/userProfile.ts",
+  "line": 56,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-1336"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "unknown-value-with-script-tag",
+  "path": "routes/videoHandler.ts",
+  "line": 57,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "unknown-value-with-script-tag",
+  "path": "routes/videoHandler.ts",
+  "line": 69,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-fs-filename",
+  "path": "routes/vulnCodeFixes.ts",
+  "line": 79,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-fs-filename",
+  "path": "routes/vulnCodeFixes.ts",
+  "line": 80,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "fs-express",
+  "path": "routes/vulnCodeFixes.ts",
+  "line": 80,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-fs-filename",
+  "path": "routes/vulnCodeSnippet.ts",
+  "line": 93,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-fs-filename",
+  "path": "routes/vulnCodeSnippet.ts",
+  "line": 94,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "fs-express",
+  "path": "routes/vulnCodeSnippet.ts",
+  "line": 94,
+  "sev": "ERROR",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-22"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-check-csurf-middleware-usage",
+  "path": "server.ts",
+  "line": 105,
+  "sev": "INFO",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-352"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "unsafe-formatstring",
+  "path": "server.ts",
+  "line": 148,
+  "sev": "INFO",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-134"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "cors-default-config-express",
+  "path": "server.ts",
+  "line": 174,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-346"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "cors-default-config-express",
+  "path": "server.ts",
+  "line": 175,
+  "sev": "WARNING",
+  "conf": "HIGH",
+  "cwe": [
+   "CWE-346"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-check-directory-listing",
+  "path": "server.ts",
+  "line": 260,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-548"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-check-directory-listing",
+  "path": "server.ts",
+  "line": 264,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-548"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-check-directory-listing",
+  "path": "server.ts",
+  "line": 268,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-548"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "express-check-directory-listing",
+  "path": "server.ts",
+  "line": 272,
+  "sev": "WARNING",
+  "conf": "MEDIUM",
+  "cwe": [
+   "CWE-548"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ },
+ {
+  "rule": "template-explicit-unescape",
+  "path": "views/promotionVideo.pug",
+  "line": 79,
+  "sev": "WARNING",
+  "conf": "LOW",
+  "cwe": [
+   "CWE-79"
+  ],
+  "is_secret": false,
+  "in_scope": true
+ }
+]
