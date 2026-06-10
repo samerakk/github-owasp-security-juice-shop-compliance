@@ -108,6 +108,28 @@ gitlab-advanced-sast:
       when: always
     - when: never
 
+# Semgrep Pro scan — runs only when an MR is attached to the branch (MR pipeline).
+# Requires SEMGREP_APP_TOKEN set as a masked CI/CD variable (Settings > CI/CD > Variables).
+# Diff-aware on MRs (scans changed code); --pro enables the Pro engine + cross-file taint.
+semgrep-pro:
+  stage: test
+  image: semgrep/semgrep
+  variables:
+    GIT_STRATEGY: clone
+    GIT_DEPTH: "0"   # full history so the diff-aware MR-base scan works
+  script:
+    - semgrep ci --pro --gitlab-sast --output gl-semgrep-sast-report.json
+  artifacts:
+    when: always     # upload the report even when blocking findings make the job exit non-zero
+    reports:
+      sast: gl-semgrep-sast-report.json
+    expire_in: 1 week
+  allow_failure: false  # gate merges: a Semgrep "Block" finding fails the job and blocks the MR
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+      when: always
+    - when: never
+
 dast:
   stage: dast
   variables:
